@@ -117,7 +117,7 @@ software a medida) con una subcuenta.
 - **Webhooks**: https://hapee.ai/docs/webhooks
 - **Conector MCP (Claude, ChatGPT, Grok Bot; OAuth por usuario)**: https://hapee.ai/docs/mcp
 - **Referencia completa**: https://hapee.ai/docs/referencia
-- **Contrato OpenAPI 3.1**: https://beta.hapee.ai/api/v1/openapi.json
+- **Contrato OpenAPI 3.1**: https://app.hapee.ai/api/v1/openapi.json
 
 Que cubre: contactos, empresas, negocios y pipelines, productos y precios,
 cotizaciones, calendarios y citas, objetos personalizados, workflows, WhatsApp

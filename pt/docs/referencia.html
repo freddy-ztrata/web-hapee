@@ -60,7 +60,7 @@
     então reflete as rotas que realmente estão no ar.
   </p>
   <p style="font-size:.88rem;color:#6a6a6a">
-    Prefere o arquivo? <a href="https://beta.hapee.ai/api/v1/openapi.json">Baixe o contrato OpenAPI 3.1</a> —
+    Prefere o arquivo? <a href="https://app.hapee.ai/api/v1/openapi.json">Baixe o contrato OpenAPI 3.1</a> —
     Postman, Insomnia e a maioria dos geradores de cliente o importam diretamente.
   </p>
 
@@ -68,7 +68,7 @@
     <div id="referencia-api">
       <div class="ref-cargando" id="ref-cargando">
         Carregando a referência…<br>
-        <code>Se não aparecer, o contrato está em beta.hapee.ai/api/v1/openapi.json</code>
+        <code>Se não aparecer, o contrato está em app.hapee.ai/api/v1/openapi.json</code>
       </div>
     </div>
   </div>
@@ -89,7 +89,7 @@
      la referencia. Por eso el enlace al archivo queda arriba, fuera del marco,
      y el estado de carga dice dónde está el contrato. */
   var configuration = {
-    url: '/api/openapi.json',             // mismo origen: pedido directo a beta.hapee.ai lo bloquea CORS
+    url: '/api/openapi.json',             // mismo origen: pedido directo a app.hapee.ai lo bloquea CORS
     theme: 'default',
     darkMode: true,
     hideDownloadButton: false,
@@ -106,7 +106,7 @@
     var aviso = document.getElementById('ref-cargando');
     function falla() {
       if (aviso) aviso.innerHTML = 'Não foi possível carregar a referência neste momento.<br>' +
-        '<a href="https://beta.hapee.ai/api/v1/openapi.json">Baixe o contrato OpenAPI</a> ou tente novamente em alguns minutos.';
+        '<a href="https://app.hapee.ai/api/v1/openapi.json">Baixe o contrato OpenAPI</a> ou tente novamente em alguns minutos.';
     }
     if (!window.Scalar || !window.Scalar.createApiReference) { falla(); return; }
     fetch(configuration.url).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })

@@ -42,7 +42,7 @@
       <a href="/en/docs/mcp">MCP connector</a>
       <a href="/en/docs/referencia">Reference</a>
       <a href="/en/">← Back to site</a>
-    <a class="hx-login" data-hx-login-add href="https://beta.hapee.ai/" target="_blank" rel="noopener noreferrer">Log in</a></div>
+    <a class="hx-login" data-hx-login-add href="https://app.hapee.ai/" target="_blank" rel="noopener noreferrer">Log in</a></div>
   </div>
 </nav>
 
@@ -83,7 +83,7 @@
     </ol>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl https://beta.hapee.ai/api/v1/me \
+<pre><code>curl https://app.hapee.ai/api/v1/me \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL"</code></pre>
     </div>
 
@@ -173,7 +173,7 @@
 
     <h2 id="flujo-a">Flow A — Initial load</h2>
 
-    <p>One time only, when connecting. <strong>There is no <code>POST /{resource}/batch</code>.</strong> The OpenAPI 3.1 contract published at <a href="https://beta.hapee.ai/api/v1/openapi.json">beta.hapee.ai/api/v1/openapi.json</a> has a batch route for exactly three resources, and they do not share a shape or a limit:</p>
+    <p>One time only, when connecting. <strong>There is no <code>POST /{resource}/batch</code>.</strong> The OpenAPI 3.1 contract published at <a href="https://app.hapee.ai/api/v1/openapi.json">app.hapee.ai/api/v1/openapi.json</a> has a batch route for exactly three resources, and they do not share a shape or a limit:</p>
 
     <div class="dv-tabla-wrap">
       <table>
@@ -193,7 +193,7 @@
     <p>A bad item <strong>does not abort</strong> the batch. The call still responds <strong>200</strong>. The failed item carries <code>error</code> with the <code>detail</code> the standalone upsert would have returned, and <code>results[].status</code> is that upsert's status code. <code>created: false</code> means it already existed and was updated. Results come back in the same order as <code>items</code>.</p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/companies/batch \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/companies/batch \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: initial-load-companies-batch-001" \
@@ -289,7 +289,7 @@
     <p><strong>One criterion at a time</strong> is tried, in order, and the first one that finds something wins. You can pin it with <code>match_by</code>:</p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/contacts/upsert \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/contacts/upsert \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: sync-contact-CON-991-v3" \
@@ -316,7 +316,7 @@
     <p>Two options, same data. <strong>Option 1 — Webhooks</strong> (recommended if you can expose an <code>https</code> URL):</p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/webhooks/endpoints \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/webhooks/endpoints \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -H "Content-Type: application/json" \
   -d '{
@@ -331,7 +331,7 @@
     <p><strong>Option 2 — <code>GET /events</code></strong> (if the ERP is installed on-premises, with no open port):</p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl "https://beta.hapee.ai/api/v1/events?cursor=10432&amp;limit=100" \
+<pre><code>curl "https://app.hapee.ai/api/v1/events?cursor=10432&amp;limit=100" \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL"</code></pre>
     </div>
 
@@ -380,7 +380,7 @@
     <h3>Step 2 — You write back</h3>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X PATCH https://beta.hapee.ai/api/v1/deals/5521 \
+<pre><code>curl -X PATCH https://app.hapee.ai/api/v1/deals/5521 \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: folio-F-8842" \
@@ -394,7 +394,7 @@
     <p>That way the sales rep sees the invoice without leaving Hapee:</p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/custom-objects/{object_id}/records \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/custom-objects/{object_id}/records \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -H "Content-Type: application/json" \
   -d '{
@@ -413,17 +413,17 @@
 
     <div class="dv-code" data-lang="bash">
 <pre><code># 1. The ERP reports that the document is overdue and unpaid
-curl -X PATCH https://beta.hapee.ai/api/v1/deals/5521 \
+curl -X PATCH https://app.hapee.ai/api/v1/deals/5521 \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -d '{"custom_fields": {"payment_status": "overdue", "amount_paid": "0"}}'
 
 # 2. The contact is tagged
-curl -X POST https://beta.hapee.ai/api/v1/contacts/8821/tags \
+curl -X POST https://app.hapee.ai/api/v1/contacts/8821/tags \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -d '{"tag": "cobranza-vencida"}'
 
 # 3. The contact is enrolled in the collections workflow
-curl -X POST https://beta.hapee.ai/api/v1/workflows/44/enroll \
+curl -X POST https://app.hapee.ai/api/v1/workflows/44/enroll \
   -H "Authorization: Bearer hp_test_YOUR_CREDENTIAL" \
   -d '{"contacto_id": 8821}'</code></pre>
     </div>

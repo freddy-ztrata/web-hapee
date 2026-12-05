@@ -1846,7 +1846,7 @@ html.dark .calendar-section::before{background:radial-gradient(ellipse 70% 60% a
 .cal-trust.in-view{opacity:1;transform:translateY(0)}
 .cal-trust-item{display:flex;align-items:center;gap:8px;font-family:var(--fb);font-size:.84rem;font-weight:600;color:var(--text-2)}
 .cal-trust-item svg{width:16px;height:16px;stroke:#00d97e;stroke-width:2.5;fill:none;flex-shrink:0}
-/* El widget (beta.hapee.ai) ya trae su propia tarjeta: sin marco ni cuadro alrededor */
+/* El widget (app.hapee.ai) ya trae su propia tarjeta: sin marco ni cuadro alrededor */
 .cal-embed{position:relative;max-width:960px;margin:40px auto 0;opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
 .cal-embed.in-view{opacity:1;transform:translateY(0)}
 .cal-embed iframe{display:block;width:100%;border:0;background:transparent;color-scheme:normal}
@@ -2114,7 +2114,7 @@ html.bf-sc .bf-cta{height:28px}
       <a href="/pt/blog.html">Blog</a>
       <a href="/pt/partners.html">Parceiros</a>
       <a href="/pt/academia">Academia</a>
-      <a class="hx-login" href="https://beta.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
+      <a class="hx-login" href="https://app.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
     </div>
     <div class="nctas">
       <span data-lang-switch></span>
@@ -2138,7 +2138,7 @@ html.bf-sc .bf-cta{height:28px}
   <a href="/pt/blog.html">Blog</a>
   <a href="/pt/partners.html">Parceiros</a>
   <a href="/pt/academia">Academia</a>
-  <a class="hx-login" href="https://beta.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
+  <a class="hx-login" href="https://app.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
   <span data-lang-switch data-lang-menu></span>
   <button class="dark-toggle" id="darkToggleMobile" aria-label="Alternar modo escuro/claro" title="Mudar tema">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3463,7 +3463,7 @@ html.dark .ab-chip{background:#161314;border-color:rgba(255,255,255,.1)}
         </script>
         <script>
         /* === UTM / Click-ID forwarder al widget de calendario Hapee ===
-           Problema: el iframe lee window.location.search desde su propio origin (beta.hapee.ai),
+           Problema: el iframe lee window.location.search desde su propio origin (app.hapee.ai),
            no del parent (hapee.ai), entonces los UTMs del ad nunca llegaban al calendario.
            Fix: tomamos los UTMs del parent URL y los inyectamos en data-hapee-calendar (el loader
            calendar-embed.js acepta una URL completa y le agrega ?embed=1) ANTES de que monte el iframe.
@@ -3539,7 +3539,7 @@ html.dark .ab-chip{background:#161314;border-color:rgba(255,255,255,.1)}
         </script><!--/agenda-primer-dia-->
         <script>
         /* === Conversión: demo agendada en el widget de calendario Hapee ===
-           El iframe de booking (beta.hapee.ai) avisa al parent vía postMessage
+           El iframe de booking (app.hapee.ai) avisa al parent vía postMessage
            con event.data.type === 'zentru_calendar_submitted' cuando la cita queda
            confirmada. Ahí disparamos 'dg_agendar_demo', el evento clave definido
            en Analytics (GA4) — Google Ads lo importa desde ahí. Sin send_to:
@@ -3548,7 +3548,7 @@ html.dark .ab-chip{background:#161314;border-color:rgba(255,255,255,.1)}
           var fired = false;
           var ALLOWED = ['hapee.ai'];
           window.addEventListener('message', function(e){
-            /* Solo mensajes del widget propio (beta.hapee.ai u otro subdominio).
+            /* Solo mensajes del widget propio (app.hapee.ai u otro subdominio).
                Match exacto de hostname o subdominio — un substring/regex dejaría
                pasar orígenes tipo https://hapee.ai.evil.com */
             var host = '';
@@ -3628,7 +3628,7 @@ html.dark .ab-chip{background:#161314;border-color:rgba(255,255,255,.1)}
         <h4>Empresa</h4>
         <a href="https://digitals.cl/" target="_blank" rel="noopener noreferrer">Grupo Digitals</a>
         <a href="https://digitals.cl/" target="_blank" rel="noopener noreferrer">Digitals.cl</a>
-        <a href="https://beta.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
+        <a href="https://app.hapee.ai/" target="_blank" rel="noopener noreferrer">Login</a>
         <a href="/pt/agenda-tu-demo">Agendar Demo</a>
       </div>
       <div class="fcol">

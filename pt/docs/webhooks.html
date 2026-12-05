@@ -42,7 +42,7 @@
       <a href="/pt/docs/mcp">Conector MCP</a>
       <a href="/pt/docs/referencia">Referência</a>
       <a href="/pt/">← Voltar ao site</a>
-    <a class="hx-login" data-hx-login-add href="https://beta.hapee.ai/" target="_blank" rel="noopener noreferrer">Entrar</a></div>
+    <a class="hx-login" data-hx-login-add href="https://app.hapee.ai/" target="_blank" rel="noopener noreferrer">Entrar</a></div>
   </div>
 </nav>
 
@@ -272,7 +272,7 @@ ON CONFLICT (id) DO NOTHING;   -- se não inseriu, você já processou: saia</co
     <h2 id="rotar">Rotacionar o segredo</h2>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/webhooks/endpoints/12/rotate-secret \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/webhooks/endpoints/12/rotate-secret \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"</code></pre>
     </div>
 
@@ -289,7 +289,7 @@ ON CONFLICT (id) DO NOTHING;   -- se não inseriu, você já processou: saia</co
     <h3>Sem ir para produção</h3>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl -X POST https://beta.hapee.ai/api/v1/webhooks/endpoints/12/ping \
+<pre><code>curl -X POST https://app.hapee.ai/api/v1/webhooks/endpoints/12/ping \
   -H "Authorization: Bearer hp_test_SUA_CREDENCIAL"</code></pre>
     </div>
 
@@ -303,15 +303,15 @@ ON CONFLICT (id) DO NOTHING;   -- se não inseriu, você já processou: saia</co
 
     <div class="dv-code" data-lang="bash">
 <pre><code># Últimas entregas
-curl "https://beta.hapee.ai/api/v1/webhooks/deliveries?endpoint_id=12&amp;status=failed" \
+curl "https://app.hapee.ai/api/v1/webhooks/deliveries?endpoint_id=12&amp;status=failed" \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"
 
 # O detalhe, com o corpo que foi enviado
-curl https://beta.hapee.ai/api/v1/webhooks/deliveries/88213 \
+curl https://app.hapee.ai/api/v1/webhooks/deliveries/88213 \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"
 
 # Reenviar
-curl -X POST https://beta.hapee.ai/api/v1/webhooks/deliveries/88213/redeliver \
+curl -X POST https://app.hapee.ai/api/v1/webhooks/deliveries/88213/redeliver \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"</code></pre>
     </div>
 
@@ -322,7 +322,7 @@ curl -X POST https://beta.hapee.ai/api/v1/webhooks/deliveries/88213/redeliver \
     <p>Se seu sistema não pode expor uma URL pública —o habitual em um ERP instalado na empresa— você consulta. <strong>Mesmos eventos, mesmo corpo.</strong></p>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl "https://beta.hapee.ai/api/v1/events?cursor=10432&amp;limit=100" \
+<pre><code>curl "https://app.hapee.ai/api/v1/events?cursor=10432&amp;limit=100" \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"</code></pre>
     </div>
 
@@ -340,7 +340,7 @@ curl -X POST https://beta.hapee.ai/api/v1/webhooks/deliveries/88213/redeliver \
     <h2 id="catalogo">Catálogo de eventos</h2>
 
     <div class="dv-code" data-lang="bash">
-<pre><code>curl https://beta.hapee.ai/api/v1/webhooks/events \
+<pre><code>curl https://app.hapee.ai/api/v1/webhooks/events \
   -H "Authorization: Bearer hp_live_SUA_CREDENCIAL"</code></pre>
     </div>
 
