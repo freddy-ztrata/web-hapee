@@ -7,6 +7,11 @@
 // se esconde; mientras se mueve, si pasa sobre algo de eso se vuelve casi transparente.
 // Sin nada con prefers-reduced-motion, sin WebGL, Save-Data o equipo modesto. Si el equipo no da, baja la resolución
 // y, si aun así no da, se apaga solo (el hero vuelve a su robot de siempre).
+// v17 (06-12-2026, «el robot tiene algunos fallos… optimizado sobre todo desktop y móvil», medido en /agenda-tu-demo es/en/pt):
+// el bucle ya no lee scrollY/innerWidth/getBoundingClientRect por cuadro (SY cacheado del evento scroll, cajas de hero/pie y
+// zonas prohibidas en coordenadas de documento); saltos de ancla o scroll rápido = desvanecer y reaparecer (no vuela cruzando
+// el video ni el texto); el del hero viaja con la página y se desvanece bajo la barra; el del pie sigue el borde; en agenda
+// three.js se pide tras «load»; hit-tests a la mitad y sin re-validar en cada cuadro (bug de histéresis en objetivoMovil).
 import { kit, renderer, robot, particulas, propulsores, luces } from './recorrido-kit.js?v=2';
 
 const PAG = new URL(import.meta.url).searchParams.get('p') || 'home';
@@ -101,6 +106,11 @@ async function arrancar() {
   const TACTIL = matchMedia('(pointer:coarse)').matches;
   const esMovil = () => innerWidth < 760 || (TACTIL && innerHeight < 520);
   const V = { w: innerWidth, h: innerHeight, ch: 0, k: 1, movil: esMovil(), pr: 1, nav: 0 };
+  // v17: posición del scroll cacheada desde el evento «scroll». Leer scrollY/innerWidth (o getBoundingClientRect) dentro del
+  // bucle de rAF obliga al navegador a recalcular estilos y layout en ese momento: en las páginas con animaciones CSS/GSAP
+  // (en/pt agenda, home) costaba ~75 ms/s de CPU con el robot QUIETO (perfil con CPU 4x: el 90 % del bucle era esa lectura).
+  let SY = scrollY;
+  addEventListener('scroll', () => { SY = scrollY; }, { passive: true });
   const R = renderer(K, cv); mk('renderer');
   const S = new THREE.Scene(); luces(K, S);
   const cam = new THREE.PerspectiveCamera(30, 1, .1, 60); cam.position.set(0, 0, 10);
@@ -128,20 +138,20 @@ async function arrancar() {
     const hb = Math.max(E.h || 0, 40), cw = V.cw || V.w;
     const bw = Math.min(cw, Math.ceil(hb * 2.4 / 16) * 16), bh = Math.ceil(hb * 1.9 / 16) * 16;
     const sx = cl(Math.round(E.x - bw / 2), 0, Math.max(0, cw - bw));
-    let dy = Math.round(E.y + scrollY - V.org.y - bh * .74);
+    let dy = Math.round(E.y + SY - V.org.y - bh * .74);
     if (V.doch) dy = Math.min(dy, V.doch - V.org.y - bh);
     dy = Math.max(0, dy);
     if (bw !== B.w || bh !== B.h) { B.w = bw; B.h = bh; R.setSize(bw, bh, false); cv.style.width = bw + 'px'; cv.style.height = bh + 'px'; }
     const dx = Math.round(sx - V.org.x);
     if (dx !== B.x || dy !== B.y) { B.x = dx; B.y = dy; cv.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)'; }
-    cam.setViewOffset(V.w, V.ch, sx, dy + V.org.y - scrollY, bw, bh);
+    cam.setViewOffset(V.w, V.ch, sx, dy + V.org.y - SY, bw, bh);
   }
   // v16: el lienzo (V.ch) puede ser más alto que la ventana (V.h). En el celular la barra de direcciones cambia el alto
   // de la ventana al hacer scroll (iOS/Android disparan «resize»): antes eso re-dimensionaba el lienzo (buffer nuevo,
   // un cuadro en blanco) y re-medía TODOS los huecos (~100-160 ms con CPU 4x) justo al empezar a hacer scroll. Ahora
   // un cambio solo de alto que cabe en el lienzo actualiza V.h y nada más (los huecos están en coordenadas de documento).
   function medir(forzar) {
-    const w = innerWidth, h = innerHeight;
+    const w = innerWidth, h = innerHeight; SY = scrollY;
     const soloAlto = !forzar && V.ch && w === V.w && h <= V.ch && h > V.ch * .6;
     const cambioAncho = V.ch && w !== V.w;
     V.w = w; V.h = h;
@@ -192,7 +202,7 @@ async function arrancar() {
     return L;
   }
   function medirParadas() {
-    const out = []; let lado = 1; cacheObs = null;
+    const out = []; let lado = 1; cacheObs = null; SY = scrollY;
     if (V.doc) { const d0 = cv.style.display; cv.style.display = 'none'; V.doch = document.documentElement.scrollHeight; cv.style.display = d0; }
     const lista = GEN ? paradasGen() : PARADAS;
     const contGen = GEN ? (document.querySelector('main .ctn, main .container, article, .post, main, .ctn, .container') || document.body) : null;
@@ -201,11 +211,16 @@ async function arrancar() {
       const el = d.el || document.querySelector(d.sel); if (!el) return;
       let top, alto;
       if (d.reg) { top = d.reg[0]; alto = d.reg[1] - d.reg[0]; }
-      else { const r = el.getBoundingClientRect(); if (!r.height) return; top = r.top + scrollY; alto = r.height; }
+      else { const r = el.getBoundingClientRect(); if (!r.height) return; top = r.top + scrollY; alto = r.height; d.__r = r; }
       const ancla = d.tipo === 'hero' ? top + alto * .5 : d.tipo === 'pie' ? top : top + Math.min(alto * .38, V.h * .42);
       if (!d.tipo) lado = d.lado || -lado;
       const cont = contGen || el.querySelector('.ctn,.container,.wrap,.inner,[class*="container"]') || el;
       const q = { ...d, el, ancla: idx === 0 && !d.tipo ? 0 : ancla, lado, margen: Math.max(0, cont.getBoundingClientRect().left) };
+      // v17: caja del hero y del pie en coordenadas de documento (el bucle ya no lee getBoundingClientRect en cada cuadro).
+      // Al hero se le descuenta su animación CSS de flotar (translateY): la caja queda en su lugar de reposo.
+      if (d.tipo && d.__r) { let ty = 0; if (d.tipo === 'hero') { try { const m = getComputedStyle(el).transform; if (m && m !== 'none') ty = +m.replace(/^matrix\(|\)$/g, '').split(',')[5] || 0; } catch (e) {} }
+        q.rc = { l: d.__r.left, w: d.__r.width, t: top - ty, h: alto }; }
+      delete d.__r; delete q.__r;
       if (V.huecos && d.tipo !== 'hero') {
         const vj = P.find(x => (d.k ? x.k === d.k : x.el === el));
         q.spots = lugaresLibres(el, out.length, vj && vj.spots, d.reg); q.vista = d.reg ? true : !!(vj && vj.vista);
@@ -294,21 +309,31 @@ async function arrancar() {
   const FLOT = '#hapee-wa-fab, .hl-sw, .demo-floating-pill, .demo-sticky-cta';
   let flotT = -1, flotL = [];
   const flotantes = () => {
-    const t = performance.now(); if (t - flotT < 100) return flotL; flotT = t;
+    const t = performance.now(); if (t - flotT < 300) return flotL; flotT = t;  // v17: 300 ms (lee estilos: forzaba recálculo)
     flotL = [];
     for (const f of document.querySelectorAll(FLOT)) { const r = f.getBoundingClientRect(); if (!r.width || !r.height) continue; const c = getComputedStyle(f); if (c.position === 'fixed' && c.visibility !== 'hidden' && +c.opacity > .1) flotL.push({ f, r }); }
     return flotL;
   };
+  // caja en pantalla de una parada con caja cacheada (hero, pie); sin caché, la lee (solo antes de la primera medición)
+  function rect(p) {
+    const c = p.rc; if (!c) return p.el.getBoundingClientRect();
+    const top = c.t - SY; return { left: c.l, width: c.w, height: c.h, top, bottom: top + c.h };
+  }
   function reposo(p) {
     if (p.tipo === 'pie') {
-      const r = p.el.getBoundingClientRect(), h = ALTO();
+      const r = rect(p), h = ALTO();
       // de pie sobre el borde superior del pie de página; si ese borde ya salió por arriba, en el piso
-      if (V.movil) return p.spot ? { x: p.spot.x, y: p.spot.y - scrollY, h, cara: p.spot.lado < 0 ? .5 : -.5, fijo: 1 } : { x: E.x, y: E.y, h, cara: 0, oculto: 1, fijo: 1 };
+      if (V.movil) return p.spot ? { x: p.spot.x, y: p.spot.y - SY, h, cara: p.spot.lado < 0 ? .5 : -.5, fijo: 1 } : { x: E.x, y: E.y, h, cara: 0, oculto: 1, fijo: 1 };
       // de pie sobre el borde superior del pie; si ese borde ya salió por arriba, se esconde (abajo solo hay enlaces del pie)
-      return { x: V.w * .8, y: r.top > h + 90 ? Math.min(r.top + 2, PISO()) : PISO(), h, cara: -.35, oculto: r.top > h + 90 ? 0 : 1 };
+      // v17: «sigue» = parado sobre el borde del pie, viaja pegado a él (antes lo seguía con retraso y al hacer scroll los pies
+      // se le hundían en los enlaces del pie: medido en 1440, «Cursos / Soporte / Instagram» bajo el robot)
+      // al esconderse (el borde ya va muy arriba) sigue pegado al borde mientras se desvanece: antes caía hacia el piso
+      // cruzando los enlaces del pie («Soporte», «Instagram») durante el desvanecido
+      const sobre = r.top > h + 90, yp = Math.min(r.top + 2, PISO());
+      return { x: V.w * .8, y: yp, h, cara: -.35, oculto: sobre ? 0 : 1, sigue: yp < PISO() };
     }
     if (p.tipo === 'hero') {
-      const r = p.el.getBoundingClientRect(), x = r.left + r.width / 2;
+      const r = rect(p), x = r.left + r.width / 2;
       let y = r.bottom - r.height * .015, h = Math.max(60, r.height * .9);  // un poco más chico que la imagen: no roza las etiquetas del anillo
       // un botón flotante fijo (p. ej. «Reservar mi demo» abajo a la derecha) que cae sobre el robot: el robot se achica por encima
       for (const f of flotantes()) { const b = f.r; if (b.right > x - h * .32 && b.left < x + h * .32 && b.top < y && b.bottom > y - h) { const y2 = b.top - 8; h = Math.max(60, h - (y - y2)); y = y2; } }
@@ -316,7 +341,7 @@ async function arrancar() {
     }
     if (V.movil) {
       if (!p.spot) return { x: E.x || V.w / 2, y: E.y || V.h * .8, h: ALTO(), cara: 0, oculto: 1, fijo: 1 };
-      return { x: p.spot.x, y: p.spot.y - scrollY, h: ALTO(), cara: p.spot.lado < 0 ? .6 : -.6, fijo: 1 };
+      return { x: p.spot.x, y: p.spot.y - SY, h: ALTO(), cara: p.spot.lado < 0 ? .6 : -.6, fijo: 1 };
     }
     const h = ALTO(), wR = h * .62;
     let x;
@@ -329,16 +354,20 @@ async function arrancar() {
 
   // ── zonas prohibidas visibles (IntersectionObserver mantiene la lista; los rectángulos se leen a demanda) ──
   const visibles = new Set();
-  const ioZ = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)), { rootMargin: '80px' });
+  let zT = -1e9, zR = [];
+  const ioZ = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visibles.add(e.target) : visibles.delete(e.target)); zT = -1e9; }, { rootMargin: '80px' });
   const vigilar = () => document.querySelectorAll(PROHIBIDO + ', footer a, footer img, footer p').forEach(el => { if (!el.__hx && !cv.contains(el) && !burb.contains(el)) { el.__hx = 1; ioZ.observe(el); } });
   vigilar(); setTimeout(vigilar, 3000); setTimeout(vigilar, 9000);
+  // v17: cajas de las zonas prohibidas visibles en coordenadas de documento, re-leídas a lo sumo cada 400 ms (antes,
+  // getBoundingClientRect de cada una cada 3-4 cuadros: un recálculo de estilos forzado por cuadro en escritorio)
+  function zonas() {
+    const n = performance.now(); if (n - zT < 400) return zR; zT = n; zR = [];
+    for (const el of visibles) { const r = el.getBoundingClientRect(); if (r.width && r.height) zR.push([r.left, r.top + SY, r.right, r.bottom + SY, el]); }
+    return zR;
+  }
   function choca(x, y, h) {
-    const x0 = x - h * .3, x1 = x + h * .3, y0 = y - h * .98, y1 = y;
-    for (const el of visibles) {
-      const r = el.getBoundingClientRect();
-      if (!r.width || !r.height) continue;
-      if (r.right > x0 && r.left < x1 && r.bottom > y0 && r.top < y1) return true;
-    }
+    const x0 = x - h * .3, x1 = x + h * .3, y0 = y - h * .98 + SY, y1 = y + SY;
+    for (const z of zonas()) if (z[2] > x0 && z[0] < x1 && z[3] > y0 && z[1] < y1) return true;
     return false;
   }
   // decide dónde reposa: su lado, el lado opuesto o escondido
@@ -350,7 +379,7 @@ async function arrancar() {
     return { ...X, oculto: 1 };
   }
 
-  const E = { x: 0, y: 0, h: 100, yaw: 0, fuerza: 0, tBot: 0, enVuelo: false, burbI: -1, mouseX: .5, mouseY: .5, posePara: -1, vx: 0, vy: 0, bank: 0, op: 1, fiesta: 0 };
+  const E = { rapidoHasta: 0, x: 0, y: 0, h: 100, yaw: 0, fuerza: 0, tBot: 0, enVuelo: false, burbI: -1, mouseX: .5, mouseY: .5, posePara: -1, vx: 0, vy: 0, bank: 0, op: 1, fiesta: 0 };
   addEventListener('pointermove', e => { E.mouseX = e.clientX / V.w; E.mouseY = e.clientY / V.h; }, { passive: true });
 
   let SP = [];
@@ -368,23 +397,24 @@ async function arrancar() {
   function objetivoMovil() {
     // hero: mientras el robot del hero esté a la vista, ahí
     const h0 = P[0] && P[0].tipo === 'hero' ? P[0] : null;
-    if (h0) { const r = h0.el.getBoundingClientRect(); if (r.bottom - r.height * .45 > V.nav) return { p: h0, X: reposo(h0), key: 'hero' }; }
-    const h = ALTO(), lo = V.nav + h + 12, hi = V.h - 26, ideal = V.h * .7;
-    const ys = sp => sp.y - scrollY;
+    if (h0) { const r = rect(h0); if (r.bottom - r.height * .45 > V.nav) return { p: h0, X: reposo(h0), key: 'hero' }; }
+    const h = ALTO(), lo = V.nav + h + 24, hi = V.h - 26, ideal = V.h * .7;  // v17: lo (elegir) más exigente que «cur» (conservar)
+    const ys = sp => sp.y - SY;
     // identidad estable por clave: re-medir (animaciones, ResizeObserver) no debe reiniciar el viaje
     const prev = E.spotK ? SP.find(c => c.k === E.spotK) : null;
-    const cur = prev && !prev.malo && ys(prev) >= V.nav + h + 24 && ys(prev) <= V.h - 10 ? prev : null;  // cambia de hueco ANTES de llegar a la barra
+    const cur = prev && !prev.malo && ys(prev) >= V.nav + h + 6 && ys(prev) <= V.h - 10 ? prev : null;  // cambia de hueco ANTES de llegar a la barra
     let sp = cur;
-    if (!sp) { let best = 1e9; for (const c of SP) { if (c.malo || !(P[c.i] && P[c.i].vista)) continue; const y = ys(c); if (y < lo || y > hi - (document.querySelector('.hl-sw') || c.lado > 0 ? 90 : 0)) continue; const d = Math.abs(y - ideal); if (d < best) { if (tocaAlgo(c.x, y, h)) { c.malo = true; MALOS.add(c.k); continue; } best = d; sp = c; } } }  // antes de saltar, comprueba en vivo que el hueco siga libre
+    if (!sp) { let best = 1e9; for (const c of SP) { if (c.malo || !(P[c.i] && P[c.i].vista)) continue; const y = ys(c); if (y < lo || y > hi - (document.querySelector('.hl-sw') || c.lado > 0 ? 90 : 0)) continue; const d = Math.abs(y - ideal); if (d < best) { if (!(c.okT > t - 1.5) && tocaAlgo(c.x, y, h)) { c.malo = true; MALOS.add(c.k); continue; } best = d; sp = c; } } }  // antes de saltar, comprueba en vivo que el hueco siga libre
     // sin hueco a la vista: se esconde, pero sigue pegado a su último hueco (no se queda fijo con el texto pasándole por debajo)
     if (!sp) return { p: E.pq || P[0], X: { x: prev ? prev.x : E.x, y: prev ? ys(prev) : E.y, h, cara: 0, oculto: 1, fijo: 1 }, key: 'nada' };
+    if (sp !== cur) sp.okT = t;  // v17: validado recién: no se re-valida en cada cuadro (antes 70 hit-tests por cuadro en una franja de 12 px: tirones de 16-35 ms con CPU 4x)
     E.spot = sp; E.spotK = sp.k; const p = P[sp.i]; E.pq = p;
     return { p, X: { x: sp.x, y: ys(sp), h, cara: sp.lado < 0 ? .6 : -.6, fijo: 1 }, key: sp.k, spot: sp };
   }
   let cacheU = { t: -1 };
   function objetivo(fr) {
     if (!P.length) return null;
-    const foco = scrollY + V.h * .5;
+    const foco = SY + V.h * .5;
     let i = 0; while (i < P.length - 1 && P[i + 1].ancla <= foco) i++;
     const a = P[i], b = P[Math.min(i + 1, P.length - 1)];
     const u = a === b ? 0 : cl((foco - a.ancla) / (b.ancla - a.ancla), 0, 1);
@@ -413,7 +443,7 @@ async function arrancar() {
     const clave = E.fiesta > 0 ? 'fiesta' : idx;
     if (mostrar && E.burbI !== clave) {
       burb.innerHTML = txt + (p.cta && !E.fiesta ? `<br><a href="${p.cta[1]}">${p.cta[0]}</a>` : '');
-      burb.classList.toggle('cta', !!p.cta && !E.fiesta); E.burbI = clave; E.bp = null;
+      burb.classList.toggle('cta', !!p.cta && !E.fiesta); E.burbI = clave; E.bp = null; E.gw = E.gh = 0;
     }
     if (V.huecos && !E.fiesta && p.tipo !== 'hero') {
       if (!mostrar || !spot || !spot.primero) { burb.classList.remove('on'); return; }
@@ -422,12 +452,13 @@ async function arrancar() {
       const g = E.bp.pos;
       if (!g || E.op < .6) { burb.classList.remove('on'); return; }
       burb.classList.toggle('der', g.der);
-      const gb = g.bot - scrollY, gh = burb.offsetHeight || 40;
+      if (!E.gh) E.gh = burb.offsetHeight;  // v17: medido una vez por texto (leerlo en cada cuadro forzaba un layout por cuadro)
+      const gb = g.bot - SY, gh = E.gh || 40;
       if (gb - gh < V.nav + 6 || gb > V.h - 8) { burb.classList.remove('on'); return; }  // nunca bajo la barra ni cortado abajo
       // con transform: moverlo no es un salto de diseño (CLS). En modo documento, coordenadas de documento: viaja con la página sin JS
       if (V.doc) { burb.style.setProperty('--bx', (g.cx - V.org.x) + 'px'); burb.style.setProperty('--by', (g.bot - V.org.y) + 'px'); }
       else { burb.style.setProperty('--bx', g.cx + 'px'); burb.style.setProperty('--by', gb + 'px'); }
-      if (fr % 8 === 4 && (E.cambio || fr % 64 === 4) && burb.classList.contains('on')) {
+      if (fr % 16 === 4 && (E.cambio || fr % 96 === 4) && burb.classList.contains('on')) {
         const r = burb.getBoundingClientRect(); let mal = false; burb.style.pointerEvents = 'none';
         for (const fx of [.03, .25, .5, .75, .97]) for (const fy of [.1, .5, .9]) { if (tocaAlgo(r.left + r.width * fx, r.top + r.height * fy + 1, 2)) { mal = true; break; } }
         burb.style.pointerEvents = '';
@@ -439,36 +470,45 @@ async function arrancar() {
     burb.classList.toggle('on', !!mostrar);
     if (mostrar) {
       const der = E.x > V.w * .55; burb.classList.toggle('der', der);
-      const bw = burb.offsetWidth || 200, bh = burb.offsetHeight || 40;
+      if (!E.gw) { E.gw = burb.offsetWidth; E.gh = burb.offsetHeight; }
+      const bw = E.gw || 200, bh = E.gh || 40;
       let bx = cl(E.x + (der ? -E.h * .2 : E.h * .2), bw / 2 + 8, V.w - bw / 2 - 8);
       let by = Math.max(64 + bh, E.y - E.h * 1.02);
       // el globo tampoco puede tapar algo prohibido: si choca, no se muestra
-      const r0 = { l: bx - bw / 2, r: bx + bw / 2, t: by - bh, b: by };
-      for (const el of visibles) { if (burb.contains(el)) continue; const r = el.getBoundingClientRect(); if (r.width && r.right > r0.l && r.left < r0.r && r.bottom > r0.t && r.top < r0.b) { burb.classList.remove('on'); return; } }
+      // (v17: solo cuando cambió el scroll o cada 10 cuadros; antes, getBoundingClientRect de cada zona en cada cuadro)
+      if (E.cambio || fr % 10 === 0 || E.gTapa == null) {
+        const r0 = { l: bx - bw / 2, r: bx + bw / 2, t: by - bh + SY, b: by + SY }; E.gTapa = false;
+        for (const z of zonas()) { if (burb.contains(z[4])) continue; if (z[2] > r0.l && z[0] < r0.r && z[3] > r0.t && z[1] < r0.b) { E.gTapa = true; break; } }
+      }
+      if (E.gTapa) { burb.classList.remove('on'); return; }
       burb.style.setProperty('--bx', bx + 'px'); burb.style.setProperty('--by', by + 'px');
     }
   }
 
   function tocaAlgo(x, y, h) {
+    if (h <= 4) return tocaPunto(x, y);  // v17: un punto (antes 7 columnas × 3 filas sobre el mismo píxel: 21 hit-tests por punto)
     const mw = h * .34;
     const filas = Math.max(2, Math.ceil(h / 11));  // una muestra cada ~11 px: ninguna línea de texto pasa entre dos filas
     for (const fx of [-1.05, -.7, -.35, 0, .35, .7, 1.05]) for (let fi = -1; fi <= filas; fi++) {  // 7 columnas: también las esquinas
       // fi = -1: 4 px bajo los pies (la caja de línea de un título sobresale del elemento y elementsFromPoint no la ve)
-      const px = x + fx * mw, py = fi < 0 ? y + 4 : y - 2 - (h - 4) * fi / filas;
-      if (px < 0 || py < 0 || px > V.w || py > V.h) continue;
-      const el = document.elementFromPoint(px, py);
-      if (el && el.closest && el.closest('.hx-burb')) continue;
-      if (el && el.closest && el.closest(PROHIBIDO + ', a, label, [role=button], [role=tab]')) return true;
-      if (el && /^(IMG|svg|path|PICTURE)$/i.test(el.tagName)) { const q = (el.closest('svg') || el).getBoundingClientRect(); if (q.width < V.w * .6) return true; }
-      // texto bajo el punto: nodos de texto directos de los elementos apilados ahí (no depende de caretRangeFromPoint)
-      const pila = document.elementsFromPoint(px, py);
-      for (let j = 0; j < Math.min(5, pila.length); j++) {
-        const e = pila[j]; if (e === cv || e.closest('.hx-burb')) continue;
-        for (const n of e.childNodes) {
-          if (n.nodeType !== 3 || !/\S/.test(n.nodeValue)) continue;
-          const rg = document.createRange(); rg.selectNodeContents(n);
-          for (const r of rg.getClientRects()) if (px >= r.left - 3 && px <= r.right + 3 && py >= r.top - 3 && py <= r.bottom + 3) return true;
-        }
+      if (tocaPunto(x + fx * mw, fi < 0 ? y + 4 : y - 2 - (h - 4) * fi / filas)) return true;
+    }
+    return false;
+  }
+  function tocaPunto(px, py) {
+    if (px < 0 || py < 0 || px > V.w || py > V.h) return false;
+    // v17: un solo hit-test por punto (la pila ya trae arriba lo que daba elementFromPoint): la mitad del costo
+    const pila = document.elementsFromPoint(px, py), el = pila[0];
+    if (el && el.closest && el.closest('.hx-burb')) return false;
+    if (el && el.closest && el.closest(PROHIBIDO + ', a, label, [role=button], [role=tab]')) return true;
+    if (el && /^(IMG|svg|path|PICTURE)$/i.test(el.tagName)) { const q = (el.closest('svg') || el).getBoundingClientRect(); if (q.width < V.w * .6) return true; }
+    // texto bajo el punto: nodos de texto directos de los elementos apilados ahí (no depende de caretRangeFromPoint)
+    for (let j = 0; j < Math.min(5, pila.length); j++) {
+      const e = pila[j]; if (e === cv || e.closest('.hx-burb')) continue;
+      for (const n of e.childNodes) {
+        if (n.nodeType !== 3 || !/\S/.test(n.nodeValue)) continue;
+        const rg = document.createRange(); rg.selectNodeContents(n);
+        for (const r of rg.getClientRects()) if (px >= r.left - 3 && px <= r.right + 3 && py >= r.top - 3 && py <= r.bottom + 3) return true;
       }
     }
     return false;
@@ -523,7 +563,11 @@ async function arrancar() {
     const l0 = performance.now();
     const dtR = (now - prev) / 1000; prev = now;
     const dt = Math.min(.05, dtR); t += dt; fr++;
-    if (scrollY !== E.ultSY || innerWidth !== E.ultW) { E.ultSY = scrollY; E.ultW = innerWidth; E.cambio = 1; }
+    if (SY !== E.ultSY || V.w !== E.ultW) {
+      // velocidad del scroll: > 2,2 pantallas por segundo = salto (ancla, Inicio/Fin, arrastre del scrollbar, scroll muy rápido)
+      if (E.ultSY != null && Math.abs(SY - E.ultSY) / Math.max(dtR, .008) > V.h * 2.2) E.rapidoHasta = t + .45;
+      E.ultSY = SY; E.ultW = V.w; E.cambio = 1; E.tScroll = t;
+    }
     const revisar = E.cambio || fr % 60 === 0;
     // vigía de rendimiento: si los cuadros pasan de 45 ms, baja la resolución; si sigue, se apaga
     // v16: solo cuenta con la página ya cargada (o 8 s después de arrancar) y no cuenta los cuadros de > 250 ms: esos son
@@ -548,13 +592,21 @@ async function arrancar() {
       // v16: clave de TEXTO. Antes era el objeto de la parada, y cada re-medición (carga de imágenes, ResizeObserver, «load»)
       // crea objetos nuevos: el robot creía que tenía destino nuevo y despegaba hacia su mismo lugar. Medido en el home 1440:
       // justo al aparecer en el hero hacía un vuelo-rebote (crecía 20 %, propulsores, casi transparente) ~0,8 s.
-      if (primero) { E.x = X.x; E.y = X.y; E.h = X.h; E.dest = clave; E.fase = 'reposo'; primero = false; if (X.oculto) E.op = 0; }  // v16: si arranca escondido no se asoma 2-3 cuadros
+      if (primero) { E.x = X.x; E.y = X.y; E.h = X.h; E.dest = clave; E.idxDest = idx; E.fase = 'reposo'; primero = false; if (!V.huecos && !p.tipo && !X.oculto) E.toca = tocaAlgo(X.x, X.y, X.h); if (X.oculto || E.toca) E.op = 0; }  // v17: nace escondido si su lugar tapa algo (antes se asomaba ~0,5 s con el globo sobre el video)  // v16: si arranca escondido no se asoma 2-3 cuadros
       if (E.dest !== clave && !(clave === 'nada')) {
         const d = Math.hypot(X.x - E.x, X.y - E.y);
-        E.dest = clave; E.t0 = t; E.sx = E.x; E.sy = E.y; E.sh = E.h; E.syDoc = E.y + scrollY;
+        // v17: salto de ancla («Agendar demo» → #calendario), scroll muy rápido, tecla Inicio/Fin o una parada que no es la
+        // vecina: antes volaba en arco cruzando media pantalla (casi siempre sobre el texto, el video o los botones; medido en
+        // 1440 y 1920). Ahora se desvanece donde está y reaparece en su lugar nuevo, como en el celular.
+        const lejos = E.idxDest != null && Math.abs(idx - E.idxDest) >= 2;
+        E.idxDest = idx;
+        // v17: en escritorio revisa el lugar de destino ANTES de llegar (con el lienzo sin eventos, elementFromPoint ve la página)
+        if (!V.huecos && !p.tipo && !X.oculto) E.toca = tocaAlgo(X.x, X.y, X.h);
+        E.dest = clave; E.t0 = t; E.sx = E.x; E.sy = E.y; E.sh = E.h; E.syDoc = E.y + SY;
         const anclado = !!p.tipo;  // hero/pie: aterriza justo ahí, sin caminar
         E.camina = !anclado && Math.abs(X.y - E.y) < 24 && d < X.h * 1.6;
-        E.fase = V.huecos ? 'salta' : E.camina ? 'camina' : 'vuela';
+        E.fase = V.huecos || lejos || t < E.rapidoHasta ? 'salta' : E.camina ? 'camina' : 'vuela';
+        if (E.fase === 'salta') E.camina = false;
         E.dur = E.camina ? d / (X.h * 1.7) : cl(.75 + d / 1500, .8, 1.5);
         E.dentro = anclado || X.fijo ? 0 : (X.x < V.w / 2 ? 1 : -1) * X.h * .75; // aterriza hacia el centro y camina a su sitio
         E.alto = Math.min(V.h * .32, 80 + d * .28);
@@ -563,7 +615,7 @@ async function arrancar() {
       if (E.fase === 'salta') {
         // celular: no cruza el contenido. Despega en su sitio desvaneciéndose y aterriza en el nuevo hueco apareciendo
         const v = (t - E.t0) / .85;
-        if (v < .4) { const e = ss(v / .4); tx = E.sx; ty = E.syDoc - scrollY - 22 * e; /* el despegue viaja con la página */ th = E.sh; fuerza = .95; E.vis = 1 - e; }
+        if (v < .4) { const e = ss(v / .4); tx = E.sx; ty = E.syDoc - SY - 22 * e; /* el despegue viaja con la página */ th = E.sh; fuerza = .95; E.vis = 1 - e; }
         else { const u2 = cl((v - .4) / .6, 0, 1); ty = X.y - 26 * (1 - io(u2)); fuerza = .95 * (1 - ss((u2 - .72) / .28)); E.vis = ss(u2 / .55); }
         if (v >= 1) { E.fase = 'reposo'; E.vis = 1; jet.polvo(th * V.k); }
         E.vis = Math.min(E.vis, cl((ty - th - V.nav) / 30, 0, 1), cl((V.h - ty + 10) / 30, 0, 1));  // nunca bajo la barra ni cortado abajo
@@ -578,8 +630,8 @@ async function arrancar() {
         tx = lerp(E.sx, X.x, v); ty = X.y; camina = v < 1;
         if (v >= 1) E.fase = 'reposo';
       }
-      { const m = th * .38; tx = cl(tx, m, V.w - m); if (!X.fijo || (E.fase !== 'reposo' && E.fase !== 'salta')) ty = Math.max(ty, V.nav + th * 1.04 + 6); }
-      const pegado = E.fase === 'salta' || (E.fase === 'reposo' && (X.fijo || p.tipo === 'hero')); // en reposo viaja con la página, sin retraso
+      { const m = th * .38; tx = cl(tx, m, V.w - m); if (!(X.fijo || X.sigue || p.tipo === 'hero') || (E.fase !== 'reposo' && E.fase !== 'salta')) ty = Math.max(ty, V.nav + th * 1.04 + 6); }  // v17: el del hero viaja con la página (antes se quedaba pegado bajo la barra y el texto le pasaba por debajo)
+      const pegado = E.fase === 'salta' || (E.fase === 'reposo' && (X.fijo || X.sigue || p.tipo === 'hero')); // en reposo viaja con la página, sin retraso
       // v16: en reposo, si su sitio se muda lejos (cambio de lado por un choque, re-medición), antes cruzaba la pantalla
       // deslizándose mientras se desvanecía (~300 px en un cuadro, medido en el home 1440). Ahora se esconde quieto, se muda y reaparece.
       let muda = false;
@@ -594,16 +646,22 @@ async function arrancar() {
       if (E.fase === 'salta') opT = E.vis;
       if (muda) opT = 0;
       // escritorio con paradas a medida: si en su lugar de reposo hay texto o un enlace (p. ej. el pie al final), se esconde
-      if (!V.huecos && enReposo && p.tipo !== 'hero') { if (fr % 10 === 0 && revisar) E.toca = tocaAlgo(E.x, E.y, E.h); if (E.toca) opT = 0; } else E.toca = false;
+      // v17: también mientras aterriza tras un salto (antes se veía ~1 s sobre los números de .stats hasta la revisión siguiente)
+      if (!V.huecos && p.tipo !== 'hero') { if (enReposo && fr % 10 === 0 && revisar) E.toca = tocaAlgo(E.x, E.y, E.h); if (E.toca && (enReposo || E.fase === 'salta')) opT = 0; } else E.toca = false;
       const htm = document.documentElement;
       if (htm.classList.contains('menu-open') || document.body.style.overflow === 'hidden') opT = 0;
       // botones flotantes fijos (WhatsApp, selector de idioma flotante): si el robot pasa por debajo, se esconde
       if (fr % 6 === 0) { E.wa = false; for (const { r } of flotantes()) { if (r.right > E.x - E.h * .32 && r.left < E.x + E.h * .32 && r.bottom > E.y - E.h && r.top < E.y) { E.wa = true; break; } } }
       if (E.wa) opT = 0;
+      // v17: el del hero, al subir con la página bajo la barra, se desvanece (no queda cortado detrás de los botones del menú)
+      if (p.tipo === 'hero' && enReposo) opT = Math.min(opT, cl((E.y - E.h * .5 - V.nav) / (E.h * .45), 0, 1));
       // fuera de la pantalla (la sección siguió de largo): nada que mostrar
       if (X.fijo && enReposo && (E.y - E.h < V.nav + 10 || E.y > V.h - 4)) opT = 0;
       // celular, en reposo: cada ~1/3 s comprueba que de verdad no toca texto ni botones; si toca, busca otro lugar
-      if (V.huecos && o.spot && enReposo && fr % 20 === 0 && revisar && E.op > .5 && tocaAlgo(E.x, E.y, E.h)) { o.spot.malo = true; MALOS.add(o.spot.k); E.spotK = null; E.bp = null; }
+      // v17: en modo documento el robot viaja pegado al contenido, así que el scroll NO cambia lo que toca: la revisión (70 hit-tests,
+      // 20-50 ms con CPU 4x) va una vez cuando el scroll se detiene y luego cada 4 s. Antes corría 3 veces por segundo DURANTE el scroll (tirones).
+      const toca = V.doc ? (t - (E.tScroll || 0) > .25 && (E.tVal < E.tScroll || t - (E.tVal || 0) > 4)) : (fr % 20 === 0 && revisar);  // una vez al detenerse el scroll y luego cada 4 s
+      if (V.huecos && o.spot && enReposo && E.op > .5 && toca) { E.tVal = t; if (tocaAlgo(E.x, E.y, E.h)) { o.spot.malo = true; MALOS.add(o.spot.k); E.spotK = null; E.bp = null; } }
       if (!enReposo && fr % 3 === 0) E.pasa = choca(E.x, E.y, E.h);
       if (!enReposo && E.pasa && E.fase !== 'salta') opT = Math.min(opT, .22);
       E.op = E.fase === 'salta' ? opT : lerp(E.op, opT, 1 - Math.exp(-dt * (opT < E.op ? 22 : 8)));  // se esconde rápido, aparece suave
@@ -684,5 +742,17 @@ const APAGADO = new URLSearchParams(location.search).get('hx') === '0'; // ?hx=0
 // v13: three.js y el robot se piden YA (solo si el robot va a salir), en paralelo con la espera de arranque; antes se pedían
 // recién al arrancar y en celular lento el robot tardaba varios segundos más en aparecer
 const SALE = (PARADAS.length || GEN) && !APAGADO && !REDUCE && !MODESTO && webglOk();
-if (SALE) kit().catch(() => {});
-if (SALE) cuandoListo(() => arrancar().catch(e => { console.warn('[hx] robot', e); document.documentElement.classList.remove('hx-on'); }));
+// v17: en /agenda-tu-demo (es/en/pt) lo primero es el calendario. three.js + la geometría del robot (~500 KB) ya no compiten
+// con el LCP ni con el iframe del calendario: se piden con la primera interacción o cuando la página terminó de cargar
+// (+ un momento de ocio). Arriba el robot no tiene lugar (el calendario ocupa la pantalla), así que no se nota la espera.
+const DIFERIDO = /agenda-tu-demo/.test(location.pathname);
+function cuandoCargada(fn) {
+  let ya = false; const go = () => { if (ya) return; ya = true; fn(); };
+  ['scroll', 'pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(e => addEventListener(e, go, { once: true, passive: true }));
+  const tras = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : go()), 400);
+  if (document.readyState === 'complete') tras(); else addEventListener('load', tras, { once: true });
+  setTimeout(go, 9000);  // tope: un iframe o un video que nunca termina de cargar no lo deja sin aparecer
+}
+const lanzar = () => cuandoListo(() => arrancar().catch(e => { console.warn('[hx] robot', e); document.documentElement.classList.remove('hx-on'); }));
+if (SALE && DIFERIDO) cuandoCargada(() => { kit().catch(() => {}); lanzar(); });
+else if (SALE) { kit().catch(() => {}); lanzar(); }
