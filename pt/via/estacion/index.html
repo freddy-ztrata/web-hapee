@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta name="estacion-version" content="v3-realista-20261012-fc66497b">
+<meta name="estacion-version" content="v3.1-dic-20261207-7567ce3d">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Vía by Hapee · Estação Universidad de Chile</title>
@@ -170,6 +170,16 @@ body.sobreGlobo{cursor:pointer!important}
 .bub.noti{background:#fff;color:#111b21;border-radius:12px;max-width:220px;font-size:12px;padding:7px 10px;border:0;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
 .bub.noti b{color:#007a63;text-transform:none;letter-spacing:0;font-size:11px}
 @media (min-width:561px) and (max-width:1120px){#linea{top:56px;width:min(470px,calc(100vw - 40px))}}
+/* ── retos de la demo: tres cosas para probar, se marcan al hacerlas ── */
+#retos{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:39;display:none;align-items:center;gap:13px;padding:7px 15px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.78);pointer-events:none;white-space:nowrap}
+#retos.on{display:flex}#retos .rt{color:#fff;font-weight:800}
+#retos .r i{display:inline-block;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);margin-right:6px;vertical-align:-2.5px;transition:background .3s,border-color .3s}
+#retos .r.ok{color:#fff}#retos .r.ok i{background:#00a884 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3l2.2 2.2 4.6-5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;border-color:#00a884}
+#retos.fin .r{display:none}#retos.fin .rt{color:#7CF2A6}
+body.viajando #retos,.sinhud #retos,html.emb #retos{display:none!important}
+@media (min-width:561px) and (max-width:1120px){#retos{top:56px}}
+@media (max-width:560px){#retos{top:calc(58px + env(safe-area-inset-top));font-size:10.5px;gap:9px;padding:6px 11px}#retos .rt{display:none}#retos.fin .rt{display:inline}body.foco #retos,body.chateando #retos{display:none!important}}
+@media (max-height:520px){#retos{display:none!important}}
 /* ── portada ── */
 .scr{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto;background:radial-gradient(90% 70% at 12% 8%,rgba(250,80,0,.24),transparent 60%),radial-gradient(80% 70% at 92% 96%,rgba(205,35,73,.22),transparent 60%),rgba(11,10,13,.93);padding:24px 16px;text-align:center;cursor:default}
 .scr[hidden]{display:none}
@@ -221,6 +231,7 @@ body.sobreGlobo{cursor:pointer!important}
 a.brand{text-decoration:none;color:inherit;pointer-events:auto;cursor:pointer}
 .volver{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 13px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;transition:background .2s}
 .volver:hover{background:rgba(250,80,0,.28)}
+.scr .idioma{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;color:#fff;z-index:2}
 .volver:focus-visible,a.brand:focus-visible,.btn:focus-visible,#embCta:focus-visible{outline:2px solid #FF8A4C;outline-offset:3px}
 /* ── modo embebido (?embed=1): widget de la landing de Vía; recorrido automático hasta que la persona toma el control ── */
 #embCta,#embFade{display:none}
@@ -242,21 +253,22 @@ html.emb.tour.lista #embCta{display:inline-flex;position:fixed;left:50%;bottom:c
 </style>
 </head>
 <body>
-<div id="game"></div><div id="vig"></div>
+<div id="game" role="img" aria-label="Estação 3D Universidad de Chile, Linha 1, para percorrer em primeira pessoa"></div><div id="vig"></div>
 <a class="brand pill" href="../" aria-label="Voltar para a Vía by Hapee"><img src="assets/brand/logo-hapee-blanco.png" alt="Hapee" width="500" height="175"><span><b>Vía</b> · Estação Universidad de Chile</span></a>
 <div id="zona" class="pill"><i></i>Acesso<small></small></div>
 <div id="dot"></div>
 <div id="placard" class="pill"><b id="pt">Vía</b><span id="ps"></span><em id="pg">E PARA CONVERSAR</em></div>
 <div id="hint" class="pill"></div>
+<div id="retos" class="pill" aria-live="polite"><span class="rt" id="retosT">Experimente a demo:</span><span class="r" data-r="habla"><i></i>Fale com a Vía</span><span class="r" data-r="qr"><i></i>Escaneie um QR</span><span class="r" data-r="tren"><i></i>Embarque no trem</span></div>
 <div id="zonas" class="pill"><button data-n="1" type="button" title="Acesso"><b>1</b><span>Acesso</span></button><button data-n="2" type="button" title="Mezanino"><b>2</b><span>Mezanino</span></button><button data-n="3" type="button" title="Plataforma 1"><b>3</b><span>Plataforma 1</span></button><button data-n="4" type="button" title="Plataforma 2"><b>4</b><span>Plataforma 2</span></button></div>
-<button id="snd" class="pill" type="button">SOM · NÃO</button>
+<button id="snd" class="pill" type="button" aria-pressed="false">SOM · NÃO</button>
 <div id="burbujas"></div>
 <div id="linea" class="pill" aria-hidden="true"><b class="l1">L1</b><span class="de" id="lnDe"></span><span class="riel"><i class="pt" id="lnPt"></i></span><span class="a" id="lnA"></span></div>
 <section id="wa" aria-label="Chat com a Vía by Hapee (simulação)"><div class="wcab"><button class="wx" id="waX" type="button" aria-label="Fechar chat">‹</button><svg class="wav" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="wag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA5000"/><stop offset="1" stop-color="#CD2349"/></linearGradient></defs><circle cx="18" cy="18" r="18" fill="url(#wag)"/><rect x="6.5" y="9" width="23" height="17" rx="8.5" fill="#1e1222"/><path d="M11 16.4q2.2-1.6 4.4 0M20.6 16.4q2.2-1.6 4.4 0" stroke="#8FE4FF" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M15.4 21q2.6 1.7 5.2 0" stroke="#8FE4FF" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><div><b>Vía by Hapee</b><small id="waEst">online</small></div><span class="wsim">Simulação de chat</span></div><div class="wtabs" role="tablist" aria-label="Canal do chat simulado"><button id="waTabWA" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 1.8a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" transform="translate(6.4 6.4) scale(.47)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>WhatsApp</button><button id="waTabDM" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5 11 13M21.5 2.5 15 21.5 11 13 2.5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>DM</button></div><div class="wmsgs" id="waMsgs" aria-live="polite"></div><div class="wchips" id="waChips"></div><form id="waForm" autocomplete="off"><input id="waIn" type="text" maxlength="240" placeholder="Digite uma mensagem" aria-label="Mensagem para a Vía"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z" fill="#fff"/></svg></button></form><div class="wpie" id="waPie">Vía by Hapee · simulação</div></section>
 <button id="waBtn" class="pill" type="button"><i></i>CHAT COM A VÍA</button>
-<section id="chat" aria-live="polite"><div class="cab"><img src="assets/brand/favicon.png" alt=""><div><b id="chN">Vía</b><small id="chM">Assistente de viagem com IA</small></div><button class="x" id="chX" type="button" aria-label="Fechar">×</button></div><div class="msgs" id="chMsgs"></div><div class="chips" id="chChips"></div><form id="chForm" autocomplete="off"><input id="chIn" type="text" maxlength="240" placeholder="Pergunte à Vía…"><button type="submit">Enviar</button></form><div class="pie" id="chEst">Vía by Hapee · demo</div></section>
+<section id="chat" aria-label="Conversa com a Vía" aria-live="polite"><div class="cab"><img src="assets/brand/favicon.png" alt=""><div><b id="chN">Vía</b><small id="chM">Assistente de viagem com IA</small></div><button class="x" id="chX" type="button" aria-label="Fechar">×</button></div><div class="msgs" id="chMsgs"></div><div class="chips" id="chChips"></div><form id="chForm" autocomplete="off"><input id="chIn" type="text" maxlength="240" placeholder="Pergunte à Vía…"><button type="submit">Enviar</button></form><div class="pie" id="chEst">Vía by Hapee · demo</div></section>
 <div id="touch"><div id="look"></div><div id="stick"><i></i></div><button id="tVer" type="button">FALAR</button></div>
-<section class="scr" id="start"><a class="volver" href="../"><span aria-hidden="true">‹</span> O que é a Vía by Hapee</a><div>
+<section class="scr" id="start"><a class="volver" href="../"><span aria-hidden="true">‹</span> O que é a Vía by Hapee</a><span class="idioma" data-lang-switch data-lang-menu></span><div>
   <img class="logo" src="assets/brand/logo-hapee-blanco.png" alt="Hapee" width="500" height="175">
   <h1><em>Vía</em> <span>by Hapee</span></h1>
   <p>Uma estação de Metrô onde os agentes da Hapee acompanham cada passageiro</p>
@@ -1442,7 +1454,7 @@ function subirTren(pc){if(!pc||pc.term||VIAJE.on)return;const tr=pc.tr,i=Math.fl
  // si falta mucho para que cierre, cierra pronto (unos 4 s)
  const e=tsEsc-tr.tP;if(e<T_PARADO-7.5)tr.tP=tsEsc-(T_PARADO-7.5);
  const s=sideZ(tr.anden);P.yaw=(s>0?0:Math.PI)+.35;P.pitch=-.04;sueltaTeclas();
- creaPax(tr,i);document.body.classList.add('viajando');placa(null,null);ubicaVisitante();marcaZona(true);waEvento('sube');}
+ creaPax(tr,i);reto('tren');document.body.classList.add('viajando');placa(null,null);ubicaVisitante();marcaZona(true);waEvento('sube');}
 function enPuertaL(lx){for(const d of PUERTAS)if(Math.abs(lx-d)<.52)return true;return false;}
 function mueveEnTren(dx,dz){const T=VIAJE,tr=T.tr,d=tr.dir;const abierta=tr.fase==='parado'&&tr.abre>.85;
  let lx=T.lx+d*dx,lz=T.lz+d*dz;const Lc=CAR_L/2-.5;lx=Math.max(-Lc,Math.min(Lc,lx));
@@ -1464,9 +1476,10 @@ function bajarTren(){const T=VIAJE,tr=T.tr;if(!T.on||!tr||!(tr.fase==='parado'&&
  const w=mundoTren(tr,T.car,best,0,{});const s=sideZ(tr.anden);
  terminaViaje(false);P.x=w.x;P.z=s*(BZ+.75);P.y=0;
  for(const p of PERS){if(!p.on||p.pose==='sienta'||/viaja|monta|cabina|fijo|sigue/.test(p.estado)||Math.abs(p.y)>1)continue;const dx=p.x-P.x;if(Math.hypot(dx,p.z-P.z)<.85)p.x=P.x+(dx>=0?1:-1)*.9;}   // abren paso a quien baja
- P.yaw=s>0?Math.PI:0;P.pitch=-.03;placa(null,null);waEvento('baja');marcaZona(true);}
+ // al bajar mira a lo largo del andén, hacia el pie de las escaleras de salida (y no contra el muro)
+ {const tx=P.x>-11?-14:P.x<-17?20:P.x-12,dx=tx-P.x,dz=s*4.5-P.z;P.yaw=Math.atan2(-dx,-dz);}P.pitch=-.03;placa(null,null);waEvento('baja');marcaZona(true);}
 function terminaViaje(abortar){const T=VIAJE,tr=T.tr;T.on=false;T.fase='';if(INTER.parent)INTER.parent.remove(INTER);INTER.visible=false;TUNV.visible=false;
- document.body.classList.remove('viajando');$('#waBtn').classList.remove('on');
+ document.body.classList.remove('viajando');$('#waBtn').classList.remove('on');if(RETOS.pend)finRetos();
  if(tr){tr.viaje=false;if(abortar){PERS.forEach(p=>{if(p.on&&p.tren===tr)apaga(p);});
   if(tr.fase!=='parado'){tr.fase='fuera';tr.g.visible=false;tr.g.position.y=0;tr.v=0;ubicaTren(tr,-tr.dir*400);AG[tr.anden]=Math.max(AG[tr.anden],tsEsc+30);}}}
  T.tr=null;}
@@ -1548,22 +1561,35 @@ function pintaPantalla(P_,modo){const g=P_.g,w=P_.w,h=P_.h,hora=horaSantiago();c
  g.textAlign='right';g.fillStyle=normal?'#7CF2A6':'rgba(255,255,255,.7)';g.font='700 24px '+FONT;g.fillText(normal?'Serviço se normalizando':(proxDe(EST,a)<0?'Estação terminal':'Seguinte · '+sig+' min'),w-28,172);
  P_.t.needsUpdate=true;}
 
-/* ══ AUTOS EN LA ALAMEDA ══ */
+/* ══ AUTOS EN LA ALAMEDA ══ carrocería, vidrios oscuros y ruedas (tres mallas instanciadas); cada auto respeta al de adelante */
 const AUTOS=[];
-{const geo=mergeGeometries([new THREE.BoxGeometry(4.2,.75,1.8).translate(0,.62,0),new THREE.BoxGeometry(2.3,.6,1.62).translate(-.2,1.28,0)]);
- const mat=std({roughness:.35,metalness:.5});const n=10;const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);ZG.calle.add(im);
+{const geo=mergeGeometries([new THREE.BoxGeometry(4.2,.66,1.8).translate(0,.62,0),new THREE.BoxGeometry(2.3,.62,1.62).translate(-.2,1.25,0)]);
+ const mat=std({roughness:.35,metalness:.5});const n=16;const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);ZG.calle.add(im);
+ // banda de vidrio alrededor de la cabina (parabrisas, laterales y luneta) y cuatro ruedas por auto
+ const vid=new THREE.InstancedMesh(new THREE.BoxGeometry(2.36,.4,1.66).translate(-.2,1.27,0),conEnv(std({color:0x0b0e14,roughness:.12,metalness:.6,envMapIntensity:1.1})),n);
+ const rue=new THREE.InstancedMesh(new THREE.CylinderGeometry(.33,.33,.24,16).rotateX(Math.PI/2),std({color:0x141416,roughness:.85}),n*4);
  const fL=new THREE.InstancedMesh(new THREE.PlaneGeometry(.34,.16),basic({color:new THREE.Color(4.5,4.2,3.6)}),n*2),tL=new THREE.InstancedMesh(new THREE.PlaneGeometry(.3,.14),basic({color:new THREE.Color(3,.15,.1)}),n*2);
- [fL,tL].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);ZG.calle.add(m);});
- const cols=[0xb9bcc2,0x1e1f23,0x7a1f22,0xe6e6e6,0x2a3c5c,0x4a4d52,0xa59a86,0x111111,0xd8d8d8,0x5b2a2a];
+ [vid,rue,fL,tL].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);ZG.calle.add(m);});
+ const cols=[0xb9bcc2,0x1e1f23,0x7a1f22,0xe6e6e6,0x2a3c5c,0x4a4d52,0xa59a86,0x111111,0xd8d8d8,0x5b2a2a,0xf2f2f0,0x8a8f96,0x2b4a35,0xc9a227,0x23262b,0x9a2f2b];
  const carriles=[[-10.4,1],[-14.2,1],[-19.6,-1],[-23.4,-1]];
- for(let i=0;i<n;i++){const c=carriles[i%4];AUTOS.push({x:-60+Math.random()*230,z:c[0],dir:c[1],v:7+Math.random()*6});im.setColorAt(i,new THREE.Color(cols[i]));}
- AUTOS.im=im;AUTOS.fL=fL;AUTOS.tL=tL;}
-const _qa0=new THREE.Quaternion(),_v1=new THREE.Vector3(),_v2=new THREE.Vector3(1,1,1);
-function mueveAutos(dt){const im=AUTOS.im;for(let i=0;i<AUTOS.length;i++){const a=AUTOS[i];a.x+=a.dir*a.v*dt;if(a.x>185)a.x=-70;if(a.x<-75)a.x=180;
- _qa0.setFromAxisAngle(_ty,a.dir>0?0:Math.PI);_v1.set(a.x,YC-.16,a.z);_m4.compose(_v1,_qa0,_v2);im.setMatrixAt(i,_m4);
+ for(let i=0;i<n;i++){const c=carriles[i%4];const v0=7+Math.random()*6;AUTOS.push({x:-60+Math.random()*230,z:c[0],dir:c[1],v0:v0,v:v0});im.setColorAt(i,new THREE.Color(cols[i]));}
+ // sin autos encimados al partir: separación mínima por pista
+ carriles.forEach(c=>{const l=AUTOS.filter(a=>a.z===c[0]).sort((a,b)=>a.x-b.x);for(let k=1;k<l.length;k++)if(l[k].x-l[k-1].x<12)l[k].x=l[k-1].x+12+Math.random()*10;});
+ AUTOS.im=im;AUTOS.vid=vid;AUTOS.rue=rue;AUTOS.fL=fL;AUTOS.tL=tL;}
+const _qa0=new THREE.Quaternion(),_v1=new THREE.Vector3(),_v2=new THREE.Vector3(1,1,1),_qr0=new THREE.Quaternion(),_qr1=new THREE.Quaternion(),_ax=new THREE.Vector3(0,0,1);
+function autoAdelante(a){let b0=null,g0=1e9;for(const b of AUTOS){if(b===a||b.z!==a.z)continue;const g=(b.x-a.x)*a.dir;if(g>0&&g<g0){g0=g;b0=b;}}return [b0,g0];}
+function mueveAutos(dt){const im=AUTOS.im;for(let i=0;i<AUTOS.length;i++){const a=AUTOS[i];
+ // sigue al de adelante: frena antes de alcanzarlo y nunca lo atraviesa
+ const ad=autoAdelante(a),b=ad[0],gap=ad[1];let vt=a.v0;if(b&&gap<16)vt=Math.min(vt,b.v+(gap-8)*.9);vt=Math.max(0,vt);a.v+=(vt-a.v)*Math.min(1,dt*(vt<a.v?3:1.2));
+ a.x+=a.dir*a.v*dt;if(b&&gap-a.v*dt<5.2)a.x=b.x-a.dir*5.2;
+ a.giro=(a.giro||0)+a.v*dt/.33;
+ if(a.x>185||a.x<-75){a.x=a.dir>0?-70:180;a.v=a.v0;for(let k=0;k<6;k++){if(AUTOS.some(o=>o!==a&&o.z===a.z&&Math.abs(o.x-a.x)<9))a.x-=a.dir*10;else break;}}
+ _qa0.setFromAxisAngle(_ty,a.dir>0?0:Math.PI);_v1.set(a.x,YC-.16,a.z);_m4.compose(_v1,_qa0,_v2);im.setMatrixAt(i,_m4);AUTOS.vid.setMatrixAt(i,_m4);
+ _qr1.setFromAxisAngle(_ax,-a.giro);
+ for(let k=0;k<4;k++){const lx=k<2?1.32:-1.36,lz=k&1?.8:-.8;_v1.set(lx,.33,lz).applyQuaternion(_qa0);_v1.x+=a.x;_v1.y+=YC-.16;_v1.z+=a.z;_qr0.copy(_qa0).multiply(_qr1);_m4.compose(_v1,_qr0,_v2);AUTOS.rue.setMatrixAt(i*4+k,_m4);}
  for(let k=0;k<2;k++){const zz=a.z+(k?.62:-.62);_v1.set(a.x+a.dir*2.11,YC+.5,zz);_qa0.setFromAxisAngle(_ty,a.dir>0?Math.PI/2:-Math.PI/2);_m4.compose(_v1,_qa0,_v2);AUTOS.fL.setMatrixAt(i*2+k,_m4);
   _v1.set(a.x-a.dir*2.11,YC+.62,zz);_qa0.setFromAxisAngle(_ty,a.dir>0?-Math.PI/2:Math.PI/2);_m4.compose(_v1,_qa0,_v2);AUTOS.tL.setMatrixAt(i*2+k,_m4);}}
- im.instanceMatrix.needsUpdate=true;AUTOS.fL.instanceMatrix.needsUpdate=true;AUTOS.tL.instanceMatrix.needsUpdate=true;}
+ im.instanceMatrix.needsUpdate=true;AUTOS.vid.instanceMatrix.needsUpdate=true;AUTOS.rue.instanceMatrix.needsUpdate=true;AUTOS.fL.instanceMatrix.needsUpdate=true;AUTOS.tL.instanceMatrix.needsUpdate=true;}
 
 /* ══ PASAJEROS ══ low-poly estilizados, todos en mallas instanciadas (una llamada por parte) */
 const NP=74;
@@ -1865,10 +1891,16 @@ gltfLoader.load('assets/rig/hapee-rig-d.glb',gltf=>{RIG=gltf.scene;RIG.traverse(
 const bubLayer=$('#burbujas'),V3=new THREE.Vector3();const HABLAN=new Set();
 function decir(e,txt,ms,clase){if(e.bub)e.bub.remove();const el=document.createElement('div');el.className='bub '+(clase||'');el.innerHTML=(e.ag?'<b>'+e.ag.n+'</b>':clase==='noti'?'<b>Vía</b>':'')+txt.replace(/</g,'&lt;');bubLayer.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));e.bub=el;e.bubHasta=performance.now()+(ms||6000);HABLAN.add(e);if(e.ag)beep(660,.05);}
 function decirP(p,txt,ms){decir(p,txt,ms,'per');}
+// una burbuja no se ve a través de un tren detenido o en movimiento en la estación (el del viaje no cuenta)
+function segCaja(a,b,mn,mx){let t0=0,t1=1;const d=[b.x-a.x,b.y-a.y,b.z-a.z],p=[a.x,a.y,a.z];for(let k=0;k<3;k++){if(Math.abs(d[k])<1e-6){if(p[k]<mn[k]||p[k]>mx[k])return false;continue;}
+  let ta=(mn[k]-p[k])/d[k],tb=(mx[k]-p[k])/d[k];if(ta>tb){const q=ta;ta=tb;tb=q;}if(ta>t0)t0=ta;if(tb<t1)t1=tb;if(t0>t1)return false;}return true;}
+const _cmn=[0,0,0],_cmx=[0,0,0];
+function tapadoPorTren(v){const o=camera.position;for(const tr of TRENES){if(!tr.g.visible||tr.fase==='fuera'||tr.fase==='tunel'||Math.abs(tr.g.position.y)>1||(VIAJE.on&&tr===VIAJE.tr))continue;
+  const zc=tr.g.position.z,xa=tr.x-tr.dir*TREN_L;_cmn[0]=Math.min(tr.x,xa);_cmx[0]=Math.max(tr.x,xa);_cmn[1]=-.3;_cmx[1]=3.25;_cmn[2]=zc-CAR_W/2;_cmx[2]=zc+CAR_W/2;if(segCaja(o,v,_cmn,_cmx))return true;}return false;}
 function proyecta(){const now=performance.now();HABLAN.forEach(e=>{if(!e.bub){HABLAN.delete(e);return;}if(now>e.bubHasta||(e.on===false)){e.bub.remove();e.bub=null;HABLAN.delete(e);return;}
  let y0;if(e.m){const head=e.rig&&e.rig.head;if(head)head.getWorldPosition(V3);else{e.m.getWorldPosition(V3);V3.y+=1.4;}V3.y+=.62;y0=e.m.position.y;}else{V3.set(e.x,e.y+e.h+.28,e.z);y0=e.y;}
- const d=V3.distanceTo(camera.position);const nivel=Math.abs(y0-P.y)<3.2;V3.project(camera);
- if(!nivel||V3.z>1||d>17||Math.abs(V3.x)>1.25||(e.m&&!e.m.visible)){e.bub.style.opacity='0';e.bubTop=NaN;return;}
+ const d=V3.distanceTo(camera.position);const nivel=Math.abs(y0-P.y)<3.2;const tapa=nivel&&d>2&&tapadoPorTren(V3);V3.project(camera);
+ if(!nivel||tapa||V3.z>1||d>17||Math.abs(V3.x)>1.25||(e.m&&!e.m.visible)){e.bub.style.opacity='0';e.bubTop=NaN;return;}
  const sc=Math.max(.62,Math.min(1.05,7/d));const mw=(e.bub.offsetWidth||200)*sc/2+10;const x=Math.max(mw,Math.min(W-mw,(V3.x*.5+.5)*W)),y=Math.max(70,(-V3.y*.5+.5)*H);e.bub.style.transform='translate(-50%,-100%) translate('+x.toFixed(0)+'px,'+y.toFixed(0)+'px) scale('+sc.toFixed(2)+')';e.bub.style.opacity='';e.bubTop=y-(e.bub.offsetHeight||60)*sc;});}
 
 /* ══ GLOBOS «¡Háblame por tu celular!» ══ uno sobre cada robot: UNA malla instanciada (1 dibujo) con UNA textura compartida.
@@ -1942,7 +1974,7 @@ function globoEn(x,y){let m=null;for(const e of GLB.est){if(e.op<.3||!e.w)contin
 // cada robot abre el chat con el contexto de su punto QR más cercano
 const GLB_PUNTO={acceso:'acceso',qr:'totem',torn:'torniquetes',mes:'bajada',a1:'anden1',a2:'anden2'};
 let _ultGlobo=0;
-function abrirGlobo(b,canal){const a=performance.now();if(a-_ultGlobo<500||!b||VIAJE.on)return;_ultGlobo=a;
+function abrirGlobo(b,canal){const a=performance.now();if(a-_ultGlobo<500||!b||VIAJE.on)return;_ultGlobo=a;reto('habla');
  const q=QRZ.find(z=>z.id===GLB_PUNTO[b.ag.id])||null;abrirWA(q,canal==='dm'?'dm':'wa',b);}
 window.__globos=function(){return GLB.est.map(e=>({id:e.b.ag.id,op:+e.op.toFixed(2),x:Math.round(e.sx),y:Math.round(e.sy),w:Math.round(e.w),h:Math.round(e.h),d:+e.d.toFixed(1),
  wa:{x:Math.round(e.sx-e.w*.119),y:Math.round(e.sy-e.h*.69)},dm:{x:Math.round(e.sx+e.w*.119),y:Math.round(e.sy-e.h*.69)},texto:{x:Math.round(e.sx),y:Math.round(e.sy-e.h*.38)}}));};
@@ -2015,7 +2047,7 @@ function actualizaBots(dt,now){for(let i=0;i<bots.length;i++){const b=bots[i];co
   if(chatCon===b.ag){b.yawObj=ang(P.x-p.x,P.z-p.z);}
   else if(now<b.ocupadoHasta){}
   else{
-   if(dvis<5.2){b.yawObj=ang(P.x-p.x,P.z-p.z);if(!b.saludado){b.saludado=true;const txt=b.ag.anden?lineaAnden(b.ag):(CONT.on?pick(contDe(b.ag)):b.ag.saludo.replace('{saludo}',saludoHora()));hablaRobot(b,txt,'wave',null,5600);b.yawObj=ang(P.x-p.x,P.z-p.z);}}
+   if(dvis<5.2){b.yawObj=ang(P.x-p.x,P.z-p.z);if(!b.saludado){b.saludado=true;if(now-(b.saludoT||-1e9)>25000){b.saludoT=now;const txt=b.ag.anden?lineaAnden(b.ag):(CONT.on?pick(contDe(b.ag)):b.ag.saludo.replace('{saludo}',saludoHora()));hablaRobot(b,txt,'wave',null,5600);b.yawObj=ang(P.x-p.x,P.z-p.z);}}}
    else{if(dvis>8)b.saludado=false;b.yawObj=b.home.yaw;}
    if(now>b.proxFrase){b.proxFrase=now+(CONT.on?9000:13000)+Math.random()*11000;
     let per=null,md=4.6;PERS.forEach(q=>{if(!q.on||Math.abs(q.y-p.y)>1)return;const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<md){md=d;per=q;}});
@@ -2057,11 +2089,11 @@ const keys={},stick={x:0,y:0,on:false},look={dx:0,dy:0};
 let locked=false,quality=1,chatCon=null,movido=false;const canvasEl=renderer.domElement;
 function lock(){if(EMB||isTouch||locked||chatCon||!canvasEl.requestPointerLock)return;try{const pr=canvasEl.requestPointerLock();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 function sueltaTeclas(){for(const k in keys)keys[k]=false;stick.x=stick.y=0;stick.on=false;}
-document.addEventListener('pointerlockchange',function(){locked=document.pointerLockElement===canvasEl;document.body.style.cursor=locked?'none':'default';sueltaTeclas();});
+document.addEventListener('pointerlockchange',function(){locked=document.pointerLockElement===canvasEl;if(locked&&chatCon&&document.exitPointerLock){document.exitPointerLock();return;}document.body.style.cursor=locked?'none':'default';sueltaTeclas();});
 addEventListener('blur',sueltaTeclas);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){last=performance.now();Q.acc=0;Q.n=0;if(AC&&AC.state==='suspended'&&sonido){try{AC.resume();}catch(e){}}return;}sueltaTeclas();if(vozAudio){try{vozAudio.pause();}catch(e){}}if(AC&&AC.state==='running'){try{AC.suspend();}catch(e){}}});
 addEventListener('mousemove',function(e){if(!locked)return;P.yaw-=e.movementX*.0019;P.pitch=Math.max(-1.2,Math.min(1.2,P.pitch-e.movementY*.0019));});
-addEventListener('mousedown',function(e){if(EMB){embAbajo(e);return;}if(!window.__hqOn||chatCon)return;if(e.target&&e.target.closest&&e.target.closest('#zonas,#snd,#chat,#wa,#waBtn,#tVer,#stick,#look,.brand'))return;if(!locked){const gb=globoEn(e.clientX,e.clientY);if(gb){abrirGlobo(gb.b,gb.canal);return;}lock();if(focusBot)hablar();return;}if(e.button===0&&focus)hablar();});
+addEventListener('mousedown',function(e){if(EMB){embAbajo(e);return;}if(!window.__hqOn||chatCon)return;if(e.target&&e.target.closest&&e.target.closest('#zonas,#snd,#chat,#wa,#waBtn,#tVer,#stick,#look,.brand'))return;if(!locked){const gb=globoEn(e.clientX,e.clientY);if(gb){abrirGlobo(gb.b,gb.canal);return;}const bp=botEnPantalla(e.clientX,e.clientY);if(bp){hablarBot(bp);return;}lock();return;}if(e.button===0&&focus)hablar();});
 addEventListener('keydown',function(e){if(chatCon){if(e.code==='Escape')cerrarChat();return;}keys[e.code]=true;if(!window.__hqOn)return;if(e.code==='KeyE')hablar();if(e.code==='KeyM')toggleSonido();if(e.code==='KeyQ')toggleQuality();if(e.code==='KeyC'&&e.shiftKey){if(CONT.on)terminaContingencia();else iniciaContingencia();}});
 addEventListener('keyup',function(e){keys[e.code]=false;});
 function setDPR(r){r=Math.max(.6,Math.min(r,DPR_TOPE));renderer.setPixelRatio(r);composer.setPixelRatio(r);composer.setSize(W,H);smaa.setSize(W*r,H*r);}
@@ -2099,13 +2131,17 @@ function sistema(ag,g){return 'Você é a Vía, a assistente de viagem com IA da
  (CONT.on?'Nesta cena simulada há um atraso de exemplo na Linha 1: você pode sugerir esperar o próximo trem'+(COMBINA[estN()]?' ou, se a pessoa estiver com pressa, fazer conexão com a '+COMBINA[estN()]+' nesta mesma estação':'')+', e oferecer avisá-la pelo WhatsApp. ':'Nesta cena simulada o serviço funciona normalmente. ')+
  ESTILO_VIA+', em no máximo duas frases curtas. Nunca invente horários, frequências nem estados reais do serviço: se você não souber, diga que, em uma implementação real, leria isso dos feeds de status da operação. Não use markdown nem emojis.'+DATO_DEMO(g);}
 function msg(rol,txt){const d=document.createElement('div');d.className='m '+rol;if(txt==null){d.innerHTML='<i></i><i></i><i></i>';}else d.textContent=txt;chMsgs.appendChild(d);chMsgs.scrollTop=chMsgs.scrollHeight;return d;}
+// robot bajo un punto de la pantalla (clic o toque), a distancia de conversación
+const _ndc=new THREE.Vector2();
+function botEnPantalla(x,y){if(!bots.length)return null;_ndc.set(x/W*2-1,-(y/H)*2+1);ray.setFromCamera(_ndc,camera);const objs=ROBOT_MESHES.filter(m=>m.parent&&m.parent.visible&&Math.abs(m.userData.bot.m.position.y-P.y)<2.6);
+ const h=ray.intersectObjects(objs,false);return h.length&&h[0].distance<7.5?h[0].object.userData.bot:null;}
 function robotCercano(max){let md=max,b0=null;for(const b of bots){if(!b.m.visible||Math.abs(b.m.position.y-P.y)>2.6)continue;const d=Math.hypot(b.m.position.x-P.x,b.m.position.z-P.z);if(d<md){md=d;b0=b;}}return b0;}
 // E / clic / botón táctil: conversar con un robot, escanear un QR, subir o bajar del tren
 let _ultHablar=0;
 function hablar(){const ahora=performance.now();if(ahora-_ultHablar<450)return;_ultHablar=ahora;if(focusBot)return hablarBot(focusBot);const acc=focusAcc;
  if(acc){if(acc.tipo==='globo')return abrirGlobo(acc.b,acc.canal);if(acc.tipo==='qr')return abrirWA(acc.q,'wa');if(acc.tipo==='subir')return subirTren(acc.pc);if(acc.tipo==='bajar')return bajarTren();if(acc.tipo==='termina')return;}
  if(VIAJE.on)return abrirWA(null);const b=robotCercano(4.2);if(b)hablarBot(b);}
-function hablarBot(b){if(!b||VIAJE.on)return;if(chatCon===WA_AG)cerrarWA();const ag=b.ag;chatCon=ag;historial=[];
+function hablarBot(b){if(!b||VIAJE.on)return;if(chatCon===WA_AG)cerrarWA();const ag=b.ag;chatCon=ag;historial=[];reto('habla');
  if(locked&&document.exitPointerLock)document.exitPointerLock();sueltaTeclas();
  $('#chN').textContent='Vía';$('#chM').textContent=ag.n.replace('Vía · ','')+' · Estação '+estN();chMsgs.innerHTML='';chChips.innerHTML='';$('#chEst').textContent='Vía by Hapee · demo';
  ['Como chego a Baquedano?','Há atrasos?','Onde recarrego meu bip!?'].forEach(q=>{const bt=document.createElement('button');bt.type='button';bt.textContent=q;bt.onclick=()=>preguntar(q);chChips.appendChild(bt);});
@@ -2113,7 +2149,7 @@ function hablarBot(b){if(!b||VIAJE.on)return;if(chatCon===WA_AG)cerrarWA();const
  const saludo=CONT.on?'Olá, eu sou a Vía. Atenção: nesta cena há um atraso de exemplo na Linha 1. Para onde você vai?':'Olá, eu sou a Vía. Para onde você vai? Eu acompanho você em toda a viagem.';
  msg('bot',saludo);decir(b,saludo,5200);anim(b,'talk');hablarVoz(saludo,b);
  setTimeout(()=>{if(!isTouch)chIn.focus();},50);}
-function cerrarChat(){if(chatCon===WA_AG){cerrarWA();return;}pararVoz();chatCon=null;focusKey='';$('#chat').classList.remove('on');$('#chat').style.bottom='';document.body.classList.remove('chateando');chIn.blur();}
+function cerrarChat(){if(chatCon===WA_AG){cerrarWA();return;}pararVoz();{const b=chatCon&&bots.find(x=>x.ag===chatCon);if(b&&b.bub&&b.bub.classList.contains('pensando')){b.bub.remove();b.bub=null;}}chatCon=null;focusKey='';$('#chat').classList.remove('on');$('#chat').style.bottom='';document.body.classList.remove('chateando');chIn.blur();}
 $('#chX').addEventListener('click',cerrarChat);
 $('#chForm').addEventListener('submit',function(e){e.preventDefault();const t=chIn.value.trim();if(!t)return;chIn.value='';preguntar(t);});
 function guionVia(t){t=t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -2205,7 +2241,7 @@ function abrirWA(q,canal,bot){if(chatCon&&chatCon!==WA_AG)cerrarChat();
  $('#wa').classList.add('on');$('#placard').classList.remove('on');document.body.classList.add('chateando');$('#waBtn').classList.remove('on','nuevo');
  if(!WA.dia){WA.dia=true;waSis('HOJE');waSis(WA.canal==='dm'?'Simulação de chat: nada disso é enviado a uma conta real.':'Simulação de chat: nada disso é enviado a um número real.');}
  if(bot){if(q)WA.punto=q;waSis('Você escreveu para '+bot.ag.n+' por '+(WA.canal==='dm'?'DM':'WhatsApp'));beep(880,.06);waBot(saludoQR(q||{id:''}),650);waChipsSet(q?q.chips:chipsActuales());}
- else if(q){if(q.id!=='tren')WA.punto=q;waSis(q.id==='tren'?'Você escaneou o QR do trem':'Você escaneou o QR · '+q.corto);beep(880,.06);waBot(saludoQR(q),650);waChipsSet(q.chips);}
+ else if(q){reto('qr');if(q.id!=='tren')WA.punto=q;waSis(q.id==='tren'?'Você escaneou o QR do trem':'Você escaneou o QR · '+q.corto);beep(880,.06);waBot(saludoQR(q),650);waChipsSet(q.chips);}
  else waChipsSet(chipsActuales());
  setTimeout(()=>{if(!isTouch&&WA.on)waIn.focus();},60);}
 function cerrarWA(){if(!WA.on)return;WA.on=false;focusKey='';if(chatCon===WA_AG)chatCon=null;$('#wa').classList.remove('on');document.body.classList.remove('chateando');waIn.blur();if(VIAJE.on)$('#waBtn').classList.add('on');}
@@ -2266,26 +2302,31 @@ function waEvento(tipo){const T=VIAJE,tr=T.tr;
  if(tipo==='cont'){waSis('Aviso de serviço · simulação',true);waBot('Aviso: nesta simulação há um atraso na Linha 1. O trem pode parar um momento entre estações; vou contando por aqui.',600);return;}
  if(tipo==='normal'){waBot('O serviço da Linha 1 está se normalizando.',400);}}
 /* voz: sólo en hapee.ai (mismo /api/tts que la oficina); en local el chat sigue en texto */
-const VOZ_ID='lLsDvdl6OjtZfLJPM2HA';const VOZ_ON=!EMB&&/(^|\.)hapee\.ai$/.test(location.hostname);
+const VOZ_ID='lLsDvdl6OjtZfLJPM2HA';const VOZ_ON=!EMB&&/(^|\.)hapee\.ai$/.test(location.hostname);let vozFallo=false;
 let vozAudio=null,vozAnal=null,vozDatos=null,vozBot=null;
 function pararVoz(){if(vozAudio){try{vozAudio.pause();}catch(e){}}vozAudio=null;vozAnal=null;if(vozBot){vozBot.vocal=0;vozBot=null;}}
-async function hablarVoz(texto,b){if(!VOZ_ON)return;pararVoz();const limpio=String(texto||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(!limpio)return;
+async function hablarVoz(texto,b){if(!VOZ_ON||!sonido||vozFallo)return;pararVoz();const limpio=String(texto||'').replace(/<[^>]*>/g,'').replace(/\bHapee\b/gi,'Happy').replace(/\s+/g,' ').trim();if(!limpio)return;
  try{const r=await fetch('/api/tts/'+VOZ_ID,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:limpio.slice(0,620),model_id:'eleven_turbo_v2_5',voice_settings:{stability:.5,similarity_boost:.75,style:.3,use_speaker_boost:true},optimize_streaming_latency:4})});
-  if(!r.ok)throw new Error('tts');const blob=await r.blob();if(!blob||blob.size<256)throw new Error('vacío');const url=URL.createObjectURL(blob);const a=new Audio(url);vozAudio=a;vozBot=b||null;audio();
+  if(!r.ok){if(r.status===401||r.status===403||r.status===429||r.status>=500)vozFallo=true;throw new Error('tts');}const blob=await r.blob();if(!blob||blob.size<256)throw new Error('vacío');const url=URL.createObjectURL(blob);const a=new Audio(url);vozAudio=a;vozBot=b||null;audio();
   if(AC&&AC.state==='running'){try{const src=AC.createMediaElementSource(a);const an=AC.createAnalyser();an.fftSize=512;src.connect(an);an.connect(AC.destination);vozAnal=an;vozDatos=new Uint8Array(an.fftSize);}catch(e){vozAnal=null;}}
   a.onended=a.onerror=function(){URL.revokeObjectURL(url);if(vozAudio===a)pararVoz();};const pr=a.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
 
 /* ══ SONIDO ══ zumbido de estación, trenes que llegan, campanilla de puertas, pasos */
-let AC=null,sonido=false,humG=null;const RUIDO=[];
+let AC=null,sonido=false,humG=null,humF=null;const RUIDO=[];
 function audio(){if(AC){if(AC.state==='suspended'){const pr=AC.resume();if(pr&&pr.catch)pr.catch(function(){});}return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();
  const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1);
- const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=200;humG=AC.createGain();humG.gain.value=0;s.connect(f);f.connect(humG);humG.connect(AC.destination);s.start();
+ const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=200;humF=f;humG=AC.createGain();humG.gain.value=0;s.connect(f);f.connect(humG);humG.connect(AC.destination);s.start();
  TRENES.forEach(()=>{const s2=AC.createBufferSource();s2.buffer=b;s2.loop=true;const f2=AC.createBiquadFilter();f2.type='lowpass';f2.frequency.value=180;const g2=AC.createGain();g2.gain.value=0;s2.connect(f2);f2.connect(g2);g2.connect(AC.destination);s2.start();RUIDO.push({f:f2,g:g2});});}catch(e){}}
-function toggleSonido(){sonido=!sonido;if(sonido)audio();if(humG)humG.gain.value=sonido?.018:0;const b=$('#snd');b.textContent=sonido?'SOM · SIM':'SOM · NÃO';b.classList.toggle('si',sonido);}
+function toggleSonido(){sonido=!sonido;if(sonido)audio();if(humG)humG.gain.setTargetAtTime(sonido?.018:0,AC.currentTime,.05);const b=$('#snd');b.textContent=sonido?'SOM · SIM':'SOM · NÃO';b.setAttribute('aria-pressed',String(sonido));b.classList.toggle('si',sonido);if(!sonido)pararVoz();}
 $('#snd').addEventListener('click',function(e){e.stopPropagation();toggleSonido();});
-function sonidoTrenes(){if(!AC||!RUIDO.length)return;TRENES.forEach((tr,i)=>{const R=RUIDO[i];if(!R)return;let g=0;if(sonido&&VIAJE.on&&tr===VIAJE.tr)g=Math.min(.2,.03+tr.v*.0095);else if(sonido&&tr.fase!=='fuera'){const cx=tr.x-tr.dir*TREN_L/2;const d=Math.max(4,Math.abs(cx-P.x)-TREN_L/2)+Math.abs(P.y)*2;g=Math.min(.22,(.02+tr.v*.012)*12/(d+6));}
+function sonidoTrenes(){if(!AC||!RUIDO.length)return;
+ // ambiente: en la vereda, el rumor más abierto del tránsito de la Alameda; abajo, el zumbido grave de la estación
+ if(humG&&humF&&fc%15===0&&sonido){const calle=P.y>8.5&&!VIAJE.on;humF.frequency.setTargetAtTime(calle?620:200,AC.currentTime,.6);humG.gain.setTargetAtTime(calle?.034:.018,AC.currentTime,.5);}TRENES.forEach((tr,i)=>{const R=RUIDO[i];if(!R)return;let g=0;if(sonido&&VIAJE.on&&tr===VIAJE.tr)g=Math.min(.2,.03+tr.v*.0095);else if(sonido&&tr.fase!=='fuera'){const cx=tr.x-tr.dir*TREN_L/2;const d=Math.max(4,Math.abs(cx-P.x)-TREN_L/2)+Math.abs(P.y)*2;g=Math.min(.22,(.02+tr.v*.012)*12/(d+6));}
  R.g.gain.setTargetAtTime(g,AC.currentTime,.25);R.f.frequency.setTargetAtTime(140+tr.v*28,AC.currentTime,.3);});}
-function sonidoLlegada(){}
+// «din-don» de andén cuando entra un tren al andén donde está el visitante
+function sonidoLlegada(tr){if(!AC||!sonido||AC.state!=='running'||P.y>4||VIAJE.on)return;if(tr&&Math.sign(P.z)!==sideZ(tr.anden))return;const t=AC.currentTime+.05;
+ [[784,0],[622,.45]].forEach(q=>{[1,2.01].forEach((h,j)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=q[0]*h;const A=j?.016:.055;
+  g.gain.setValueAtTime(.0001,t+q[1]);g.gain.linearRampToValueAtTime(A,t+q[1]+.015);g.gain.exponentialRampToValueAtTime(.0004,t+q[1]+1.3);o.connect(g);g.connect(AC.destination);o.start(t+q[1]);o.stop(t+q[1]+1.4);});});}
 function chime(abre){if(!AC||!sonido||AC.state!=='running'||P.y>4)return;const t=AC.currentTime;(abre?[659,880]:[880,698,523]).forEach((fr,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(.0001,t+i*.32);g.gain.linearRampToValueAtTime(.07,t+i*.32+.02);g.gain.exponentialRampToValueAtTime(.0005,t+i*.32+.6);o.connect(g);g.connect(AC.destination);o.start(t+i*.32);o.stop(t+i*.32+.7);});}
 let pasoIzq=false;
 function footstep(){if(!AC||!sonido||AC.state!=='running')return;const t=AC.currentTime,v=.92+Math.random()*.16;pasoIzq=!pasoIzq;const p=pasoIzq?1:.93;const master=AC.createGain();master.gain.value=.35;master.connect(AC.destination);
@@ -2319,7 +2360,7 @@ let focus=null,focusBot=null,last=performance.now(),fc=0;const Q={acc:0,n:0,fps:
 const startEl=$('#start'),tVerEl=$('#tVer');
 let focusAcc=null,focusKey='';
 function claveFoco(b,acc){return b?'b'+b.ag.id:acc?acc.tipo+(acc.b?acc.b.ag.id+acc.canal:'')+(acc.q?acc.q.id:'')+(acc.pc?acc.pc.a+'-'+acc.pc.k:'')+'@'+EST:'';}
-function placa(b,acc){focusBot=b||null;focusAcc=b?null:(acc||null);focus=b?b.ag:(acc||null);focusKey=claveFoco(b,acc);const on=!!(b||acc);$('#dot').classList.toggle('hot',on);$('#placard').classList.toggle('on',on&&!chatCon);
+function placa(b,acc){focusBot=b||null;focusAcc=b?null:(acc||null);focus=b?b.ag:(acc||null);focusKey=claveFoco(b,acc);const on=!!(b||acc);$('#dot').classList.toggle('hot',on);document.body.classList.toggle('foco',on);$('#placard').classList.toggle('on',on&&!chatCon);
  if(!on)return;apagaHint();let t,s_,g,bt='HABLAR';
  if(b){t=b.ag.n;s_=b.ag.linea;g=isTouch?'TOQUE EM FALAR PARA CONVERSAR':'E PARA CONVERSAR';}
  else if(acc.tipo==='globo'){t=acc.canal==='dm'?'Vía por DM':'Vía pelo WhatsApp';s_='Fale comigo pelo celular! · Simulação';g=isTouch?'TOQUE NO CHAT':'E PARA ABRIR O CHAT';bt='CHAT';}
@@ -2343,6 +2384,12 @@ function npcEscanea(){if(tsEsc<QRN.prox)return;let act=0;for(const p of PERS)if(
  for(let k=0;k<4&&ws.length;k++){const p=pick(ws);const q=QRS.find(q=>q.anden===p.anden);if(!q||Math.abs(p.x-q.x)>13)continue;const pt=proxTren(p.anden);if(pt.en||pt.llegando||pt.s<30)continue;
   p.escaneo=true;p.estado='camina';p.destino='espera';p.ultimo=null;p.ruta=[{x:q.pie.x+(Math.random()-.5)*.4,z:q.pie.z,y:0,qr:q},{x:p.dx,z:p.dz,y:0}];QRN.prox=tsEsc+7+Math.random()*7;return;}
  QRN.prox=tsEsc+2;}
+// retos de la demo: se marcan al conversar con un robot, escanear un QR y subir al tren
+const RETOS={habla:false,qr:false,tren:false,fin:false};
+function reto(k){if(RETOS[k])return;RETOS[k]=true;const el=document.querySelector('#retos [data-r="'+k+'"]');if(el)el.classList.add('ok');
+ if(RETOS.habla&&RETOS.qr&&RETOS.tren&&!RETOS.fin){RETOS.fin=true;if(VIAJE.on)RETOS.pend=true;else finRetos();}}
+// arriba del tren el indicador de la línea usa ese lugar: el «¡Listo!» espera a que la persona se baje
+function finRetos(){RETOS.pend=false;setTimeout(function(){$('#retosT').textContent='Pronto! Você experimentou a Vía';$('#retos').classList.add('fin','on');setTimeout(function(){$('#retos').classList.remove('on');},6500);},1200);}
 let hintOff=false;function apagaHint(){if(hintOff)return;hintOff=true;$('#hint').classList.add('fuera');}
 function loop(now){requestAnimationFrame(loop);if(embPausa){last=now;return;}const crudo=Math.max(0,now-last);const dt=Math.min(.05,crudo/1000);last=now;fc++;
  tsEsc+=dt;
@@ -2359,7 +2406,7 @@ function loop(now){requestAnimationFrame(loop);if(embPausa){last=now;return;}con
   // escalera mecánica: lleva al visitante hacia arriba
   if(Math.abs(Math.abs(P.z)-EEC)<.55&&P.x>EX0-1.3&&P.x<EX1+.4&&Math.abs(P.y-rampaA(P.x))<.3)paso(ESC_V*dt*((P.x>EX0&&P.x<EX1)?ESC_COS:1),0);}
   const moving=l>.05;if(moving){if(!movido){movido=true;setTimeout(apagaHint,1500);}P.step+=sp*dt;if(P.step>2.2){P.step=0;footstep();}}
-  const bob=moving&&!VIAJE.on?Math.sin(now/1000*(sp>6?12:9))*.022:0;
+  const bob=moving&&!VIAJE.on&&!GLB_QUIETO?Math.sin(now/1000*(sp>6?12:9))*.022:0;
   camera.position.set(P.x,P.y+OJO+bob,P.z);camera.rotation.set(0,0,0);camera.rotateY(P.yaw);camera.rotateX(P.pitch);
   if(fc%8===0)marcaZona(false);
   if(vozAnal&&vozBot&&vozDatos){vozAnal.getByteTimeDomainData(vozDatos);let ac=0;for(let i=0;i<vozDatos.length;i+=4){const dd=(vozDatos[i]-128)/128;ac+=dd*dd;}vozBot.vocal=Math.min(1,Math.sqrt(ac/(vozDatos.length/4))*6.2);}
@@ -2458,7 +2505,7 @@ function embAbajo(e){if(e.button!==0||!window.__hqOn||chatCon||isTouch)return;if
 if(EMB){
  addEventListener('mousemove',function(e){if(!ARR.on)return;if(!(e.buttons&1)){ARR.on=false;document.body.classList.remove('arrastra');return;}
   const dx=e.clientX-ARR.x,dy=e.clientY-ARR.y;ARR.x=e.clientX;ARR.y=e.clientY;ARR.mov+=Math.abs(dx)+Math.abs(dy);P.yaw-=dx*.0045;P.pitch=Math.max(-1.2,Math.min(1.2,P.pitch-dy*.0045));});
- addEventListener('mouseup',function(e){if(!ARR.on)return;ARR.on=false;document.body.classList.remove('arrastra');if(ARR.mov<6){const gb=globoEn(e.clientX,e.clientY);if(gb)abrirGlobo(gb.b,gb.canal);else if(focus)hablar();}});
+ addEventListener('mouseup',function(e){if(!ARR.on)return;ARR.on=false;document.body.classList.remove('arrastra');if(ARR.mov<6){const gb=globoEn(e.clientX,e.clientY);if(gb){abrirGlobo(gb.b,gb.canal);return;}const bp=botEnPantalla(e.clientX,e.clientY);if(bp)hablarBot(bp);else if(focus)hablar();}});
  addEventListener('click',function(e){if(!TOUR.on)return;const gb=globoEn(e.clientX,e.clientY);tomaControl();if(gb)abrirGlobo(gb.b,gb.canal);});
  addEventListener('keydown',function(e){if(TOUR.on&&/^(Key[WASDE]|Arrow|Digit[1-4])/.test(e.code))tomaControl();});
  $('#embCta').addEventListener('click',function(e){e.stopPropagation();tomaControl();});
@@ -2479,7 +2526,11 @@ function enter(desdeTour){if(!EMB)audio();window.__hqOn=true;Q.entrada=performan
  if(TRENES.every(t=>t.fase==='fuera')){AG[1]=tsEsc+(ds>=3?22:34);AG[2]=AG[1]+INTERVALO;}
  CONT.prox=Math.max(CONT.prox,tsEsc+80);
  const h=$('#hint');h.innerHTML=isTouch?'<b>Joystick</b> para caminhar · <b>arraste</b> para olhar · chegue perto da Vía e toque em <b>Falar</b>':EMB?'<b>W A S D</b> caminhar · <b>arraste</b> para olhar · <b>E</b> para conversar com a Vía':'<b>W A S D</b> caminhar · <b>mouse</b> olhar · chegue perto de um robô e pressione <b>E</b> para conversar com a Vía';h.classList.add('on');setTimeout(apagaHint,8000);
- marcaZona(true);if(!isTouch)lock();}
+ marcaZona(true);if(!isTouch)lock();
+ // primeros segundos: el robot del acceso se da vuelta, saluda con la mano y le habla al recién llegado
+ if(!EMB)setTimeout(function(){if(window.__hqOn&&!RETOS.fin)$('#retos').classList.add('on');},2600);
+ if(!EMB&&desdeTour!==true&&ds===1)setTimeout(function(){const b=botRol('acceso');if(!b||!window.__hqOn||chatCon||VIAJE.on||zonaAct!==1||b.estado!=='puesto'||Math.hypot(P.x-b.m.position.x,P.z-b.m.position.z)>14)return;
+  b.saludoT=performance.now();b.saludado=true;hablaRobot(b,CONT.on?pick(contDe(b.ag)):b.ag.saludo.replace('{saludo}',saludoHora()),'wave',P,5600);},1500);}
 $('#play').addEventListener('click',enter);
 // toque corto sobre un globo (celular, también en el recorrido embebido) y cursor de mano encima en escritorio
 {const tap={id:null,x:0,y:0,t:0};const UI='#zonas,#snd,#chat,#wa,#waBtn,#tVer,#stick,#embCta,.brand,.scr';
@@ -2521,6 +2572,7 @@ poblar();
 window.__P=P;window.__obs=OBS;window.__bots=bots;window.__personas=PERS;window.__trenes=TRENES;window.__cont=CONT;window.__esc=ESC;window.__hablar=hablar;window.__cerrarChat=cerrarChat;window.__preguntar=preguntar;
 window.__viaje=VIAJE;window.__wa=WA;window.__waCanal=waCanal;window.__abrirGlobo=abrirGlobo;window.__waPreguntar=waPreguntar;window.__abrirWA=abrirWA;window.__qrs=QRZ;window.__bajar=bajarTren;
 window.__est=function(i){EST=i;aplicaEstacion();return estN();};
+window.__autos=AUTOS;window.__habla=function(id,t){const b=botRol(id);if(b)hablaRobot(b,t||'Prueba de burbuja del robot','talk',null,6000);return !!b;};
 window.__subir=function(){const pc=puertaCerca();if(pc)subirTren(pc);return !!pc;};
 window.__contingencia=function(on){if(on===false)terminaContingencia();else iniciaContingencia();};
 window.__hq={renderer:renderer,composer:composer,scene:scene,camera:camera,bloom:bloom,smaa:smaa,Q:Q,niveles:NIVELES,nivel:()=>nivel,fijaCalidad:function(r){Q.fijo=true;setDPR(r);},zonas:ZG};
