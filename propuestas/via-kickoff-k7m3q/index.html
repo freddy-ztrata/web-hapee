@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kick-off Vía by Hapee · Piloto Metro de Santiago</title><meta name="description" content="Base de trabajo del piloto de Vía by Hapee: plan, fases, arquitectura, hitos, equipos, KPIs y levantamiento."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0B0A0D"><meta property="og:title" content="Kick-off Vía by Hapee"><meta property="og:description" content="Piloto Metro de Santiago · confidencial"><meta property="og:image" content="medios/og-e16f6ca7.jpg"><meta property="og:type" content="website"><link rel="preload" href="medios/fonts/pj.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="medios/estacion-2682de81.webp"><style>@font-face{font-family:PJ;src:url(medios/fonts/pj.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:BS;src:url(medios/fonts/bs600.woff) format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:BS;src:url(medios/fonts/bs700.woff) format('woff');font-weight:700;font-display:swap}
+
+:root{
+  --n:#0B0A0D; --n2:#141217; --n3:#1C1920; --l:#2a2530;
+  --t:#F5F1EC; --t2:#bdb4b8; --t3:#81787d;
+  --o:#FA5000; --o2:#FF8A4C; --b:#CD2349; --a:#F2A33A; --c:#2BB3C0;
+  --g:linear-gradient(90deg,#FA5000,#CD2349);
+  --w:1320px; --pad:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--n);color:var(--t);font:400 16px/1.6 PJ,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+::selection{background:var(--o);color:#fff}
+i.g{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* barra superior */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);background:linear-gradient(#0B0A0Df2,#0B0A0Dcc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0f;transform:translateY(-100%);transition:transform .5s var(--ease)}
+.top.on{transform:none}
+.top .lg{display:flex;align-items:center;gap:10px}
+.top .lg img{height:20px;width:auto}
+.top .lg .x{color:var(--t3)}
+.top .lg b{font:800 17px/1 PJ;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sec{font:700 13px/1 BS;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.top .sec .bo{width:22px;height:22px;font-size:11px}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:var(--g);transform-origin:0 50%;transform:scaleX(0)}
+
+/* bolita de línea, como en la señalética */
+.bo{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;font:700 19px/1 BS;letter-spacing:.02em}
+
+/* PORTADA */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:-6% 0 0;z-index:-2;background-size:cover;background-position:60% 40%;transform:scale(1.1);animation:kb 22s var(--ease) forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0B0A0Dd9 0%,#0B0A0D80 30%,#0B0A0De6 70%,#0B0A0D 100%),linear-gradient(90deg,#0B0A0Df2 0%,#0B0A0D66 62%,#0B0A0D22)}
+.hero .in{padding:0 var(--pad) clamp(28px,6vh,64px);max-width:var(--w);margin:0 auto;width:100%}
+.hero .logos{display:flex;align-items:center;gap:18px;margin-bottom:clamp(26px,6vh,56px)}
+.hero .logos img{height:clamp(30px,3.2vw,42px);width:auto}
+.hero .logos .x{color:var(--t3);font-size:22px}
+.hero .logos .mt{font:700 clamp(15px,1.5vw,19px)/1.1 BS;letter-spacing:.1em;text-transform:uppercase;color:var(--t)}
+.hero .k{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font:700 13px/1.2 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--t2);margin-bottom:14px}
+.hero .k .pt{width:9px;height:9px;background:var(--o);border-radius:50%;box-shadow:0 0 0 0 #FA500080;animation:pul 2s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 12px #FA500000}100%{box-shadow:0 0 0 0 #FA500000}}
+.hero h1{font:800 clamp(56px,13vw,210px)/.92 PJ;letter-spacing:-.055em;margin-left:-.04em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.02em 0 .1em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);animation:sube 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.14s}
+@keyframes sube{to{transform:none}}
+.hero .sub{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 56px;align-items:end;margin-top:22px}
+.hero .lead{font:400 clamp(18px,1.8vw,24px)/1.45 PJ;color:var(--t2);max-width:32ch}
+.hero .lead b{color:var(--t);font-weight:700}
+.panel{background:#0B0A0Dd9;border:1px solid #ffffff1c;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:center;box-shadow:0 30px 60px -30px #000}
+.panel .pr{display:flex;align-items:center;gap:12px}
+.panel .pr small{display:block;font:700 11px/1.2 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--o2)}
+.panel .pr b{font:700 clamp(17px,1.6vw,21px)/1.2 PJ}
+.panel .cuenta{display:flex;align-items:baseline;gap:6px;font:700 clamp(40px,4.4vw,58px)/.9 BS;color:var(--t);font-variant-numeric:tabular-nums}
+.panel .cuenta small{font:700 12px BS;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.panel .mini{grid-column:1/-1;display:flex;gap:4px;padding-top:12px;border-top:1px solid #ffffff14}
+.panel .mini span{flex:1;font:700 10.5px/1.2 BS;letter-spacing:.1em;text-transform:uppercase;color:var(--t2);position:relative;padding-top:12px}
+.panel .mini i{position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:var(--cc);transform:scaleX(0);transform-origin:0 50%;animation:llena .9s var(--ease) forwards}
+.panel .mini span:nth-child(2) i{animation-delay:.25s}.panel .mini span:nth-child(3) i{animation-delay:.5s}.panel .mini span:nth-child(4) i{animation-delay:.75s}
+@keyframes llena{to{transform:none}}
+.cinta{overflow:hidden;border-block:1px solid #ffffff14;background:var(--n2)}
+.cinta .tr{display:flex;width:max-content;animation:cinta 46s linear infinite}
+.cinta span{display:flex;align-items:center;gap:22px;font:700 clamp(20px,2.4vw,32px)/1 BS;letter-spacing:.06em;text-transform:uppercase;padding:16px 22px;white-space:nowrap;color:var(--t2)}
+.cinta span b{width:12px;height:12px;border-radius:50%;background:var(--g)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* SECCIONES */
+section.m{position:relative;padding:clamp(80px,12vw,150px) 0 clamp(40px,6vw,70px)}
+section.m+section.m{border-top:1px solid #ffffff0d}
+.mh{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:start;margin-bottom:clamp(36px,5vw,64px)}
+.est{width:clamp(70px,7vw,92px);aspect-ratio:1;border-radius:16px;background:#141217;border:1px solid #ffffff1f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden}
+.est:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .3s}
+.mh.in-v .est:after{transform:none}
+.est .bo{width:clamp(38px,3.8vw,50px);height:clamp(38px,3.8vw,50px);font-size:clamp(17px,1.7vw,22px);transform:scale(.4);opacity:0;transition:transform .8s var(--ease) .1s,opacity .5s .1s}
+.mh.in-v .est .bo{transform:none;opacity:1}
+.est small{font:700 9.5px/1 BS;letter-spacing:.18em;text-transform:uppercase;color:var(--t3)}
+.mh .kk{font:700 13px/1.3 BS;letter-spacing:.18em;text-transform:uppercase;color:var(--o2);margin-bottom:10px}
+.mh h2{font:800 clamp(33px,6.2vw,96px)/1 PJ;letter-spacing:-.045em}
+.mh h2 .ln{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.08em}
+.mh h2 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.mh h2 .ln:nth-child(2)>span{transition-delay:.09s}
+.mh.in-v h2 .ln>span{transform:none}
+.mh .ld{grid-column:2;font:400 clamp(16px,1.35vw,19px)/1.65 PJ;color:var(--t2);max-width:66ch;margin-top:20px}
+.mh .ld b{color:var(--t);font-weight:700}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in-v{opacity:1;transform:none}
+.sk{font:700 13px/1.3 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin:0 0 16px}
+.nota{font-size:13.5px;color:var(--t3);margin-top:20px;max-width:84ch}
+.nota b{color:var(--t2)}
+.tag{display:inline-block;font:700 11px/1 BS;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px 5px;border-radius:20px;background:#ffffff14;color:var(--t2)}
+.tag.o{background:var(--g);color:#fff}
+.tag.r{background:#CD234933;color:#ff9db1}
+.tag.v{background:#2BB3C026;color:#8fe3ea}
+
+/* PAUTA */
+.pauta{display:grid;border-top:1px solid #ffffff1f}
+.pauta .it{display:grid;grid-template-columns:110px 1fr 1.3fr 90px;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff14;position:relative}
+.pauta .it .h{font:700 32px/1 BS;color:var(--t2);font-variant-numeric:tabular-nums}
+.pauta .it h3{font:700 17px/1.3 PJ}
+.pauta .it p{font-size:14px;color:var(--t2)}
+.pauta .it .min{justify-self:end;font:700 28px/1 BS}
+.pauta .it .min small{font:700 10px BS;letter-spacing:.14em;color:var(--t3);margin-left:4px}
+.pauta .it:before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--cc);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) var(--d,0s)}
+.pauta .it.in-v:before{transform:none}
+.barra90{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 26px;gap:3px}
+.barra90 span{flex:var(--n);background:var(--cc);transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s var(--ease) var(--d,0s)}
+.barra90.in-v span{transform:none}
+
+/* DE DÓNDE VENIMOS */
+.hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;margin-bottom:46px;border-top:4px solid #ffffff1a;border-radius:2px}
+.hist:after{content:"";position:absolute;left:0;top:-4px;height:4px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.2s var(--ease) .2s}
+.hist.in-v:after{transform:none}
+.hist .h{padding:24px 14px 0 0;position:relative}
+.hist .h:before{content:"";position:absolute;top:-13px;left:0;width:18px;height:18px;border-radius:50%;background:var(--n);border:4px solid var(--o);z-index:1}
+.hist .h:last-child:before{background:var(--o);box-shadow:0 0 0 6px #FA500033}
+.hist .f{font:700 22px/1 BS;color:var(--o2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.hist h4{font:700 15px/1.3 PJ;margin-bottom:6px}
+.hist p{font-size:13px;color:var(--t2)}
+.obras{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+.obra{position:relative;border-radius:14px;overflow:hidden;background:var(--n3);aspect-ratio:16/10}
+.obra.g{aspect-ratio:auto}
+.obra img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.obra:hover img{transform:scale(1.04)}
+.obra figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(#0000,#0B0A0Df2);font-size:13px;color:var(--t2)}
+.obra figcaption b{display:block;font:700 17px/1.2 PJ;color:var(--t);margin-bottom:2px}
+.acu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.acu div{background:var(--n2);border:1px solid #ffffff12;border-radius:14px;padding:20px 20px 22px}
+.acu b{display:block;font:700 16px/1.3 PJ;margin-bottom:8px}
+.acu b em{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#FA50001f;color:var(--o2);font:700 13px/1 BS;font-style:normal;margin-right:10px;vertical-align:1px}
+.acu p{font-size:14px;color:var(--t2)}
+
+/* PROBLEMA → SOLUCIÓN */
+.conv{display:grid;grid-template-columns:1.15fr .55fr 1.3fr;gap:18px;align-items:stretch;overflow:hidden;border:1px solid #ffffff14;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#1c1920,#0f0d11);padding:26px}
+.cv-a .campo{position:relative;height:300px;border-radius:12px;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#0000 0 28px),repeating-linear-gradient(90deg,#ffffff05 0 1px,#0000 0 28px)}
+.campo i{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--t3);font-style:normal;white-space:nowrap}
+.campo i.l{width:auto;height:auto;margin:0;transform:translate(-50%,-50%);padding:5px 9px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff1f;font:700 11px/1 BS;letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
+.conv.in-v .campo i{animation:conv 5.2s var(--ease) var(--d) infinite}
+@keyframes conv{0%{left:var(--x);top:var(--y);opacity:0}10%{opacity:1;background:var(--t3)}55%{left:100%;top:50%;opacity:1;background:var(--o)}62%,100%{left:100%;top:50%;opacity:0}}
+.cv-n{font-size:13px;color:var(--t3);margin-top:12px}
+.cv-b{display:grid;place-items:center}
+.nucleo{width:100%;max-width:150px;aspect-ratio:1;border-radius:50%;background:var(--g);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 0 #FA500055;transform:scale(.7);opacity:.4;transition:transform 1s var(--ease) 1.2s,opacity .6s 1.2s}
+.conv.in-v .nucleo{transform:none;opacity:1;animation:nuc 2.6s 2.2s infinite}
+@keyframes nuc{60%{box-shadow:0 0 0 22px #FA500000}100%{box-shadow:0 0 0 0 #FA500000}}
+.nucleo b{font:800 34px/1 PJ;letter-spacing:-.03em}
+.nucleo span{font:700 10.5px/1.25 BS;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;margin-top:6px}
+.cv-c{display:grid;gap:10px;align-content:start}
+.mom{display:flex;gap:14px;align-items:flex-start;background:#0B0A0Dcc;border:1px solid #ffffff14;border-left:4px solid var(--cc);border-radius:12px;padding:14px 16px;opacity:0;transform:translateX(24px);transition:opacity .7s var(--d),transform .9s var(--ease) var(--d)}
+.conv.in-v .mom{opacity:1;transform:none}
+.mom .bo{width:34px;height:34px;font-size:14px;background:var(--cc)}
+.mom h4{font:700 15.5px/1.3 PJ}
+.mom p{font-size:13.5px;color:var(--t2)}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.cifras div{border-top:2px solid #ffffff1f;padding:18px 4px 0}
+.cifras b{display:block;font:700 clamp(40px,4.6vw,64px)/.95 BS;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifras span{font-size:13.5px;color:var(--t2)}
+
+/* ALCANCE */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.tr1{border-radius:16px;padding:24px 24px 26px;background:var(--n2);border:1px solid #ffffff12;display:flex;align-items:center;gap:20px}
+.tr1 b{font:700 clamp(64px,7vw,104px)/.8 BS;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.tr1 span{font:600 15px/1.4 PJ;color:var(--t)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.caja{border-radius:16px;padding:24px;background:var(--n2);border:1px solid #ffffff12}
+.caja .tag{margin-bottom:16px}
+.lst{list-style:none;display:grid;gap:10px}
+.lst li{position:relative;padding-left:26px;font-size:15px;color:var(--t2)}
+.lst li b{color:var(--t)}
+.lst li:before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.lst.x li:before{background:none;border:2px solid var(--b);width:10px;height:10px;border-radius:50%}
+
+/* ARQUITECTURA */
+.arq{border:1px solid #ffffff14;border-radius:18px;background:radial-gradient(90% 120% at 50% 0%,#1c1920,#0f0d11);padding:18px;overflow-x:auto}
+.arq svg{display:block;width:100%;min-width:760px;height:auto}
+.arq .ruta{fill:none;stroke:#ffffff33;stroke-width:2.5;stroke-dasharray:6 7;animation:flu 1.4s linear infinite}
+.arq .ruta.fut{stroke:#ffffff1f}
+@keyframes flu{to{stroke-dashoffset:-26}}
+.arq .pk{fill:#FA5000;filter:drop-shadow(0 0 6px #FA5000)}
+.arq .nd rect{fill:#141217;stroke:#ffffff2e;stroke-width:1.5}
+.arq .nd.via rect{fill:url(#gh);stroke:none}
+.arq .nd.ap rect{stroke:#F2A33A}
+.arq .nd.app rect{stroke:#2BB3C0}
+.arq .nd.lock rect{stroke:#2BB3C0;stroke-dasharray:5 4}
+.arq .nd.fut rect{fill:none;stroke:#ffffff2a;stroke-dasharray:4 4}
+.arq .t1{font:700 15px BS;letter-spacing:.12em;fill:#F5F1EC}
+.arq .t1.b{font-size:18px}
+.arq .t2{font:500 14px PJ;fill:#d6cdd1}
+.arq .t3{font:700 13px BS;letter-spacing:.08em;fill:#81787d}
+.dos2{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:34px}
+.ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#ffffff12;border:1px solid #ffffff12;border-radius:14px;overflow:hidden}
+.ds div{background:var(--n2);padding:14px 16px}
+.ds b{display:block;font:700 14.5px/1.3 PJ}
+.ds span{font-size:13px;color:var(--t2)}
+.guard{display:flex;flex-wrap:wrap;gap:10px}
+.guard span{font:600 14px/1.3 PJ;padding:11px 15px 11px 36px;border:1px solid #ffffff24;border-radius:30px;position:relative}
+.guard span:before{content:"";position:absolute;left:14px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--g)}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stack div{border-radius:14px;padding:20px;background:var(--n2);border:1px solid #ffffff12}
+.stack h4{font:700 16px/1.3 PJ;margin-bottom:6px}
+.stack p{font-size:13.5px;color:var(--t2)}
+
+/* EJEMPLO */
+.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,340px);gap:clamp(24px,4vw,56px);align-items:start}
+.cons{border-radius:16px;border:1px solid #ffffff1c;background:#121015;overflow:hidden}
+.cons .ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1a171d;border-bottom:1px solid #ffffff14}
+.cons .ch .lg{font:600 14px PJ;color:var(--t2)}
+.cons .ch .lg b{font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cons .ch .st{font:700 11px BS;letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.paso{padding:18px;border-bottom:1px solid #ffffff0f;opacity:.18;transition:opacity .5s}
+.paso.on{opacity:1}
+.paso .n{display:block;font:700 12px/1 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--o2);margin-bottom:12px}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff12;border-radius:10px;overflow:hidden}
+.ev div{background:#18151b;padding:10px 12px}
+.ev span{display:block;font:700 10px/1.2 BS;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.ev b{font:600 14px/1.3 PJ}
+.msg{font-size:15px;line-height:1.55;background:#1d1a21;border-left:3px solid var(--o);border-radius:8px;padding:12px 14px}
+.fu{font-size:12.5px;color:var(--t3);margin-top:8px}
+.btnap{position:relative;height:46px;border-radius:10px;overflow:hidden;font:700 14px/46px PJ;text-align:center}
+.btnap span{position:absolute;inset:0;transition:transform .6s var(--ease)}
+.btnap span:first-child{background:var(--g);color:#fff}
+.btnap span:last-child{background:#2BB3C022;color:#8fe3ea;transform:translateY(100%)}
+.paso.ok .btnap span:first-child{transform:translateY(-100%)}
+.paso.ok .btnap span:last-child{transform:none}
+.tel{border-radius:34px;padding:11px;background:#000;box-shadow:0 0 0 1px #ffffff24,0 40px 80px -30px #000;aspect-ratio:9/17.5;position:sticky;top:90px}
+.tel .pan{height:100%;border-radius:24px;background:#F5F1EC;color:#1A1418;overflow:hidden;display:flex;flex-direction:column}
+.tel .hd{padding:14px 16px;background:#1A1418;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.tel .hd b{font:800 18px PJ;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tel .hd span{font:700 10px BS;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:12px 12px 4px}
+.chips i{font:700 10px/1 BS;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:6px 8px;border-radius:20px;background:#e6dfd8;color:#5E5560;transition:background .4s,color .4s}
+.chips i.on{background:#1A1418;color:#fff}
+.tel .vista{position:relative;flex:1}
+.tel .bu{position:absolute;left:12px;right:12px;top:12px;background:#fff;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 6px 18px -8px #1a141833;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease)}
+.tel .bu.on{opacity:1;transform:none}
+.tel .bu small{display:block;font:700 10px BS;letter-spacing:.12em;text-transform:uppercase;color:#D44400;margin-bottom:5px}
+.tel .esp{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font:600 13px/1.4 PJ;color:#81787d;transition:opacity .4s}
+.tel .vista.hay .esp{opacity:0}
+.tel .pie{font-size:10.5px;color:#5E5560;padding:10px 14px 14px;text-align:center}
+
+/* PLAN */
+.linea{display:flex;gap:4px;margin-bottom:8px}
+.tramo{position:relative;padding-top:28px;min-width:0}
+.tramo:before{content:"";position:absolute;left:0;right:0;top:9px;height:6px;border-radius:3px;background:var(--cc);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) var(--d)}
+.linea.in-v .tramo:before{transform:none}
+.tramo .pt{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--n);border:4px solid var(--cc);z-index:1}
+.tramo b{display:block;font:700 22px/1.1 BS;text-transform:uppercase;letter-spacing:.04em}
+.tramo small{display:block;font:700 11px/1.3 BS;letter-spacing:.08em;text-transform:uppercase;color:var(--cc);margin:4px 0 6px}
+.tramo p{font-size:13px;color:var(--t2);padding-right:10px}
+.gantt{border:1px solid #ffffff14;border-radius:14px;background:var(--n2);overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative}
+.gantt .gi{min-width:1180px;position:relative}
+.g-row{display:grid;grid-template-columns:270px 1fr;align-items:stretch;border-bottom:1px solid #ffffff0b;position:relative}
+.g-row .lb{position:sticky;left:0;z-index:3;background:var(--n2);padding:10px 14px 10px 16px;font:600 13px/1.3 PJ;border-right:1px solid #ffffff12;display:flex;align-items:center;gap:10px}
+.g-row .lb small{display:block;font:500 11px/1.3 PJ;color:var(--t3)}
+.g-row .lb i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--cc)}
+.g-row .tk{position:relative;min-height:54px}
+.g-grp .lb{font:700 12px/1 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--cc);padding-top:16px;padding-bottom:8px}
+.g-grp .tk{min-height:0}
+.g-head .lb{font:700 11px BS;letter-spacing:.14em;color:var(--t3);text-transform:uppercase}
+.g-head .tk{height:52px}
+.g-head .sem{position:absolute;top:0;bottom:0;border-left:1px solid #ffffff14;padding:9px 0 0 7px;font:700 10px/1.2 BS;color:var(--t3);letter-spacing:.08em;text-transform:uppercase}
+.g-head .sem b{display:block;font:700 16px/1 BS;color:var(--t);letter-spacing:.02em}
+.g-bg{position:absolute;top:0;bottom:0;left:270px;right:0;pointer-events:none;z-index:1}
+.g-bg .vl{position:absolute;top:0;bottom:0;border-left:1px solid #ffffff09}
+.g-bg .fer{position:absolute;top:52px;bottom:0;background:repeating-linear-gradient(-45deg,#F2A33A14 0 6px,#0000 0 12px);border-inline:1px dashed #F2A33A44}
+.g-bg .fer span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font:700 10px BS;letter-spacing:.14em;color:#F2A33Aaa;text-transform:uppercase}
+.g-bg .hoy{position:absolute;top:52px;bottom:0;border-left:2px solid var(--o);z-index:4}
+.g-bg .hoy span{position:absolute;top:8px;left:4px;background:var(--o);color:#fff;font:700 10px BS;letter-spacing:.12em;padding:4px 6px;border-radius:3px;white-space:nowrap;text-transform:uppercase}
+.bar{position:absolute;top:50%;height:22px;margin-top:-11px;border-radius:11px;background:var(--cc);display:flex;align-items:center;padding:0 10px;font:700 11px/1 PJ;color:#0B0A0D;white-space:nowrap;overflow:hidden;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--ease) var(--d,0s);z-index:2}
+.bar.cont{background:repeating-linear-gradient(90deg,var(--cc) 0 10px,#0000 0 15px);height:6px;margin-top:-3px;padding:0;opacity:.8}
+.gantt.in-v .bar{transform:none}
+.hito{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:4px solid var(--o);transform:scale(0);z-index:5;transition:transform .6s var(--ease) var(--d,0s)}
+.gantt.in-v .hito{transform:none}
+.hl{position:absolute;top:50%;margin:-27px 0 0 10px;font:700 11px/1 BS;letter-spacing:.06em;color:var(--t);white-space:nowrap;z-index:5;opacity:0;transition:opacity .6s var(--d,0s)}
+.gantt.in-v .hl{opacity:1}
+.hl.izq{margin-left:-12px;transform:translateX(-100%)}
+.ley{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:13px;color:var(--t2)}
+.ley span{display:flex;align-items:center;gap:8px}
+.ley i{width:16px;height:10px;border-radius:5px;background:var(--cc)}
+.ley i.dm{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--o)}
+.ley i.ct{height:5px;background:repeating-linear-gradient(90deg,var(--t2) 0 5px,#0000 0 8px)}
+.ley i.fr{background:repeating-linear-gradient(-45deg,#F2A33A66 0 3px,#0000 0 6px);border:1px dashed #F2A33A;border-radius:2px}
+.hor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hor div{border:1px dashed #ffffff2a;border-radius:14px;padding:20px}
+.hor span{font:700 12px/1 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--o2)}
+.hor h4{font:700 18px/1.3 PJ;margin:8px 0 6px}
+.hor p{font-size:14px;color:var(--t2)}
+
+/* HITOS */
+.hitos{display:grid;border-top:1px solid #ffffff24}
+.hitoc{display:grid;grid-template-columns:80px 150px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid #ffffff12;align-items:start}
+.hitoc .cod{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:3px solid var(--o);font:700 22px/1 BS;color:var(--t)}
+.hitoc.lz .cod{background:var(--g);border-color:transparent}
+.hitoc .fe{font:700 28px/.95 BS;text-transform:uppercase}
+.hitoc .fe small{display:block;font:700 11px/1.3 BS;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-top:6px}
+.hitoc h4{font:700 16px/1.3 PJ;margin-bottom:6px}
+.hitoc p{font-size:13.5px;color:var(--t2)}
+.hitoc .hq span{display:block;font:700 11px/1.2 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:5px}
+.hitoc .hq b{font:600 14px/1.4 PJ}
+.hitoc.lz{background:linear-gradient(90deg,#FA50001a,#0000 70%)}
+
+/* QUINCENAS */
+.sems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sem{border:1px solid #ffffff12;border-radius:14px;background:var(--n2);padding:18px 18px 20px;position:relative;overflow:hidden}
+.sem:before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--g)}
+.sem .cb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.sem .cb b{font:700 28px/.9 BS;color:var(--o2)}
+.sem .cb span{font:700 12px/1.3 BS;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);text-align:right}
+.sem h5{font:700 11px/1.2 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);margin:12px 0 6px}
+.sem ul{list-style:none;display:grid;gap:5px}
+.sem li{font-size:13.2px;color:var(--t2);padding-left:14px;position:relative}
+.sem li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--o)}
+.sem .hh{display:inline-block;margin-top:12px}
+.sem .hh{font:700 11px BS;letter-spacing:.12em;color:#fff;background:var(--g);padding:5px 9px;border-radius:20px;text-transform:uppercase}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kpi{border:1px solid #ffffff14;border-radius:16px;padding:20px;background:linear-gradient(160deg,#1c1920,#121015);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.kpi:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--cc);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) calc(var(--d) + .2s)}
+.kpi.in-v:before{transform:none}
+.kpi .bo{width:34px;height:34px;font-size:15px;background:var(--cc);margin-bottom:14px}
+.kpi h4{font:700 24px/1 BS;text-transform:uppercase;letter-spacing:.04em}
+.kpi>b{font:600 13px/1.3 PJ;color:var(--o2);margin:4px 0 10px}
+.kpi p{font-size:13.5px;color:var(--t2);flex:1}
+.kpi .lb{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff14;display:grid;gap:3px}
+.kpi .lb span{font:700 11px/1.3 BS;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff14;border:1px solid #ffffff14;border-radius:16px;overflow:hidden}
+.dec div{background:var(--n);padding:20px}
+.dec b{display:block;font:700 30px/1 BS;text-transform:uppercase;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.dec p{font-size:13.5px;color:var(--t2)}
+
+/* EQUIPOS */
+.eqh{display:flex;align-items:center;gap:14px;margin:0 0 16px;font:700 13px/1.3 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--t2)}
+.eqh img{height:20px;width:auto}
+.eqh:after{content:"";flex:1;height:3px;border-radius:2px;background:var(--g);opacity:.8}
+.eq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.per{border:1px solid #ffffff12;border-radius:16px;overflow:hidden;background:var(--n2)}
+.per .fo{aspect-ratio:1/1.02;background:#1C1920;position:relative;overflow:hidden}
+.per .fo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .35s}
+.per.in-v .fo:after{transform:none}
+.per .fo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05);transition:filter .8s,transform 1.2s var(--ease)}
+.per:hover .fo img{filter:none;transform:scale(1.03)}
+.per .fo .ini{position:absolute;inset:0;display:grid;place-items:center;font:700 64px/1 BS;color:transparent;-webkit-text-stroke:1.5px #ffffff55;background:radial-gradient(circle at 50% 40%,#2a2530,#141217)}
+.per .fo .ar{position:absolute;left:12px;top:12px;background:#0B0A0Dd9;color:var(--t)}
+.per .fo .ar.o{background:var(--g)}
+.per .tx{padding:14px 16px 16px}
+.per h4{font:700 15.5px/1.25 PJ}
+.per .rl{font-size:12.8px;color:var(--o2);font-weight:600;margin:3px 0 8px}
+.per p{font-size:12.8px;color:var(--t2)}
+.per.dir{grid-column:span 2;grid-row:span 2;display:grid;grid-template-rows:auto 1fr}
+.per.dir .fo{aspect-ratio:1.25}
+.per.dir .fo img{object-position:50% 18%}
+.per.dir .tx{padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.per.dir h4{font:800 34px/1 PJ;letter-spacing:-.03em}
+.tfeq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tfp{border:1px solid #ffffff12;border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;background:#121015}
+.tfp h4{font:700 15px/1.3 PJ}
+.tfp .rl{font-size:12.5px;color:#8fe3ea;margin-top:3px;font-weight:600}
+.tfp p{font-size:12.8px;color:var(--t3);margin-top:8px}
+.raci{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1000px}
+.racw{overflow-x:auto;border:1px solid #ffffff14;border-radius:14px;background:var(--n2)}
+.raci th,.raci td{padding:10px 8px;border-bottom:1px solid #ffffff0d;text-align:center}
+.raci thead th{font:700 11px/1.25 BS;letter-spacing:.06em;text-transform:uppercase;color:var(--t);vertical-align:bottom;background:#1a171d}
+.raci thead th span{color:var(--t3);font-weight:600}
+.raci thead th.mt{color:#8fe3ea}
+.raci th.rw,.raci td.rw{text-align:left;position:sticky;left:0;background:var(--n2);z-index:2;font:600 13px/1.3 PJ;min-width:230px;border-right:1px solid #ffffff12}
+.raci thead th.rw{background:#1a171d}
+.raci td span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 14px/1 BS}
+.raci .R{background:var(--o);color:#fff}
+.raci .A{background:#fff;color:#0B0A0D}
+.raci .C{background:#2BB3C044;color:#bff1f4}
+.raci .I{background:#ffffff12;color:var(--t2)}
+.raci td.sep,.raci th.sep{border-left:2px solid #2BB3C066}
+
+/* GOBERNANZA */
+.ritos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rito{border:1px solid #ffffff12;border-radius:16px;padding:20px 20px 22px;background:var(--n2);position:relative;border-top:4px solid var(--cc)}
+.rito .fr{font:700 12px/1 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--cc);margin-bottom:10px}
+.rito h4{font:700 21px/1.2 PJ;margin-bottom:8px;letter-spacing:-.01em}
+.rito p{font-size:13.5px;color:var(--t2)}
+.rito dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12;font-size:12.5px}
+.rito dt{color:var(--t3);font-weight:600}
+.esc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.esc div{padding:20px;border-radius:16px;background:#121015;border:1px solid #ffffff14}
+.esc div:last-child{background:linear-gradient(135deg,#FA50001f,#CD234914);border-color:#FA500044}
+.esc .nv{font:700 13px/1 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--o2)}
+.esc h5{font:700 15px/1.3 PJ;margin:6px 0}
+.esc p{font-size:13px;color:var(--t2)}
+
+/* PREGUNTAS */
+.preg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blq{border:1px solid #ffffff12;border-radius:16px;background:var(--n2);padding:22px 22px 10px}
+.blq .cb{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.blq .cb b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cc);color:#0B0A0D;font:700 17px/1 BS}
+.blq .cb h4{font:700 18px/1.2 PJ}
+.blq .cb span{margin-left:auto}
+.q{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-top:1px solid #ffffff0d}
+.q .nq{font:700 16px/1.4 BS;color:var(--t3)}
+.q h5{font:600 14.5px/1.4 PJ}
+.q p{grid-column:2;font-size:12.8px;color:var(--t3)}
+.q p:before{content:"Por qué: ";color:var(--t2);font-weight:600}
+
+/* LEVANTAMIENTO */
+.levn{display:flex;flex-wrap:wrap;gap:14px 48px;margin-bottom:34px}
+.levn div{display:flex;align-items:center;gap:12px}
+.levn b{font:700 clamp(52px,5.4vw,78px)/.8 BS;font-variant-numeric:tabular-nums}
+.levn .cr b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.levn span{font:700 12px/1.35 BS;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
+.olas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid #ffffff1a;position:relative}
+.olas:before{content:"";position:absolute;left:0;top:-4px;height:4px;width:100%;background:var(--g);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.2s var(--ease)}
+.olas.in-v:before{transform:none}
+.ola{padding:26px 22px 4px 0;position:relative;opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.olas.in-v .ola{opacity:1;transform:none}
+.ola+.ola{padding-left:22px;border-left:1px solid #ffffff0d}
+.ola:before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--n);border:4px solid var(--o);transform:scale(0);transition:transform .5s var(--ease) var(--d);z-index:1}
+.ola+.ola:before{left:22px}
+.olas.in-v .ola:before{transform:none}
+.ola .dia{display:block;font:700 11px/1 BS;letter-spacing:.16em;text-transform:uppercase;color:var(--t3)}
+.ola .fe{display:block;font:700 clamp(36px,3.4vw,48px)/.9 BS;text-transform:uppercase;margin:8px 0 6px}
+.ola .pq{font:600 13px/1.3 PJ;color:var(--o2);margin-bottom:12px}
+.ola ul{list-style:none}
+.ola li{display:grid;grid-template-columns:16px 1fr;gap:11px;padding:10px 0;border-top:1px solid #ffffff0d;font-size:13.5px;line-height:1.4;color:var(--t2);cursor:pointer;user-select:none}
+.ola li:hover{color:var(--t)}
+.ola li:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.ola li i{width:16px;height:16px;border:1.5px solid #ffffff55;border-radius:50%;margin-top:1px;position:relative;transition:background .3s,border-color .3s}
+.ola li.cr{color:var(--t);font-weight:600}
+.ola li.cr i{border-color:var(--o);background:#FA500026}
+.ola li.ok{color:var(--t3)}
+.ola li.ok span{text-decoration:line-through;text-decoration-color:#2BB3C099}
+.ola li.ok i{background:var(--c);border-color:var(--c)}
+.ola li.ok i:after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #0B0A0D;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ley.lv{margin-top:22px}
+.ley.lv i{width:13px;height:13px;border:1.5px solid #ffffff55;border-radius:50%;background:none}
+.ley.lv i.cr{border-color:var(--o);background:#FA500026}
+.tranq{margin-top:18px;padding:16px 22px;border-radius:12px;background:linear-gradient(90deg,#2BB3C01f,#0000);border-left:4px solid var(--c);font-size:14.5px}
+
+/* RIESGOS */
+.rsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rs{border:1px solid #ffffff12;border-radius:16px;background:var(--n2);padding:20px 22px 24px;position:relative;overflow:hidden}
+.rs:after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--c);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) calc(var(--d,0s) + .8s)}
+.rs.in-v:after{transform:none}
+.rs .cb{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.rs .n{font:700 26px/1 BS;color:var(--t3)}
+.rs .st{display:block;height:24px;overflow:hidden;border-radius:20px;text-align:center;min-width:98px}
+.rs .st span{display:block;height:24px;padding:0 10px;font:700 11px/24px BS;letter-spacing:.14em;text-transform:uppercase;transition:transform .6s var(--ease) calc(var(--d,0s) + .8s)}
+.rs .st .x{background:#CD234933;color:#ff9db1}
+.rs .st .o{background:#2BB3C02e;color:#8fe3ea}
+.rs.in-v .st span{transform:translateY(-100%)}
+.rs h5{font:700 19px/1.25 PJ;margin-bottom:8px;letter-spacing:-.01em}
+.rs p{font-size:14px;color:var(--t2)}
+
+/* COMPROMISOS */
+.comp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff14;border:1px solid #ffffff14;border-radius:16px;overflow:hidden}
+.comp div{background:var(--n);padding:24px 22px 26px}
+.comp b{display:block;font:700 clamp(38px,3.8vw,54px)/.9 BS;text-transform:uppercase;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.comp h4{font:700 16px/1.3 PJ;margin-bottom:6px}
+.comp p{font-size:13.5px;color:var(--t2)}
+
+/* CIERRE */
+.cierre{position:relative;padding:clamp(90px,14vw,180px) 0 60px;overflow:hidden;isolation:isolate}
+.cierre .ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:60% 50%;opacity:.3;transform:scale(1.12);transition:transform 6s var(--ease)}
+.cierre.in-v .ph{transform:none}
+.cierre:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--n),#0B0A0D99 40%,var(--n))}
+.kk2{font:700 13px/1 BS;letter-spacing:.2em;text-transform:uppercase;color:var(--o2);margin-bottom:14px}
+.chh{font:800 clamp(44px,10vw,160px)/.95 PJ;letter-spacing:-.055em}
+.chh .ln{display:block;overflow:hidden;padding:.02em 0 .1em}
+.chh .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.chh .ln:nth-child(2)>span{transition-delay:.12s}
+.chh.in-v .ln>span{transform:none}
+.cierre .sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.cierre .sig div{border-top:3px solid var(--o);padding-top:14px}
+.cierre .sig b{font:700 22px/1.1 BS;text-transform:uppercase;display:block;margin-bottom:6px}
+.cierre .sig p{font-size:13.5px;color:var(--t2)}
+.firma{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;margin-top:70px;padding-top:26px;border-top:1px solid #ffffff1a;font-size:12.5px;color:var(--t3)}
+.firma .lg{display:flex;gap:12px;align-items:center;font:700 15px BS;letter-spacing:.1em;text-transform:uppercase;color:var(--t2)}
+.firma .lg img{height:26px;width:auto}
+.franja{height:6px;background:var(--g)}
+
+/* ÍNDICE como línea de metro */
+.idx{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px;opacity:0;transition:opacity .5s;padding:4px 0}
+.idx.on{opacity:1}
+.idx .via{position:absolute;right:5px;top:8px;bottom:8px;width:3px;border-radius:2px;background:#ffffff1f}
+.idx a{position:relative;display:block;width:13px;height:13px;text-decoration:none}
+.idx a i{display:block;width:13px;height:13px;border-radius:50%;background:var(--n);border:3px solid #ffffff40;transition:border-color .3s,background .3s,transform .3s}
+.idx a span{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:700 11px/1 BS;letter-spacing:.1em;text-transform:uppercase;color:transparent;transition:color .3s;white-space:nowrap;pointer-events:none}
+.idx a:hover span{pointer-events:auto}
+.idx a:hover span{color:var(--t2)}
+.idx a.ps i{border-color:var(--o)}
+.idx a.ac i{background:var(--o);border-color:var(--o);transform:scale(1.25)}
+.idx a.ac span{color:var(--t)}
+
+/* brillo que sigue al cursor */
+@media (hover:hover) and (pointer:fine){
+  .acu div,.caja,.stack div,.rito,.blq,.rs,.tfp,.kpi,.sem,.comp>div,.dec>div,.esc>div,.hor>div,.tr1{transition:border-color .4s,opacity .9s var(--ease),transform .9s var(--ease);transition-delay:0s,var(--d,0s),var(--d,0s)}
+  .acu div:hover,.caja:hover,.stack div:hover,.rito:hover,.blq:hover,.rs:hover,.tfp:hover,.sem:hover,.comp>div:hover,.dec>div:hover,.esc>div:hover,.hor>div:hover,.tr1:hover{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#FA500020,#0000 62%);border-color:#ffffff2e}
+  .kpi:hover{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#FA500020,#0000 62%),linear-gradient(160deg,#1c1920,#121015)}
+}
+
+@media screen and (max-width:1100px){
+  .idx{display:none}
+  .hist{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:34px;border-top:0}
+  .hist:after{display:none}
+  .hist .h{border-top:4px solid #FA500055}
+  .hitoc{grid-template-columns:64px 120px 1fr}
+  .hitoc .hq{grid-column:3}
+  .eq,.tfeq{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .per.dir{grid-column:span 3;grid-row:auto}
+  .sems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .olas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .ola:nth-child(3){padding-left:0;border-left:0}.ola:nth-child(3):before{left:0}
+  .rsg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .conv{grid-template-columns:1fr 1fr}
+  .cv-b{grid-column:1/-1;order:-1}
+  .nucleo{max-width:120px}
+}
+@media screen and (max-width:820px){
+  .hero .sub{grid-template-columns:1fr}
+  .mh{grid-template-columns:1fr}
+  .mh .ld{grid-column:1}
+  .top .sec{display:none}
+  .pauta .it{grid-template-columns:62px 1fr 56px;gap:4px 12px}
+  .pauta .it p{grid-column:2/4;grid-row:2}
+  .pauta .it .min{grid-row:1;grid-column:3}
+  .hist{grid-template-columns:1fr;row-gap:0;margin-left:8px}
+  .hist .h{border-top:0;border-left:4px solid #FA500055;padding:0 0 22px 24px}
+  .hist .h:before{top:0;left:-12px}
+  .obras{grid-template-columns:1fr}
+  .obra.g{aspect-ratio:16/10}
+  .acu,.tres,.dos,.dos2,.stack,.ritos,.esc,.comp,.cierre .sig,.preg,.hor,.rsg{grid-template-columns:1fr}
+  .conv{grid-template-columns:1fr;padding:18px}
+  .cv-a .campo{height:220px}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ds{grid-template-columns:1fr}
+  .demo{grid-template-columns:1fr}
+  .tel{position:relative;top:0;max-width:320px;margin:0 auto;width:100%}
+  .ev{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .linea{flex-direction:column;gap:18px}
+  .tramo{flex:none!important}
+  .g-row{grid-template-columns:150px 1fr}
+  .g-row .lb{font-size:11.5px;padding:8px 8px 8px 10px;gap:7px}
+  .g-row .lb small{display:none}
+  .g-bg{left:150px}
+  .gantt .gi{min-width:980px}
+  .hitoc{grid-template-columns:56px 1fr;gap:6px 14px}
+  .hitoc>*:nth-child(n+3){grid-column:2}
+  .hitoc .cod{width:46px;height:46px;font-size:19px}
+  .sems{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .dec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eq,.tfeq{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .per.dir{grid-column:span 2}
+  .per.dir .fo{aspect-ratio:1/.85}
+  .olas{grid-template-columns:1fr;border-top:0;border-left:4px solid #ffffff1a;margin-left:8px}
+  .olas:before{top:0;left:-4px;width:4px;height:100%;background:linear-gradient(#FA5000,#CD2349);transform:scaleY(0);transform-origin:50% 0}
+  .ola,.ola+.ola{padding:0 0 26px 24px;border-left:0}
+  .ola:before,.ola+.ola:before{top:0;left:-12px}
+  .rs{padding:16px 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .rv,.mh h2 .ln>span,.hero h1 .ln>span,.chh .ln>span{opacity:1!important;transform:none!important}
+  .bar,.hito,.est .bo,.est:after,.mom,.nucleo,.ola,.olas:before,.ola:before,.rs:after,.kpi:before,.tramo:before,.hist:after,.per .fo:after,.panel .mini i{opacity:1!important;transform:none!important}
+  .rs .st span{transform:translateY(-100%)!important}
+  .campo i{opacity:.6!important;animation:none!important}
+  .arq .pk{display:none}
+  .paso{opacity:1}
+}
+@page{size:420mm 297mm;margin:0}
+@media print{
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--n)}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .top,.prog,.idx,.sk.pant,.g-bg .hoy,.ley.lv span:last-child{display:none!important}
+  .rv,.mh h2 .ln>span,.hero h1 .ln>span,.chh .ln>span,.bar,.hito,.est .bo,.est:after,.mom,.nucleo,.ola,.olas:before,.ola:before,.rs:after,.kpi:before,.tramo:before,.hist:after,.per .fo:after,.panel .mini i{opacity:1!important;transform:none!important}
+  .rs .st span{transform:translateY(-100%)!important}
+  .hl{opacity:1!important}
+  .campo i{opacity:.7!important;animation:none!important}
+  .tel .esp{display:none}
+  .paso{opacity:1}
+  .tel .bu{position:relative;left:auto;right:auto;top:auto;margin:10px 12px 0;opacity:1;transform:none}
+  .tel{aspect-ratio:auto;position:relative;top:0}
+  .hero{min-height:297mm}
+  .hero .ph{transform:none}
+  section.m{padding:56px 0 24px}
+  .mh h2{font-size:80px}
+  .mh{break-inside:avoid;break-after:avoid}
+  .mh h2 .ln{overflow:visible}
+  .cierre{break-before:page}
+  .gantt,.racw,.arq{overflow:visible}
+  .acu div,.caja,.stack div,.rito,.blq,.rs,.tfp,.kpi,.sem,.comp>div,.dec>div,.per,.hitoc,.obra,.ola,.olas,.conv,.demo,.esc>div,.hor>div{break-inside:avoid}
+  .cinta .tr{animation:none}
+}
+</style></head><body><div class="prog"></div><div class="top"><div class="lg"><img src="medios/logo-hapee-d25507bf.png" alt="Hapee"><span class="x">·</span><b>Vía</b></div><div class="sec"></div></div><nav class="idx" aria-label="Índice"><span class="via"></span><a href="#pauta"><i></i><span>Pauta</span></a><a href="#venimos"><i></i><span>De dónde venimos</span></a><a href="#problema"><i></i><span>Problema y solución</span></a><a href="#alcance"><i></i><span>Qué probamos</span></a><a href="#arquitectura"><i></i><span>Arquitectura</span></a><a href="#ejemplo"><i></i><span>Ejemplo</span></a><a href="#plan"><i></i><span>Plan</span></a><a href="#hitos"><i></i><span>Hitos</span></a><a href="#quincenas"><i></i><span>Quincenas</span></a><a href="#kpis"><i></i><span>KPIs</span></a><a href="#equipos"><i></i><span>Equipos</span></a><a href="#gobernanza"><i></i><span>Gobernanza</span></a><a href="#preguntas"><i></i><span>Preguntas</span></a><a href="#levantamiento"><i></i><span>Levantamiento</span></a><a href="#riesgos"><i></i><span>Riesgos</span></a><a href="#compromisos"><i></i><span>Compromisos</span></a></nav><header class="hero"><div class="ph" style="background-image:url(medios/estacion-2682de81.webp)"></div><div class="in"><div class="logos"><img src="medios/logo-hapee-d25507bf.png" alt="Hapee"><span class="x">×</span><span class="mt">Metro de Santiago</span></div><p class="k"><span class="pt"></span><span>Kick-off del piloto · fecha propuesta</span><span>Desafío 3.1 · Demo Day 2026</span><span>Miércoles 16 de diciembre de 2026</span></p><h1><span class="ln"><span>Vía</span></span><span class="ln"><span><i class="g">en marcha.</i></span></span></h1><div class="sub"><p class="lead">La base de trabajo del piloto: <b>una sola fuente, una sola aprobación y el mensaje correcto</b> en el canal donde ya está el pasajero.</p><div class="panel"><div class="pr"><span class="bo">V</span><div><small>Próxima estación</small><b>Pasajeros reales · día 40</b></div></div><div class="cuenta"><span id="dias">—</span><small>días</small></div><div class="mini"><span style="--cc:var(--c)"><i></i>Preparación</span><span style="--cc:var(--a)"><i></i>Marcha blanca</span><span style="--cc:var(--b)"><i></i>Operación</span><span style="--cc:var(--o)"><i></i>Evaluación</span></div></div></div></div></header><div class="cinta" aria-hidden="true"><div class="tr"><span>Una fuente<b></b></span><span>Una aprobación<b></b></span><span>Cuatro momentos<b></b></span><span>Planificando<b></b></span><span>En el andén<b></b></span><span>En combinación<b></b></span><span>Ya atrapado<b></b></span><span>Comunicaciones al mando<b></b></span><span>Una fuente<b></b></span><span>Una aprobación<b></b></span><span>Cuatro momentos<b></b></span><span>Planificando<b></b></span><span>En el andén<b></b></span><span>En combinación<b></b></span><span>Ya atrapado<b></b></span><span>Comunicaciones al mando<b></b></span><span>Una fuente<b></b></span><span>Una aprobación<b></b></span><span>Cuatro momentos<b></b></span><span>Planificando<b></b></span><span>En el andén<b></b></span><span>En combinación<b></b></span><span>Ya atrapado<b></b></span><span>Comunicaciones al mando<b></b></span><span>Una fuente<b></b></span><span>Una aprobación<b></b></span><span>Cuatro momentos<b></b></span><span>Planificando<b></b></span><span>En el andén<b></b></span><span>En combinación<b></b></span><span>Ya atrapado<b></b></span><span>Comunicaciones al mando<b></b></span></div></div><main><section class="m" id="pauta" data-c="00" data-t="Pauta"><div class="wrap"><header class="mh"><div class="est"><span class="bo">00</span><small>Estación</small></div><div><p class="kk">Kick-off · 90 minutos</p><h2><span class="ln"><span>La pauta</span></span><span class="ln"><span><i class="g">de hoy.</i></span></span></h2></div><p class="ld">Una reunión para salir con la línea piloto en camino, los accesos pedidos y cada contraparte con nombre. <b>Lo que quede abierto sale con dueño y fecha.</b></p></header><p class="sk">90 minutos · ocho bloques</p><div class="barra90 rv"><span style="--n:10;--cc:var(--o);--d:0.00s"></span><span style="--n:5;--cc:var(--o2);--d:0.10s"></span><span style="--n:10;--cc:var(--b);--d:0.20s"></span><span style="--n:15;--cc:var(--c);--d:0.30s"></span><span style="--n:15;--cc:var(--a);--d:0.40s"></span><span style="--n:10;--cc:var(--o);--d:0.50s"></span><span style="--n:20;--cc:var(--b);--d:0.60s"></span><span style="--n:5;--cc:var(--o);--d:0.70s"></span></div><div class="pauta"><div class="it" style="--cc:var(--o);--d:0.00s"><span class="h">0:00</span><h3>Bienvenida y equipos</h3><p>Quién es quién en Metro y en Hapee, quién aprueba qué y cómo nos vamos a hablar.</p><span class="min">10<small>MIN</small></span></div><div class="it" style="--cc:var(--o2);--d:0.07s"><span class="h">0:10</span><h3>De dónde venimos</h3><p>Del Demo Day a hoy: lo que ya validamos juntos en las cinco sesiones.</p><span class="min">5<small>MIN</small></span></div><div class="it" style="--cc:var(--b);--d:0.14s"><span class="h">0:15</span><h3>Qué vamos a probar</h3><p>Hipótesis, alcance del piloto, lo que queda fuera y cómo se decide al cierre.</p><span class="min">10<small>MIN</small></span></div><div class="it" style="--cc:var(--c);--d:0.21s"><span class="h">0:25</span><h3>Arquitectura y seguridad</h3><p>Cómo viaja el dato del evento hasta el pasajero, en solo lectura y sin tocar sistemas críticos.</p><span class="min">15<small>MIN</small></span></div><div class="it" style="--cc:var(--a);--d:0.28s"><span class="h">0:40</span><h3>Plan, fases e hitos</h3><p>Los 100 días del piloto, con fechas, aprobaciones y la línea base del primer mes.</p><span class="min">15<small>MIN</small></span></div><div class="it" style="--cc:var(--o);--d:0.35s"><span class="h">0:55</span><h3>Responsables y gobernanza</h3><p>Matriz de responsables, rituales, guardia y escalamiento.</p><span class="min">10<small>MIN</small></span></div><div class="it" style="--cc:var(--b);--d:0.42s"><span class="h">1:05</span><h3>Preguntas y levantamiento</h3><p>Lo que necesitamos saber y recibir para que la primera semana avance.</p><span class="min">20<small>MIN</small></span></div><div class="it" style="--cc:var(--o);--d:0.49s"><span class="h">1:25</span><h3>Acuerdos y próximos pasos</h3><p>Lo que queda resuelto antes de cortar.</p><span class="min">5<small>MIN</small></span></div></div></div></section><section class="m" id="venimos" data-c="01" data-t="De dónde venimos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">01</span><small>Estación</small></div><div><p class="kk">Cuatro meses trabajando con Metro</p><h2><span class="ln"><span>No partimos</span></span><span class="ln"><span><i class="g">de cero.</i></span></span></h2></div><p class="ld">Llegamos al piloto con el problema definido junto a Metro, el cliente mapeado en sus cuatro momentos y las fricciones de implementación ya conversadas. <b>Lo retomamos, no lo repetimos.</b></p></header><div class="hist"><div class="h rv" style="--d:0.00s"><p class="f">2026</p><h4>Demo Day de Metro</h4><p>Postulamos Vía al proceso de innovación abierta «Transformando la red que mueve la ciudad».</p></div><div class="h rv" style="--d:0.07s"><p class="f">Agosto</p><h4>Avanzamos de fase</h4><p>Seleccionados en el desafío 3.1: experiencia del cliente y gestión de contingencias.</p></div><div class="h rv" style="--d:0.14s"><p class="f">Sept · oct</p><h4>Cinco sesiones con Metro</h4><p>Problema y cliente, empatía y ecosistema, propuesta de valor, visión y roadmap, validación y piloto.</p></div><div class="h rv" style="--d:0.21s"><p class="f">Octubre</p><h4>La estación en 3D</h4><p>Universidad de Chile, caminable en el navegador, con Vía orientando al pasajero.</p></div><div class="h rv" style="--d:0.00s"><p class="f">Noviembre</p><h4>Pitch final</h4><p>«Partamos con una línea»: tres meses para medir, con Comunicaciones al mando del mensaje.</p></div><div class="h rv" style="--d:0.07s"><p class="f">Diciembre</p><h4>Piloto adjudicado</h4><p>Vía pasa del concurso a la operación real.</p></div><div class="h rv" style="--d:0.14s"><p class="f">Hoy</p><h4>Kick-off</h4><p>Partimos con el equipo completo, el plan día a día y las preguntas que nos faltan.</p></div></div><div class="obras"><figure class="obra g rv"><img src="medios/punto-qr-585497be.webp" alt="Estación 3D con el punto Vía" loading="lazy"><figcaption><b>La estación 3D</b>hapee.ai/via · Universidad de Chile, Línea 1</figcaption></figure><figure class="obra rv" style="--d:.08s"><img src="medios/contingencia-0402f3af.webp" alt="Contingencia simulada" loading="lazy"><figcaption><b>Contingencia simulada</b>La pantalla avisa y Vía orienta</figcaption></figure><figure class="obra rv" style="--d:.16s"><img src="medios/chat-viaje-c1bebc10.webp" alt="Chat de Vía durante el viaje" loading="lazy"><figcaption><b>Arriba del tren</b>El mismo chat sigue contigo</figcaption></figure></div><p class="sk" style="margin-top:56px">Lo que ya confirmamos en sesión con Metro</p><div class="acu"><div class="rv" style="--d:0.00s"><b><em>01</em>La App Metro expone API</b><p>La integración con el canal principal no requiere desarrollo sobre su backend.</p></div><div class="rv" style="--d:0.07s"><b><em>02</em>El flujo de hoy</b><p>El Centro de Control detecta el evento y Comunicaciones aprueba el mensaje antes de publicarlo.</p></div><div class="rv" style="--d:0.14s"><b><em>03</em>X manda en contingencia</b><p>Es el canal más masivo y el que el cliente revisa primero, aunque su operación es informal.</p></div><div class="rv" style="--d:0.00s"><b><em>04</em>El cliente, en cuatro momentos</b><p>Planificando, en el andén, en combinación o ya atrapado por la interrupción.</p></div><div class="rv" style="--d:0.07s"><b><em>05</em>Dos dueños claros</b><p>Centro de Control es dueño del dato; Comunicaciones, del mensaje.</p></div><div class="rv" style="--d:0.14s"><b><em>06</em>Dos líneas rojas</b><p>Vía no toca sistemas críticos de seguridad ni reemplaza la aprobación humana.</p></div></div></div></section><section class="m" id="problema" data-c="02" data-t="El problema y la solución"><div class="wrap"><header class="mh"><div class="est"><span class="bo">02</span><small>Estación</small></div><div><p class="kk">Desafío 3.1 · experiencia del cliente y gestión de contingencias</p><h2><span class="ln"><span>De 30 a 1.</span></span><span class="ln"><span><i class="g">De 1 a 4.</i></span></span></h2></div><p class="ld">En una contingencia, cada canal dice algo distinto y el pasajero queda sin saber qué pasa, cuánto dura y qué hacer. <b>Vía toma el evento oficial, Comunicaciones lo aprueba una vez y el mensaje llega coherente, adaptado al momento de cada pasajero.</b></p></header><div class="conv"><div class="cv-a"><p class="sk">Hoy · más de 30 canales</p><div class="campo"><i class="l" style="--x:7.0%;--y:17.0%;--d:2.01s">App</i><i class="l" style="--x:62.1%;--y:19.1%;--d:0.72s">X</i><i class="l" style="--x:25.0%;--y:68.6%;--d:0.88s">Pantallas</i><i class="l" style="--x:66.7%;--y:61.0%;--d:0.83s">Sonorización</i><i class="l" style="--x:49.9%;--y:43.8%;--d:2.10s">Personal</i><i class="l" style="--x:87.7%;--y:15.4%;--d:0.29s">Redes</i><i class="l" style="--x:83.1%;--y:40.2%;--d:1.11s">Web</i><i class="l" style="--x:33.1%;--y:37.2%;--d:4.59s">Andén</i><i class="" style="--x:23.2%;--y:25.4%;--d:2.89s"></i><i class="" style="--x:50.9%;--y:84.3%;--d:4.06s"></i><i class="" style="--x:35.2%;--y:24.3%;--d:4.05s"></i><i class="" style="--x:87.1%;--y:10.4%;--d:3.58s"></i><i class="" style="--x:77.2%;--y:60.1%;--d:1.20s"></i><i class="" style="--x:71.3%;--y:66.4%;--d:1.09s"></i><i class="" style="--x:58.6%;--y:25.5%;--d:0.39s"></i><i class="" style="--x:33.6%;--y:34.7%;--d:2.02s"></i><i class="" style="--x:59.0%;--y:74.9%;--d:4.62s"></i><i class="" style="--x:86.1%;--y:87.5%;--d:3.83s"></i><i class="" style="--x:31.1%;--y:22.1%;--d:3.07s"></i><i class="" style="--x:50.8%;--y:62.0%;--d:0.63s"></i><i class="" style="--x:21.8%;--y:81.7%;--d:2.97s"></i><i class="" style="--x:63.0%;--y:15.7%;--d:2.04s"></i><i class="" style="--x:80.6%;--y:59.9%;--d:4.76s"></i><i class="" style="--x:22.1%;--y:44.4%;--d:3.88s"></i><i class="" style="--x:42.5%;--y:71.1%;--d:2.78s"></i><i class="" style="--x:15.7%;--y:15.9%;--d:4.72s"></i><i class="" style="--x:15.8%;--y:23.5%;--d:1.74s"></i><i class="" style="--x:64.5%;--y:76.3%;--d:2.39s"></i><i class="" style="--x:46.8%;--y:71.1%;--d:1.48s"></i><i class="" style="--x:36.5%;--y:57.0%;--d:3.13s"></i></div><p class="cv-n">Cada canal arma su mensaje por separado. El pasajero queda armando el puzzle solo.</p></div><div class="cv-b"><div class="nucleo"><b>Vía</b><span>1 fuente · 1 aprobación</span></div></div><div class="cv-c"><p class="sk">Mañana · un mensaje por momento del viaje</p><div class="mom" style="--cc:var(--o);--d:1.60s"><span class="bo">01</span><div><h4>Planificando</h4><p>Si su ruta funciona y qué alternativa tomar antes de salir.</p></div></div><div class="mom" style="--cc:var(--a);--d:1.78s"><span class="bo">02</span><div><h4>En el andén</h4><p>Qué pasa, cuánto falta y si le conviene esperar o salir.</p></div></div><div class="mom" style="--cc:var(--b);--d:1.96s"><span class="bo">03</span><div><h4>En combinación</h4><p>Si la otra línea funciona y por dónde redirigir.</p></div></div><div class="mom" style="--cc:var(--c);--d:2.14s"><span class="bo">04</span><div><h4>Ya atrapado</h4><p>Qué pasó, cuánto dura y qué hacer ahora.</p></div></div></div></div><div class="cifras"><div><b>+30</b><span>canales informan hoy cada contingencia, uno a uno</span></div><div><b>30 → 1</b><span>una fuente oficial y una sola aprobación</span></div><div><b>1 → 4</b><span>un mensaje adaptado a cada momento del viaje</span></div><div><b>0</b><span>mensajes publicados sin aprobación humana</span></div></div></div></section><section class="m" id="alcance" data-c="03" data-t="Qué vamos a probar"><div class="wrap"><header class="mh"><div class="est"><span class="bo">03</span><small>Estación</small></div><div><p class="kk">Hipótesis y alcance del piloto</p><h2><span class="ln"><span>Una línea,</span></span><span class="ln"><span><i class="g">tres meses, una decisión.</i></span></span></h2></div><p class="ld">La hipótesis del piloto, en una frase: <b>si Vía entrega en la App Metro un mensaje único y aprobado durante contingencias reales, baja el tiempo entre la detección del evento y el aviso útil al cliente, y el mensaje es el mismo en los canales conectados.</b> Las metas se fijan con Metro sobre la línea base del primer mes.</p></header><div class="tres"><div class="tr1 rv"><b data-n="1">1</b><span>línea o estación piloto, a definir con Metro</span></div><div class="tr1 rv" style="--d:.08s"><b data-n="90">90</b><span>días de piloto: 30 de preparación, 10 de marcha blanca y 50 con clientes reales</span></div><div class="tr1 rv" style="--d:.16s"><b data-n="1">1</b><span>decisión al cierre, con datos: ampliar, ajustar, escalar o descartar</span></div></div><div class="dos"><div class="caja ok rv"><span class="tag v">Incluye</span><ul class="lst"><li>Lectura de la fuente oficial de eventos del Centro de Control, <b>solo lectura</b></li><li><b>Consola de aprobación</b> para Comunicaciones: aprueba una vez</li><li>Agente en la <b>App Metro, vía su API</b>, en la línea piloto</li><li>Adaptación del mensaje a los <b>cuatro momentos del viaje</b></li><li><b>Derivación a humano</b> cuando no hay dato oficial</li><li>Registro de lo que preguntan los pasajeros, como insumo para el siguiente evento</li></ul></div><div class="caja no rv" style="--d:.08s"><span class="tag r">Queda fuera</span><ul class="lst x"><li>Sistemas críticos de seguridad y control operacional</li><li>Cámaras y flujo de personas en estaciones</li><li>Pantallas y sonorización en esta fase</li><li>Publicar cualquier mensaje sin aprobación humana</li><li>Datos personales más allá de la sesión</li></ul></div></div><p class="nota"><b>Usuarios del piloto:</b> clientes que usan la App Metro en la línea piloto durante una contingencia. Comunicaciones como aprobador. Centro de Control como fuente del dato.</p></div></section><section class="m" id="arquitectura" data-c="04" data-t="Arquitectura y seguridad"><div class="wrap"><header class="mh"><div class="est"><span class="bo">04</span><small>Estación</small></div><div><p class="kk">Cómo viaja el dato, de punta a punta</p><h2><span class="ln"><span>Solo lectura,</span></span><span class="ln"><span><i class="g">siempre con aprobación.</i></span></span></h2></div><p class="ld">Vía lee el evento que el Centro de Control ya registra, redacta un mensaje anclado a ese dato y lo deja listo en una consola. <b>Comunicaciones aprueba una vez y el mensaje sale adaptado a cada momento del viaje.</b> Nada se publica solo y nada toca la operación.</p></header><div class="arq rv"><svg viewBox="0 0 1200 520" role="img" aria-label="Flujo del dato: Centro de Control, conector de solo lectura, motor Vía, consola de Comunicaciones, App Metro">
+<defs><linearGradient id="gh" x1="0" x2="1"><stop offset="0" stop-color="#FA5000"/><stop offset="1" stop-color="#CD2349"/></linearGradient></defs>
+<path id="p1" class="ruta" d="M230 150 H330"/><path id="p2" class="ruta" d="M510 150 H600"/><path id="p3" class="ruta" d="M780 150 H860 V150"/><path id="p4" class="ruta" d="M960 205 V300"/>
+<path id="p5" class="ruta fut" d="M1050 360 H1120"/><path id="p6" class="ruta" d="M690 215 V340 H610"/><path id="p7" class="ruta" d="M690 215 V430"/>
+<circle r="6" class="pk"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+<circle r="6" class="pk"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+<g class="nd"><rect x="20" y="95" width="210" height="110" rx="14"/><text x="40" y="132" class="t1">CENTRO DE CONTROL</text><text x="40" y="160" class="t2">Registro oficial</text><text x="40" y="182" class="t2">del evento</text></g>
+<g class="nd lock"><rect x="330" y="95" width="180" height="110" rx="14"/><text x="350" y="132" class="t1">CONECTOR</text><text x="350" y="160" class="t2">Solo lectura</text><text x="350" y="182" class="t2">ambiente controlado</text></g>
+<g class="nd via"><rect x="600" y="85" width="180" height="130" rx="16"/><text x="620" y="125" class="t1 b">MOTOR VÍA</text><text x="620" y="153" class="t2">Sobre Hapee · AWS</text><text x="620" y="175" class="t2">Redacta y adapta</text><text x="620" y="197" class="t2">a 4 momentos</text></g>
+<g class="nd ap"><rect x="860" y="95" width="200" height="110" rx="14"/><text x="880" y="132" class="t1">COMUNICACIONES</text><text x="880" y="160" class="t2">Consola: aprueba</text><text x="880" y="182" class="t2">una sola vez</text></g>
+<g class="nd app"><rect x="870" y="300" width="180" height="110" rx="14"/><text x="890" y="337" class="t1">APP METRO</text><text x="890" y="365" class="t2">vía su API</text><text x="890" y="387" class="t2">línea piloto</text></g>
+<g class="nd fut"><rect x="1120" y="300" width="70" height="120" rx="12"/><text x="1133" y="335" class="t3">WA</text><text x="1133" y="362" class="t3">X</text><text x="1133" y="389" class="t3">QR</text><text x="1128" y="412" class="t3">fase 2</text></g>
+<g class="nd sm"><rect x="430" y="300" width="180" height="80" rx="12"/><text x="448" y="333" class="t1">SIN DATO</text><text x="448" y="360" class="t2">Deriva a humano</text></g>
+<g class="nd sm"><rect x="590" y="430" width="200" height="80" rx="12"/><text x="608" y="463" class="t1">REGISTRO</text><text x="608" y="490" class="t2">Trazabilidad y métricas</text></g>
+</svg></div><div class="dos2"><div><p class="sk">Dataset mínimo del evento · propuesta a validar con Centro de Control</p><div class="ds"><div><b>Línea y tramo</b><span>Estaciones afectadas y sentido</span></div><div><b>Tipo de evento</b><span>Demora, interrupción o cambio de servicio</span></div><div><b>Hora de inicio</b><span>Y cada actualización del registro</span></div><div><b>Estimación oficial</b><span>Solo si el Centro de Control la registra</span></div><div><b>Alternativas oficiales</b><span>Las que Metro defina para ese tramo</span></div><div><b>Estado</b><span>Activo, actualizado o normalizado</span></div></div></div><div><p class="sk">Reglas que no se negocian</p><div class="guard"><span>Nunca publica sin aprobación humana</span><span>Solo lee el dato del evento</span><span>No toca sistemas críticos</span><span>Responde anclado a la fuente oficial, sin generación libre sobre el estado del servicio</span><span>Sin dato oficial, deriva a una persona</span><span>Sin identificadores del pasajero más allá de la sesión</span></div></div></div><p class="sk" style="margin-top:46px">La plataforma</p><div class="stack"><div class="rv" style="--d:0.00s"><h4>Cloud-native en AWS</h4><p>Plataforma propietaria, escalado automático: crece en el peak de la contingencia y vuelve a su base.</p></div><div class="rv" style="--d:0.07s"><h4>Multi-motor</h4><p>GPT, Gemini y Claude, eligiendo el mejor motor según la tarea.</p></div><div class="rv" style="--d:0.14s"><h4>MCP nativo con Claude</h4><p>El agente opera con herramientas y contexto de forma segura y estructurada.</p></div><div class="rv" style="--d:0.00s"><h4>Serverless desacoplado</h4><p>Backend serverless y consola en React; integraciones por API con los sistemas del operador.</p></div><div class="rv" style="--d:0.07s"><h4>Cifrado y auditoría</h4><p>Cifrado en tránsito y en reposo, trazabilidad de cada interacción.</p></div><div class="rv" style="--d:0.14s"><h4>Ley 21.719</h4><p>Diseño conforme a la ley de protección de datos personales.</p></div></div><p class="nota">El motor ya está en producción con clientes reales: más de 2.000 clientes automatizados y respuesta del agente de unos 2,4 segundos. El piloto no es inventar la tecnología: es adaptarla al operador.</p></div></section><section class="m" id="ejemplo" data-c="05" data-t="Así funciona una contingencia"><div class="wrap"><header class="mh"><div class="est"><span class="bo">05</span><small>Estación</small></div><div><p class="kk">Ejemplo ilustrativo</p><h2><span class="ln"><span>Un evento,</span></span><span class="ln"><span><i class="g">cuatro respuestas.</i></span></span></h2></div><p class="ld">Del registro del Centro de Control al teléfono del pasajero, en tres pasos y una sola aprobación. <b>Ejemplo ilustrativo: la línea, las estaciones, la causa, los tiempos y la alternativa son de muestra; la línea piloto se define con Metro.</b></p></header><div class="demo"><div class="cons"><div class="ch"><span class="lg"><b>Vía</b> · Consola de aprobación</span><span class="st">Ambiente de prueba</span></div><div class="paso p0"><span class="n">1 · Centro de Control</span><div class="ev"><div><span>Línea</span><b>L1</b></div><div><span>Tramo</span><b>U. de Chile → Baquedano</b></div><div><span>Sentido</span><b>Los Dominicos</b></div><div><span>Tipo</span><b>Interrupción</b></div><div><span>Inicio</span><b>08:12</b></div><div><span>Estimación</span><b>20 min</b></div></div></div><div class="paso p1"><span class="n">2 · Borrador de Vía</span><p class="msg">Línea 1: servicio interrumpido entre Universidad de Chile y Baquedano, dirección Los Dominicos. Tiempo estimado: 20 minutos. Alternativa: buses por Alameda.</p><p class="fu">Fuente: registro oficial del evento · 4 versiones por momento listas</p></div><div class="paso p2"><span class="n">3 · Comunicaciones</span><div class="btnap"><span>Aprobar una vez</span><span>Aprobado · sale a los canales conectados</span></div></div></div><div class="tel"><div class="pan"><div class="hd"><b>Vía</b><span>en la App</span></div><div class="chips"><i>Planificando</i><i>En el andén</i><i>En combinación</i><i>Ya atrapado</i></div><div class="vista"><p class="esp">Esperando el mensaje aprobado por Comunicaciones</p><div class="bu"><small>Planificando</small>Antes de salir: la Línea 1 está interrumpida entre Universidad de Chile y Baquedano, hacia Los Dominicos. Metro estima 20 minutos. Alternativa oficial: buses por Alameda.</div><div class="bu"><small>En el andén</small>Estás en Universidad de Chile, andén hacia Los Dominicos. El servicio está interrumpido hasta Baquedano y Metro estima 20 minutos. La alternativa oficial son los buses por Alameda.</div><div class="bu"><small>En combinación</small>Vienes por la Línea 3: la Línea 1 hacia Los Dominicos está interrumpida hasta Baquedano. La Línea 3 funciona con normalidad.</div><div class="bu"><small>Ya atrapado</small>Tu tren está detenido por la interrupción entre Universidad de Chile y Baquedano. Metro estima 20 minutos. Te avisamos aquí apenas se reanude.</div></div><div class="pie">Respuesta anclada al registro oficial · aprobada por Comunicaciones</div></div></div></div></div></section><section class="m" id="plan" data-c="06" data-t="Plan"><div class="wrap"><header class="mh"><div class="est"><span class="bo">06</span><small>Estación</small></div><div><p class="kk">Fases y Gantt · del Día 0 al Día 100</p><h2><span class="ln"><span>100 días,</span></span><span class="ln"><span><i class="g">cuatro fases.</i></span></span></h2></div><p class="ld">Las fechas salen del Día 0, el kick-off, que proponemos para el <b>miércoles 16 de diciembre</b>. Si el kick-off se mueve, el plan completo se corre con él. <b>Los primeros 30 días no tocan a ningún cliente: preparan todo para que el día 40 Vía hable con pasajeros reales.</b></p></header><div class="linea rv"><div class="tramo" style="--cc:var(--c);flex:1;--w:30;--d:0.00s"><span class="pt"></span><b>Preparación</b><small>Día 0 → 30 · 16 dic – 15 ene</small><p>Acceso, seguridad, línea base, consola y simulacros. Sin clientes reales.</p></div><div class="tramo" style="--cc:var(--a);flex:1;--w:10;--d:0.25s"><span class="pt"></span><b>Marcha blanca</b><small>Día 30 → 40 · 15 ene – 25 ene</small><p>Todo conectado en ambiente controlado: eventos reales, mensajes que no salen.</p></div><div class="tramo" style="--cc:var(--b);flex:1;--w:50;--d:0.50s"><span class="pt"></span><b>Operación</b><small>Día 40 → 90 · 25 ene – 16 mar</small><p>Contingencias reales en la línea piloto: días laborales, fines de semana y hora punta.</p></div><div class="tramo" style="--cc:var(--o);flex:1;--w:10;--d:0.75s"><span class="pt"></span><b>Evaluación</b><small>Día 90 → 100 · 16 mar – 26 mar</small><p>Medición contra la línea base, informe y decisión.</p></div></div><p class="sk pant" style="margin-top:40px">Desliza para ver todo el plan en el celular</p><div class="gantt rv "><div class="gi"><div class="g-bg" data-ini="2026-12-16" data-fin="2027-03-26"><div class="vl" style="left:0.000%"></div><div class="vl" style="left:6.931%"></div><div class="vl" style="left:13.861%"></div><div class="vl" style="left:20.792%"></div><div class="vl" style="left:27.723%"></div><div class="vl" style="left:34.653%"></div><div class="vl" style="left:41.584%"></div><div class="vl" style="left:48.515%"></div><div class="vl" style="left:55.446%"></div><div class="vl" style="left:62.376%"></div><div class="vl" style="left:69.307%"></div><div class="vl" style="left:76.238%"></div><div class="vl" style="left:83.168%"></div><div class="vl" style="left:90.099%"></div><div class="vl" style="left:97.030%"></div><div class="fer" style="left:7.921%;width:1.980%"><span>Navidad</span></div><div class="fer" style="left:14.851%;width:1.980%"><span>Año Nuevo</span></div></div><div class="g-row g-head"><div class="lb">Frente de trabajo</div><div class="tk"><div class="sem" style="left:0.000%">S1<b>16 dic</b></div><div class="sem" style="left:6.931%">S2<b>23 dic</b></div><div class="sem" style="left:13.861%">S3<b>30 dic</b></div><div class="sem" style="left:20.792%">S4<b>6 ene</b></div><div class="sem" style="left:27.723%">S5<b>13 ene</b></div><div class="sem" style="left:34.653%">S6<b>20 ene</b></div><div class="sem" style="left:41.584%">S7<b>27 ene</b></div><div class="sem" style="left:48.515%">S8<b>3 feb</b></div><div class="sem" style="left:55.446%">S9<b>10 feb</b></div><div class="sem" style="left:62.376%">S10<b>17 feb</b></div><div class="sem" style="left:69.307%">S11<b>24 feb</b></div><div class="sem" style="left:76.238%">S12<b>3 mar</b></div><div class="sem" style="left:83.168%">S13<b>10 mar</b></div><div class="sem" style="left:90.099%">S14<b>17 mar</b></div><div class="sem" style="left:97.030%">S15<b>24 mar</b></div></div></div><div class="g-row g-grp" style="--cc:var(--o)"><div class="lb">Gestión</div><div class="tk"></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--o)"></i><span>Kick-off y contrapartes<small>Línea piloto, equipos y canales</small></span></div><div class="tk"><div class="bar " style="left:0.000%;width:7.921%;--cc:var(--o);--d:0.00s" title="Kick-off y contrapartes · 16 dic → 23 dic">Arranque</div><div class="hito" style="left:0.495%;--d:0.50s"></div><div class="hl" style="left:0.495%;--d:0.70s">H0 · 16 dic</div><div class="hito" style="left:7.426%;--d:0.50s"></div><div class="hl" style="left:7.426%;--d:0.70s">H1 · 23 dic</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--o)"></i><span>Reunión semanal y reporte<small>Todo el piloto</small></span></div><div class="tk"><div class="bar cont" style="left:0.000%;width:100.000%;--cc:var(--o);--d:0.04s" title="Reunión semanal y reporte · 16 dic → 26 mar"></div></div></div><div class="g-row g-grp" style="--cc:var(--c)"><div class="lb">Datos y seguridad</div><div class="tk"></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--c)"></i><span>Dataset mínimo del evento<small>Con Centro de Control</small></span></div><div class="tk"><div class="bar " style="left:1.980%;width:7.921%;--cc:var(--c);--d:0.08s" title="Dataset mínimo del evento · 18 dic → 25 dic">Dataset</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--c)"></i><span>Revisión de Ciberseguridad<small>Solo lectura, ambiente controlado</small></span></div><div class="tk"><div class="bar " style="left:1.980%;width:19.802%;--cc:var(--c);--d:0.12s" title="Revisión de Ciberseguridad · 18 dic → 6 ene">Revisión y acceso</div><div class="hito" style="left:21.287%;--d:0.62s"></div><div class="hl" style="left:21.287%;--d:0.82s">H2 · 6 ene</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--c)"></i><span>Línea base<small>Tiempo a aviso, versiones por canal, consultas</small></span></div><div class="tk"><div class="bar " style="left:0.000%;width:30.693%;--cc:var(--c);--d:0.16s" title="Línea base · 16 dic → 15 ene">Línea base del primer mes</div></div></div><div class="g-row g-grp" style="--cc:var(--a)"><div class="lb">Producto</div><div class="tk"></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--a)"></i><span>Base de conocimiento y plantillas<small>Tono de Comunicaciones, 4 momentos</small></span></div><div class="tk"><div class="bar " style="left:6.931%;width:18.812%;--cc:var(--a);--d:0.20s" title="Base de conocimiento y plantillas · 23 dic → 10 ene">Conocimiento + plantillas</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--a)"></i><span>Consola de aprobación<small>En ambiente de prueba</small></span></div><div class="tk"><div class="bar " style="left:9.901%;width:18.812%;--cc:var(--a);--d:0.24s" title="Consola de aprobación · 26 dic → 13 ene">Consola</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--a)"></i><span>Simulacros con Comunicaciones<small>Con eventos históricos</small></span></div><div class="tk"><div class="bar " style="left:20.792%;width:9.901%;--cc:var(--a);--d:0.28s" title="Simulacros con Comunicaciones · 6 ene → 15 ene">Simulacros</div><div class="hito" style="left:30.198%;--d:0.78s"></div><div class="hl" style="left:30.198%;--d:0.98s">H3 · 15 ene</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--a)"></i><span>Integración App Metro<small>vía su API</small></span></div><div class="tk"><div class="bar " style="left:20.792%;width:19.802%;--cc:var(--a);--d:0.32s" title="Integración App Metro · 6 ene → 25 ene">API App Metro</div></div></div><div class="g-row g-grp" style="--cc:var(--b)"><div class="lb">Piloto</div><div class="tk"></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--b)"></i><span>Marcha blanca<small>Ambiente controlado, sin clientes</small></span></div><div class="tk"><div class="bar " style="left:29.703%;width:10.891%;--cc:var(--b);--d:0.36s" title="Marcha blanca · 15 ene → 25 ene">Marcha blanca</div><div class="hito" style="left:40.099%;--d:0.86s"></div><div class="hl" style="left:40.099%;--d:1.06s">H4 · 25 ene</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--b)"></i><span>Operación con clientes reales<small>Línea piloto · laborales, fines de semana y hora punta</small></span></div><div class="tk"><div class="bar " style="left:39.604%;width:50.495%;--cc:var(--b);--d:0.40s" title="Operación con clientes reales · 25 ene → 16 mar">Contingencias reales en la línea piloto</div><div class="hito" style="left:57.921%;--d:0.90s"></div><div class="hl" style="left:57.921%;--d:1.10s">H5 · 12 feb</div><div class="hito" style="left:89.604%;--d:0.90s"></div><div class="hl izq" style="left:89.604%;--d:1.10s">H6 · 16 mar</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--b)"></i><span>Revisión post-evento<small>Tras cada contingencia</small></span></div><div class="tk"><div class="bar cont" style="left:39.604%;width:50.495%;--cc:var(--b);--d:0.44s" title="Revisión post-evento · 25 ene → 16 mar"></div></div></div><div class="g-row g-grp" style="--cc:var(--o2)"><div class="lb">Cierre</div><div class="tk"></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--o2)"></i><span>Medición e informe<small>KPIs contra línea base</small></span></div><div class="tk"><div class="bar " style="left:89.109%;width:8.911%;--cc:var(--o2);--d:0.48s" title="Medición e informe · 16 mar → 24 mar">Informe</div></div></div><div class="g-row"><div class="lb"><i style="--cc:var(--o2)"></i><span>Decisión<small>Ampliar, ajustar, escalar o descartar</small></span></div><div class="tk"><div class="hito" style="left:99.505%;--d:1.02s"></div><div class="hl izq" style="left:99.505%;--d:1.22s">H7 · 26 mar</div></div></div></div></div><div class="ley"><span><i style="--cc:var(--c)"></i>Datos y seguridad</span><span><i style="--cc:var(--a)"></i>Producto</span><span><i style="--cc:var(--b)"></i>Piloto</span><span><i class="ct"></i>Continuo</span><span><i class="dm"></i>Hito con aprobación</span><span><i class="fr"></i>Feriado</span></div><p class="sk" style="margin-top:46px">Si el piloto cumple sus metas</p><div class="hor"><div class="rv" style="--d:0.00s"><span>Después · días 90 a 150</span><h4>Ampliación de canales y líneas</h4><p>Si el piloto cumple sus metas: WhatsApp, X y QR en andén, más líneas o estaciones, aviso proactivo, pantallas y sonorización.</p></div><div class="rv" style="--d:0.08s"><span>Futuro · días 150 a 180</span><h4>Integración formal</h4><p>Escalar a la red según el proceso formal que Metro defina, con los mismos KPIs a escala.</p></div></div></div></section><section class="m" id="hitos" data-c="07" data-t="Hitos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">07</span><small>Estación</small></div><div><p class="kk">Qué se entrega, cuándo y quién aprueba</p><h2><span class="ln"><span>Ocho hitos,</span></span><span class="ln"><span><i class="g">cada uno con dueño.</i></span></span></h2></div><p class="ld">Cada hito cierra con un entregable concreto y una aprobación por escrito. <b>Ningún paso hacia clientes reales se da sin el visto bueno de Metro.</b></p></header><div class="hitos"><div class="hitoc rv "><span class="cod">H0</span><div class="fe">16 dic<small>miércoles · día 0</small></div><div><h4>Kick-off</h4><p>Contrapartes con nombre, canales definidos, preguntas respondidas y accesos solicitados.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Sponsor del desafío</b></div><div class="hq"><span>Responde en Hapee</span><b>Freddy Castro</b></div></div><div class="hitoc rv "><span class="cod">H1</span><div class="fe">23 dic<small>miércoles · día 7</small></div><div><h4>Línea piloto y dataset acordados</h4><p>Línea o estación piloto, tipos de evento incluidos y dataset mínimo del evento validado con Centro de Control.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Sponsor + Centro de Control</b></div><div class="hq"><span>Responde en Hapee</span><b>Matías Laporta</b></div></div><div class="hitoc rv "><span class="cod">H2</span><div class="fe">6 ene<small>miércoles · día 21</small></div><div><h4>Acceso en ambiente controlado</h4><p>Revisión de Ciberseguridad conforme y acceso de solo lectura al dato de eventos.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Ciberseguridad + TI</b></div><div class="hq"><span>Responde en Hapee</span><b>Jaime León</b></div></div><div class="hitoc rv "><span class="cod">H3</span><div class="fe">15 ene<small>viernes · día 30</small></div><div><h4>Listo para marcha blanca</h4><p>Consola probada en simulacros con Comunicaciones, plantillas aprobadas y línea base medida.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Comunicaciones + Sponsor</b></div><div class="hq"><span>Responde en Hapee</span><b>Freddy Castro</b></div></div><div class="hitoc rv lz"><span class="cod">H4</span><div class="fe">25 ene<small>lunes · día 40</small></div><div><h4>Vía con pasajeros reales</h4><p>Vía en la App Metro de la línea piloto, con aprobación única y derivación a humano funcionando.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Sponsor + TI App Metro</b></div><div class="hq"><span>Responde en Hapee</span><b>Álvaro Jaña</b></div></div><div class="hitoc rv "><span class="cod">H5</span><div class="fe">12 feb<small>viernes · día 58</small></div><div><h4>Revisión intermedia</h4><p>KPIs contra la línea base, aprendizajes de cada contingencia y ajustes acordados.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Sponsor</b></div><div class="hq"><span>Responde en Hapee</span><b>Matías Laporta</b></div></div><div class="hitoc rv "><span class="cod">H6</span><div class="fe">16 mar<small>martes · día 90</small></div><div><h4>Fin de la operación</h4><p>Cierre de la operación con clientes y del registro de preguntas.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Sponsor</b></div><div class="hq"><span>Responde en Hapee</span><b>Freddy Castro</b></div></div><div class="hitoc rv lz"><span class="cod">H7</span><div class="fe">26 mar<small>viernes · día 100</small></div><div><h4>Informe y decisión</h4><p>Informe final con los cinco KPIs y la recomendación: ampliar, ajustar, escalar o descartar.</p></div><div class="hq"><span>Aprueba en Metro</span><b>Gerencia del desafío + Innovación</b></div><div class="hq"><span>Responde en Hapee</span><b>Sebastián Figueroa</b></div></div></div></div></section><section class="m" id="quincenas" data-c="08" data-t="Quincena a quincena"><div class="wrap"><header class="mh"><div class="est"><span class="bo">08</span><small>Estación</small></div><div><p class="kk">El plan en detalle</p><h2><span class="ln"><span>Qué pasa</span></span><span class="ln"><span><i class="g">cada quincena.</i></span></span></h2></div><p class="ld">Lo que hace Hapee y lo que necesitamos de Metro en cada tramo. <b>Si algo de nuestro lado depende de Metro y se demora, avanzamos con datos históricos y supuestos documentados, y lo ajustamos cuando llegue.</b></p></header><div class="sems"><div class="sem rv" style="--d:0.00s"><div class="cb"><b>D0–13</b><span>16 dic – 29 dic</span></div><h5>Hapee</h5><ul><li>Kick-off y contrapartes</li><li>Línea piloto propuesta</li><li>Cuestionario de Ciberseguridad respondido</li><li>Dataset mínimo del evento</li></ul><h5>Necesitamos de Metro</h5><ul><li>Contrapartes por área</li><li>Proceso de Ciberseguridad</li><li>Descripción del registro de eventos</li><li>Manual de tono de Comunicaciones</li></ul><span class="hh">H0 · H1</span></div><div class="sem rv" style="--d:0.06s"><div class="cb"><b>D14–29</b><span>30 dic – 14 ene</span></div><h5>Hapee</h5><ul><li>Base de conocimiento y plantillas por momento</li><li>Consola en ambiente de prueba</li><li>Medición de la línea base</li><li>Primeros simulacros con eventos históricos</li></ul><h5>Necesitamos de Metro</h5><ul><li>Histórico de eventos sin datos personales</li><li>API y ambiente de pruebas de la App</li><li>Datos de línea base</li><li>Acceso de solo lectura</li></ul><span class="hh">H2</span></div><div class="sem rv" style="--d:0.12s"><div class="cb"><b>D30–44</b><span>15 ene – 29 ene</span></div><h5>Hapee</h5><ul><li>Simulacros con Comunicaciones</li><li>Marcha blanca con eventos reales</li><li>Integración con la App Metro</li><li>Salida con clientes el día 40</li></ul><h5>Necesitamos de Metro</h5><ul><li>Aprobadores en la consola</li><li>Usuarios de prueba de la App</li><li>Visto bueno para salir</li></ul><span class="hh">H3 · H4</span></div><div class="sem rv" style="--d:0.00s"><div class="cb"><b>D45–59</b><span>30 ene – 13 feb</span></div><h5>Hapee</h5><ul><li>Operación con clientes reales</li><li>Encuesta de satisfacción tras la interacción</li><li>Revisión post-evento de cada contingencia</li><li>Revisión intermedia</li></ul><h5>Necesitamos de Metro</h5><ul><li>Comunicaciones aprobando en la consola</li><li>Asistencia a la revisión intermedia</li></ul><span class="hh">H5</span></div><div class="sem rv" style="--d:0.06s"><div class="cb"><b>D60–74</b><span>14 feb – 28 feb</span></div><h5>Hapee</h5><ul><li>Operación y ajustes acordados</li><li>Registro de preguntas por evento</li></ul><h5>Necesitamos de Metro</h5><ul><li>Revisión de los ajustes</li><li>Datos de atención en contingencia</li></ul></div><div class="sem rv" style="--d:0.12s"><div class="cb"><b>D75–89</b><span>1 mar – 15 mar</span></div><h5>Hapee</h5><ul><li>Operación, incluido el regreso de marzo</li><li>Preparación del informe</li></ul><h5>Necesitamos de Metro</h5><ul><li>Datos finales de atención y canales</li></ul><span class="hh">H6</span></div><div class="sem rv" style="--d:0.00s"><div class="cb"><b>D90–100</b><span>16 mar – 26 mar</span></div><h5>Hapee</h5><ul><li>Medición contra la línea base</li><li>Informe final y recomendación</li></ul><h5>Necesitamos de Metro</h5><ul><li>Comité de decisión</li></ul><span class="hh">H7</span></div></div></div></section><section class="m" id="kpis" data-c="09" data-t="Cómo lo medimos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">09</span><small>Estación</small></div><div><p class="kk">Cinco KPIs, una línea base</p><h2><span class="ln"><span>Medimos</span></span><span class="ln"><span><i class="g">con datos de Metro.</i></span></span></h2></div><p class="ld">Tiempo, consistencia y atención se miden primero sin Vía, durante el primer mes; autonomía y satisfacción, desde que Vía habla con pasajeros. <b>Fuente: registros de Metro y de Vía. Las metas se fijan con Metro sobre esa base.</b></p></header><div class="kpis"><div class="kpi rv" style="--cc:var(--o);--d:0.00s"><span class="bo">1</span><h4>Tiempo</h4><b>Detección → aviso</b><p>Minutos entre que el Centro de Control registra el evento y el pasajero recibe el aviso útil.</p><div class="lb"><span>Línea base: primer mes, sin Vía</span><span>Meta: con Metro</span></div></div><div class="kpi rv" style="--cc:var(--a);--d:0.07s"><span class="bo">2</span><h4>Consistencia</h4><b>Mismo mensaje</b><p>Porcentaje de mensajes iguales entre los canales conectados.</p><div class="lb"><span>Línea base: primer mes, sin Vía</span><span>Meta: con Metro</span></div></div><div class="kpi rv" style="--cc:var(--b);--d:0.14s"><span class="bo">3</span><h4>Autonomía</h4><b>Sin intervención</b><p>Porcentaje de consultas resueltas por Vía sin intervención humana.</p><div class="lb"><span>Se mide desde el día 40</span><span>Meta: con Metro</span></div></div><div class="kpi rv" style="--cc:var(--c);--d:0.21s"><span class="bo">4</span><h4>Atención</h4><b>Menos presión</b><p>Consultas a los canales de atención durante la contingencia.</p><div class="lb"><span>Línea base: primer mes, sin Vía</span><span>Meta: con Metro</span></div></div><div class="kpi rv" style="--cc:var(--o2);--d:0.28s"><span class="bo">5</span><h4>Satisfacción</h4><b>Tras la interacción</b><p>Evaluación del pasajero después de hablar con Vía.</p><div class="lb"><span>Se mide desde el día 40</span><span>Meta: con Metro</span></div></div></div><p class="sk" style="margin-top:46px">La decisión al cierre, según las metas cumplidas</p><div class="dec"><div class="rv" style="--d:0.00s"><b>Ampliar</b><p>Más líneas y canales sobre la misma base.</p></div><div class="rv" style="--d:0.07s"><b>Ajustar</b><p>Corregir lo aprendido y volver a medir.</p></div><div class="rv" style="--d:0.14s"><b>Escalar</b><p>Integración formal según el proceso de Metro.</p></div><div class="rv" style="--d:0.21s"><b>Descartar</b><p>Si no cumple, se cierra con aprendizajes documentados.</p></div></div></div></section><section class="m" id="equipos" data-c="10" data-t="Equipos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">10</span><small>Estación</small></div><div><p class="kk">Quién responde por cada área</p><h2><span class="ln"><span>Nombre y cara</span></span><span class="ln"><span><i class="g">en cada frente.</i></span></span></h2></div><p class="ld">Metro habla con una persona, Freddy, que coordina al resto. <b>Detrás hay un equipo de 25 personas que ya opera esta tecnología con clientes reales.</b></p></header><p class="eqh"><img src="medios/logo-hapee-d25507bf.png" alt="Hapee">Equipo Hapee · interno, en Chile</p><div class="eq"><div class="per dir rv"><div class="fo"><img src="medios/eq-freddy-21246ff5.jpg" alt="Freddy Castro" loading="lazy"><span class="ar tag o">Su contraparte</span></div><div class="tx"><h4>Freddy Castro</h4><p class="rl">Director del piloto · CTO y cofundador</p><p>Coordina al equipo Hapee, ordena entregables y aprobaciones y responde por plazos. Preside la reunión semanal, los comités de hito y las revisiones post-evento.</p></div></div><div class="per rv" style="--d:0.00s"><div class="fo"><img src="medios/eq-sebastian-c687cfd7.jpg" alt="Sebastián Figueroa" loading="lazy"><span class="ar tag">Estrategia</span></div><div class="tx"><h4>Sebastián Figueroa</h4><p class="rl">CEO y cofundador</p><p>Relación con la gerencia sponsor, comité de decisión y segundo nivel de escalamiento.</p></div></div><div class="per rv" style="--d:0.06s"><div class="fo"><span class="ini">ML</span><span class="ar tag">Producto</span></div><div class="tx"><h4>Matías Laporta</h4><p class="rl">Producto y factibilidad técnica</p><p>Dataset del evento, consola, simulacros y medición de los KPIs.</p></div></div><div class="per rv" style="--d:0.12s"><div class="fo"><span class="ini">ÁJ</span><span class="ar tag">Desarrollo</span></div><div class="tx"><h4>Álvaro Jaña</h4><p class="rl">Desarrollo</p><p>Conector de solo lectura, integración con la App Metro y consola.</p></div></div><div class="per rv" style="--d:0.18s"><div class="fo"><img src="medios/eq-jaime-dd4ad000.webp" alt="Jaime León" loading="lazy"><span class="ar tag">TI y seguridad</span></div><div class="tx"><h4>Jaime León</h4><p class="rl">Director de TI</p><p>Infraestructura en AWS, seguridad y acompañamiento de la revisión de Ciberseguridad.</p></div></div><div class="per rv" style="--d:0.00s"><div class="fo"><img src="medios/eq-giorgina-38255a8d.jpg" alt="Giorgina Zanotti" loading="lazy"><span class="ar tag">Mensaje</span></div><div class="tx"><h4>Giorgina Zanotti</h4><p class="rl">Directora de Marketing</p><p>Tono del mensaje junto a Comunicaciones y medición de satisfacción.</p></div></div><div class="per rv" style="--d:0.06s"><div class="fo"><img src="medios/eq-camila-2f34c340.jpg" alt="Camila San Martín" loading="lazy"><span class="ar tag">Contenido</span></div><div class="tx"><h4>Camila San Martín</h4><p class="rl">Content Manager</p><p>Base de conocimiento y plantillas por momento del viaje.</p></div></div><div class="per rv" style="--d:0.12s"><div class="fo"><img src="medios/eq-antonia-c8f68217.jpg" alt="Antonia Winter" loading="lazy"><span class="ar tag">Redes</span></div><div class="tx"><h4>Antonia Winter</h4><p class="rl">Community Manager Senior</p><p>Línea base de lo que se publica en redes durante cada contingencia.</p></div></div></div><p class="sk" style="margin-top:46px">Equipo Metro · los nombres los completamos juntos hoy</p><div class="tfeq"><div class="tfp rv" style="--d:0.00s"><h4>Sponsor del desafío 3.1</h4><p class="rl">Gerencia de Experiencia de Clientes</p><p>Prioriza, autoriza y aprueba los hitos. Decide al cierre.</p></div><div class="tfp rv" style="--d:0.05s"><h4>Gerencia de Innovación</h4><p class="rl">Canal formal del proceso</p><p>Acompaña el piloto y el paso a un eventual proceso formal.</p></div><div class="tfp rv" style="--d:0.10s"><h4>Comunicaciones</h4><p class="rl">Aprueba el mensaje</p><p>Dueña del mensaje: aprueba en la consola y mantiene el control editorial.</p></div><div class="tfp rv" style="--d:0.15s"><h4>Centro de Control</h4><p class="rl">Dueño del dato del evento</p><p>Valida el dataset mínimo y la fuente oficial.</p></div><div class="tfp rv" style="--d:0.00s"><h4>Ciberseguridad</h4><p class="rl">Revisión del proveedor</p><p>Revisa el acceso de solo lectura y el ambiente controlado.</p></div><div class="tfp rv" style="--d:0.05s"><h4>TI y App Metro</h4><p class="rl">API y arquitectura</p><p>Alcance de la API, ambiente de pruebas y salida en la App.</p></div><div class="tfp rv" style="--d:0.10s"><h4>Legal</h4><p class="rl">Datos personales</p><p>Criterios para conversaciones con clientes reales.</p></div><div class="tfp rv" style="--d:0.15s"><h4>Operaciones y estaciones</h4><p class="rl">Informados</p><p>Saben qué dice Vía en cada contingencia de la línea piloto.</p></div></div><p class="sk" style="margin-top:46px">Matriz de responsables · R hace · A aprueba · C consultado · I informado · propuesta, se ajusta hoy</p><div class="racw rv"><table class="raci"><thead><tr><th class="rw">Frente</th><th class="">Freddy<br><span>Dirección</span></th><th class="">Sebastián<br><span>Estrategia</span></th><th class="">Matías<br><span>Producto</span></th><th class="">Álvaro<br><span>Desarrollo</span></th><th class="">Jaime<br><span>TI</span></th><th class="">Contenido<br><span>Giorgina · Camila</span></th><th class="mt sep">Sponsor<br><span>Metro</span></th><th class="mt">Comunicaciones<br><span>Metro</span></th><th class="mt">C. de Control<br><span>Metro</span></th><th class="mt">Ciberseguridad<br><span>Metro</span></th><th class="mt">TI App<br><span>Metro</span></th><th class="mt">Legal<br><span>Metro</span></th></tr></thead><tbody><tr><td class="rw">Dirección del piloto, plan y reportes</td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td><td class="sep"><span class="A">A</span></td><td class=""><span class="I">I</span></td><td class=""><span class="I">I</span></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="rw">Línea piloto y alcance</td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td><td class="sep"><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="rw">Dataset mínimo del evento</td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class="sep"><span class="I">I</span></td><td class=""></td><td class=""><span class="A">A</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td></tr><tr><td class="rw">Revisión de Ciberseguridad y acceso</td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="R">R</span></td><td class=""></td><td class="sep"><span class="I">I</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td></tr><tr><td class="rw">Datos personales y cumplimiento</td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="R">R</span></td><td class=""></td><td class="sep"><span class="I">I</span></td><td class=""></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="A">A</span></td></tr><tr><td class="rw">Base de conocimiento y plantillas</td><td class=""><span class="I">I</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""><span class="R">R</span></td><td class="sep"><span class="I">I</span></td><td class=""><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="rw">Consola de aprobación</td><td class=""><span class="I">I</span></td><td class=""></td><td class=""><span class="R">R</span></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class="sep"><span class="I">I</span></td><td class=""><span class="A">A</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td></tr><tr><td class="rw">Integración con la App Metro</td><td class=""><span class="I">I</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class="sep"><span class="I">I</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""><span class="A">A</span></td><td class=""></td></tr><tr><td class="rw">Simulacros y marcha blanca</td><td class=""><span class="R">R</span></td><td class=""></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class="sep"><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td></tr><tr><td class="rw">Operación con clientes reales</td><td class=""><span class="R">R</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class="sep"><span class="A">A</span></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="C">C</span></td><td class=""></td></tr><tr><td class="rw">Línea base y KPIs</td><td class=""><span class="C">C</span></td><td class=""></td><td class=""><span class="R">R</span></td><td class=""></td><td class=""></td><td class=""><span class="C">C</span></td><td class="sep"><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><td class="rw">Informe final y decisión</td><td class=""><span class="R">R</span></td><td class=""><span class="R">R</span></td><td class=""><span class="C">C</span></td><td class=""></td><td class=""></td><td class=""></td><td class="sep"><span class="A">A</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td><td class=""><span class="C">C</span></td></tr></tbody></table></div></div></section><section class="m" id="gobernanza" data-c="11" data-t="Gobernanza"><div class="wrap"><header class="mh"><div class="est"><span class="bo">11</span><small>Estación</small></div><div><p class="kk">Rituales, guardia y escalamiento</p><h2><span class="ln"><span>Cómo nos</span></span><span class="ln"><span><i class="g">vamos a hablar.</i></span></span></h2></div><p class="ld">Pocos canales, fijos y conocidos por todos. <b>Cada decisión queda por escrito y cada contingencia del piloto deja un aprendizaje documentado.</b></p></header><div class="ritos"><div class="rito rv" style="--cc:var(--o);--d:0.00s"><p class="fr">Semanal · 45 min</p><h4>Reunión de avance</h4><p>Avance contra el plan, KPIs de la semana y lo que necesitamos de cada lado.</p><dl><dt>Quiénes</dt><dd>Freddy, equipo Hapee y contrapartes de Metro</dd><dt>Cuándo</dt><dd>Día y hora fijos, se acuerdan hoy</dd></dl></div><div class="rito rv" style="--cc:var(--a);--d:0.07s"><p class="fr">Cada viernes</p><h4>Reporte escrito</h4><p>Una página: avance, hitos, decisiones, pendientes de ambos lados y estado de los accesos.</p><dl><dt>Quién</dt><dd>Freddy Castro</dd><dt>Para</dt><dd>Sponsor y contrapartes</dd></dl></div><div class="rito rv" style="--cc:var(--b);--d:0.14s"><p class="fr">En cada hito</p><h4>Comité de hito</h4><p>Se presenta el entregable, se revisa y se aprueba por escrito.</p><dl><dt>Quiénes</dt><dd>Aprobadores, Freddy y Sebastián</dd><dt>Hitos</dt><dd>H1 a H7</dd></dl></div><div class="rito rv" style="--cc:var(--c);--d:0.00s"><p class="fr">Semanal · días 0 a 40</p><h4>Mesa técnica</h4><p>Dataset, accesos, API de la App y seguridad, con quienes administran cada sistema.</p><dl><dt>Quiénes</dt><dd>Jaime, Matías, Álvaro, TI, Ciberseguridad y Centro de Control</dd><dt>Desde</dt><dd>La primera semana</dd></dl></div><div class="rito rv" style="--cc:var(--b);--d:0.07s"><p class="fr">Tras cada contingencia</p><h4>Revisión post-evento</h4><p>Qué pasó, qué dijo Vía, cuánto tardó la aprobación y qué ajustamos.</p><dl><dt>Quiénes</dt><dd>Matías, Comunicaciones y Centro de Control</dd><dt>Cuándo</dt><dd>Dentro de las 48 horas siguientes</dd></dl></div><div class="rito rv" style="--cc:var(--o2);--d:0.14s"><p class="fr">Durante la operación</p><h4>Guardia técnica Hapee</h4><p>Disponible mientras Vía atienda clientes, incluidos fines de semana y hora punta.</p><dl><dt>Quién</dt><dd>Equipo técnico Hapee</dd><dt>Canal</dt><dd>Teléfono y canal directo</dd></dl></div></div><div class="esc"><div><span class="nv">Nivel 1</span><h5>Freddy Castro ↔ contraparte de Experiencia de Clientes</h5><p>Plazos, prioridades y entregables del día a día.</p></div><div><span class="nv">Nivel 2</span><h5>Sebastián Figueroa ↔ gerencia sponsor</h5><p>Lo que no se resuelva en 48 horas en el nivel 1.</p></div><div><span class="nv">Regla de oro</span><h5>Ante la duda, Vía no publica</h5><p>Sin dato oficial o sin aprobación, el pasajero es derivado a una persona.</p></div></div></div></section><section class="m" id="preguntas" data-c="12" data-t="Preguntas"><div class="wrap"><header class="mh"><div class="est"><span class="bo">12</span><small>Estación</small></div><div><p class="kk">20 preguntas en seis bloques</p><h2><span class="ln"><span>Lo que necesitamos</span></span><span class="ln"><span><i class="g">saber hoy.</i></span></span></h2></div><p class="ld">Estas preguntas guían la conversación. <b>Lo que no alcancemos a responder queda con dueño y fecha en el reporte del primer viernes.</b></p></header><div class="preg"><div class="blq rv" style="--cc:var(--o)"><div class="cb"><b>A</b><h4>Línea y alcance</h4><span class="tag">3 preguntas</span></div><div class="q"><span class="nq">01</span><h5>¿Qué línea o estación piloto prefieren y por qué?</h5><p>Define el alcance, los datos y la línea base.</p></div><div class="q"><span class="nq">02</span><h5>¿Qué tipos de evento incluimos: demoras, interrupciones, cambios de servicio?</h5><p>Define qué mensajes prepara Vía.</p></div><div class="q"><span class="nq">03</span><h5>¿Hay fechas operativas que el piloto deba evitar?</h5><p>Para no salir en una semana crítica.</p></div></div><div class="blq rv" style="--cc:var(--c)"><div class="cb"><b>B</b><h4>Dato del evento</h4><span class="tag">4 preguntas</span></div><div class="q"><span class="nq">04</span><h5>¿En qué sistema registra hoy el Centro de Control cada evento y con qué campos?</h5><p>Es la base del dataset mínimo.</p></div><div class="q"><span class="nq">05</span><h5>¿Cuánto tarda el registro en estar disponible y cómo se actualiza?</h5><p>La latencia del dato define el KPI de tiempo.</p></div><div class="q"><span class="nq">06</span><h5>¿Existe un histórico de eventos de la línea piloto, sin datos personales?</h5><p>Lo usamos para los simulacros.</p></div><div class="q"><span class="nq">07</span><h5>¿Quién define las alternativas oficiales por tramo?</h5><p>Vía solo recomienda alternativas oficiales.</p></div></div><div class="blq rv" style="--cc:var(--a)"><div class="cb"><b>C</b><h4>App Metro y API</h4><span class="tag">3 preguntas</span></div><div class="q"><span class="nq">08</span><h5>¿Qué alcance tiene hoy la API de la App y quién la administra?</h5><p>Define cómo aparece Vía en la App.</p></div><div class="q"><span class="nq">09</span><h5>¿Cómo debe verse Vía en la App: chat, aviso o tarjeta?</h5><p>Lo diseñamos con su equipo.</p></div><div class="q"><span class="nq">10</span><h5>¿Hay ambiente de pruebas y usuarios de prueba?</h5><p>Para la marcha blanca de los días 30 a 40.</p></div></div><div class="blq rv" style="--cc:var(--b)"><div class="cb"><b>D</b><h4>Comunicaciones</h4><span class="tag">3 preguntas</span></div><div class="q"><span class="nq">11</span><h5>¿Quién aprueba hoy los mensajes y en qué horarios?</h5><p>Define los aprobadores en la consola.</p></div><div class="q"><span class="nq">12</span><h5>¿Qué pasa fuera de horario o en fin de semana?</h5><p>El piloto incluye fines de semana y hora punta.</p></div><div class="q"><span class="nq">13</span><h5>¿Tienen manual de tono o mensajes tipo vigentes?</h5><p>Las plantillas parten de lo que ya existe.</p></div></div><div class="blq rv" style="--cc:var(--c)"><div class="cb"><b>E</b><h4>Seguridad y datos</h4><span class="tag">3 preguntas</span></div><div class="q"><span class="nq">14</span><h5>¿Cuál es el proceso de Ciberseguridad para un proveedor y cuánto suele tardar?</h5><p>Es la ruta crítica de la preparación.</p></div><div class="q"><span class="nq">15</span><h5>¿Qué requisitos piden: cuestionario, pruebas, certificaciones?</h5><p>Los respondemos la primera semana.</p></div><div class="q"><span class="nq">16</span><h5>¿Qué criterios de Legal aplican a conversaciones con clientes reales?</h5><p>Mínimo dato, conforme a la Ley 21.719.</p></div></div><div class="blq rv" style="--cc:var(--o2)"><div class="cb"><b>F</b><h4>Medición y gobernanza</h4><span class="tag">4 preguntas</span></div><div class="q"><span class="nq">17</span><h5>¿Qué datos de línea base existen hoy: tiempos de aviso, consultas a atención, satisfacción?</h5><p>Son el punto de partida de los cinco KPIs.</p></div><div class="q"><span class="nq">18</span><h5>¿Podemos preguntar al pasajero por su satisfacción tras la interacción?</h5><p>Es el quinto KPI.</p></div><div class="q"><span class="nq">19</span><h5>¿Quién decide al cierre y con qué criterio?</h5><p>Para saber desde hoy qué tiene que demostrar el piloto.</p></div><div class="q"><span class="nq">20</span><h5>¿Cómo se comunica el piloto hacia afuera?</h5><p>Nada sale sin el visto bueno de Metro.</p></div></div></div></div></section><section class="m" id="levantamiento" data-c="13" data-t="Levantamiento"><div class="wrap"><header class="mh"><div class="est"><span class="bo">13</span><small>Estación</small></div><div><p class="kk">Accesos y materiales</p><h2><span class="ln"><span>Lo que destraba</span></span><span class="ln"><span><i class="g">las primeras semanas.</i></span></span></h2></div><p class="ld">Lo que necesitamos recibir de Metro, ordenado por fecha. <b>Los marcados en rojo están en la ruta crítica hacia el día 40.</b></p></header><div class="levn rv"><div><b data-n="12">12</b><span>accesos y<br>materiales</span></div><div class="cr"><b data-n="7">7</b><span>en la ruta<br>crítica</span></div><div><b data-n="4">4</b><span>entregas<br>en tres semanas</span></div></div><div class="olas"><div class="ola" style="--d:0.25s"><span class="dia">Ideal antes del viernes</span><b class="fe">18 dic</b><p class="pq">Para partir · día 2</p><ul><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Contrapartes por área, con nombre</span></li><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Proceso y cuestionario de Ciberseguridad</span></li></ul></div><div class="ola" style="--d:0.43s"><span class="dia">Ideal antes del miércoles</span><b class="fe">23 dic</b><p class="pq">Para el hito H1 · día 7</p><ul><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Línea o estación piloto acordada</span></li><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Descripción del registro de eventos</span></li><li class="" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Manual de tono y mensajes tipo</span></li></ul></div><div class="ola" style="--d:0.61s"><span class="dia">Ideal antes del miércoles</span><b class="fe">30 dic</b><p class="pq">Para preparar · día 14</p><ul><li class="" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Histórico de eventos sin datos personales</span></li><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>API de la App y ambiente de pruebas</span></li><li class="" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Alternativas oficiales por tramo</span></li></ul></div><div class="ola" style="--d:0.79s"><span class="dia">Ideal antes del miércoles</span><b class="fe">6 ene</b><p class="pq">Para el hito H2 · día 21</p><ul><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Acceso de solo lectura en ambiente controlado</span></li><li class="cr" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Datos de línea base</span></li><li class="" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Criterios de Legal sobre datos personales</span></li><li class="" tabindex="0" role="checkbox" aria-checked="false"><i></i><span>Aprobadores y usuarios de prueba</span></li></ul></div></div><p class="ley lv"><span><i class="cr"></i>Crítico: mueve la fecha de salida con clientes</span><span><i></i>Toque o clic para marcarlo como recibido</span></p><p class="tranq">Si algo se demora, no esperamos: avanzamos con datos históricos y supuestos documentados, y ajustamos apenas llegue.</p></div></section><section class="m" id="riesgos" data-c="14" data-t="Riesgos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">14</span><small>Estación</small></div><div><p class="kk">Lo que podría mover la fecha</p><h2><span class="ln"><span>Lo vimos</span></span><span class="ln"><span><i class="g">antes de que pase.</i></span></span></h2></div><p class="ld">Seis riesgos conversados en las sesiones con Metro, cada uno con su forma de cuidarlo. <b>Los revisamos en cada reporte semanal.</b></p></header><div class="rsg"><div class="rs rv" style="--d:0.00s"><div class="cb"><span class="n">01</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Plazo de Ciberseguridad</h5><p>Cuestionario respondido la primera semana, acceso de solo lectura y preparación en paralelo con datos históricos.</p></div><div class="rs rv" style="--d:0.08s"><div class="cb"><span class="n">02</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Latencia del dato</h5><p>Dataset mínimo y fuente validados antes de salir; medimos el tiempo desde el registro del evento.</p></div><div class="rs rv" style="--d:0.16s"><div class="cb"><span class="n">03</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Precisión de la respuesta</h5><p>Anclada a la fuente oficial, sin generación libre sobre el estado del servicio; sin dato, deriva a una persona.</p></div><div class="rs rv" style="--d:0.00s"><div class="cb"><span class="n">04</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Aprobación lenta</h5><p>Borrador listo al llegar el evento y una sola acción en la consola para todos los canales.</p></div><div class="rs rv" style="--d:0.08s"><div class="cb"><span class="n">05</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Pocas contingencias</h5><p>Simulacros con eventos históricos y medición de todos los eventos de la línea, también los menores.</p></div><div class="rs rv" style="--d:0.16s"><div class="cb"><span class="n">06</span><span class="st"><span class="x">Riesgo</span><span class="o">Cubierto</span></span></div><h5>Adopción de Comunicaciones</h5><p>En el equipo desde la validación y con el control editorial siempre en sus manos.</p></div></div></div></section><section class="m" id="compromisos" data-c="15" data-t="Compromisos"><div class="wrap"><header class="mh"><div class="est"><span class="bo">15</span><small>Estación</small></div><div><p class="kk">Para su tranquilidad</p><h2><span class="ln"><span>Comunicaciones,</span></span><span class="ln"><span><i class="g">siempre al mando.</i></span></span></h2></div><p class="ld">Lo que Vía hace y lo que nunca hace, en un solo lugar. <b>Multiplica al equipo de Comunicaciones; no lo reemplaza.</b></p></header><div class="comp"><div class="rv" style="--d:0.00s"><b>0</b><h4>Sin aprobación, no sale</h4><p>Ningún mensaje llega a un pasajero sin la aprobación de Comunicaciones.</p></div><div class="rv" style="--d:0.07s"><b>Lectura</b><h4>Solo lee</h4><p>Vía lee el dato del evento. No escribe en ningún sistema de Metro ni toca la operación.</p></div><div class="rv" style="--d:0.14s"><b>Fuente</b><h4>Anclado a lo oficial</h4><p>Responde con el registro oficial y las alternativas que Metro define. Sin dato, deriva a una persona.</p></div><div class="rv" style="--d:0.00s"><b>Mínimo</b><h4>Datos personales</h4><p>Mínimo dato necesario, sin identificadores más allá de la sesión, conforme a la Ley 21.719.</p></div><div class="rv" style="--d:0.07s"><b>Traza</b><h4>Todo auditable</h4><p>Cada mensaje, aprobación y conversación queda registrado y disponible para Metro.</p></div><div class="rv" style="--d:0.14s"><b>Guardia</b><h4>Mientras haya clientes</h4><p>Equipo técnico disponible durante toda la operación, incluidos fines de semana y hora punta.</p></div></div></div></section></main><section class="cierre" id="pasos"><div class="ph" style="background-image:url(medios/estacion-2682de81.webp)"></div><div class="wrap"><p class="kk2">Próximos pasos</p><h2 class="chh"><span class="ln"><span>Partimos</span></span><span class="ln"><span><i class="g">por una línea.</i></span></span></h2><div class="sig"><div class="rv"><b>Hoy · Día 0</b><p>Contrapartes con nombre, canales definidos, preguntas respondidas y accesos solicitados.</p></div><div class="rv" style="--d:.08s"><b>Vie 18 dic · primer reporte</b><p>Pendientes con dueño y fecha, y estado de Ciberseguridad.</p></div><div class="rv" style="--d:.16s"><b>Mié 23 dic · H1</b><p>Línea piloto y dataset mínimo del evento acordados.</p></div></div><div class="firma"><div class="lg"><img src="medios/logo-hapee-d25507bf.png" alt="Hapee"><span>Vía by Hapee</span></div><div>Freddy Castro · Director del piloto &nbsp;·&nbsp; Sebastián Figueroa · +56 9 7485 0692 &nbsp;·&nbsp; Confidencial · elaborado para Metro de Santiago</div></div></div></section><div class="franja"></div><script>(function(){
+'use strict';
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var D40 = new Date('2027-01-25T00:00:00-03:00');
+var SEL = '.rv,.mh,.gantt,.kpi,.pauta .it,.barra90,.olas,.hist,.chh,.cierre,.conv,.linea,.per';
+
+/* revelado al entrar en pantalla */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in-v'); io.unobserve(e.target); } });
+},{rootMargin:'0px 0px -12% 0px',threshold:0.08});
+document.querySelectorAll(SEL).forEach(function(el){ io.observe(el); });
+
+/* cifras que cuentan */
+function fmt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+function cuenta(el){
+  var fin = parseFloat(el.getAttribute('data-n'));
+  if(RM){ el.textContent = fmt(fin); return; }
+  var t0 = null, D = 1400;
+  function paso(t){ if(!t0) t0 = t; var k = Math.min(1,(t-t0)/D); k = 1-Math.pow(1-k,4); el.textContent = fmt(fin*k); if(k<1) requestAnimationFrame(paso); }
+  requestAnimationFrame(paso);
+}
+var ioN = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ cuenta(e.target); ioN.unobserve(e.target); } }); },{threshold:.4});
+document.querySelectorAll('[data-n]').forEach(function(el){ ioN.observe(el); });
+
+/* días a pasajeros reales (día 40) */
+var cD = document.getElementById('dias');
+function reloj(){ if(cD) cD.textContent = Math.max(0, Math.ceil((D40 - new Date())/864e5)); }
+reloj(); setInterval(reloj, 60000);
+
+/* progreso, cabecera e índice-línea */
+var prog = document.querySelector('.prog'), top = document.querySelector('.top'), idx = document.querySelector('.idx');
+var secs = [].slice.call(document.querySelectorAll('section.m[id]'));
+var lks = idx ? [].slice.call(idx.querySelectorAll('a')) : [];
+var nom = document.querySelector('.top .sec');
+var tick = false;
+function scroll(){
+  tick = false;
+  var y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  if(prog) prog.style.transform = 'scaleX(' + (H>0 ? y/H : 0) + ')';
+  var on = y > innerHeight*0.7; if(top) top.classList.toggle('on',on); if(idx) idx.classList.toggle('on',on);
+  var ac = -1; secs.forEach(function(s,i){ if(s.getBoundingClientRect().top < innerHeight*0.4) ac = i; });
+  lks.forEach(function(a,i){ a.classList.toggle('ac', i===ac); a.classList.toggle('ps', i<ac); });
+  if(nom && ac>=0){ var s = secs[ac]; nom.innerHTML = '<span class="bo">' + s.getAttribute('data-c') + '</span>' + s.getAttribute('data-t'); }
+  var ph = document.querySelector('.hero .ph'); if(ph && !RM && y < innerHeight) ph.style.translate = '0 ' + (y*0.25) + 'px';
+}
+addEventListener('scroll',function(){ if(!tick){ tick = true; requestAnimationFrame(scroll); } },{passive:true});
+scroll();
+
+/* línea de "hoy" en el Gantt */
+document.querySelectorAll('.g-bg[data-ini]').forEach(function(bg){
+  var a = new Date(bg.getAttribute('data-ini')+'T00:00:00-03:00'), b = new Date(bg.getAttribute('data-fin')+'T23:59:59-03:00');
+  var n = new Date(); if(n < a || n > b) return;
+  var el = document.createElement('div'); el.className = 'hoy'; el.style.left = ((n-a)/(b-a)*100) + '%';
+  el.innerHTML = '<span>Hoy</span>'; bg.appendChild(el);
+});
+
+/* ejemplo: evento → borrador → aprobación → cuatro momentos */
+var demo = document.querySelector('.demo');
+if(demo){
+  var P = demo.querySelectorAll('.paso'), B = demo.querySelectorAll('.tel .bu'), C = demo.querySelectorAll('.chips i');
+  var k = -1, vis = false, tm = null;
+  function pon(s){
+    P.forEach(function(p,i){ p.classList.toggle('on', s>=i); });
+    P[2].classList.toggle('ok', s>=3);
+    var m = s - 3;
+    B.forEach(function(b,i){ b.classList.toggle('on', i===m); });
+    C.forEach(function(c,i){ c.classList.toggle('on', i===m); });
+    var V = demo.querySelector('.tel .vista'); if(V) V.classList.toggle('hay', m>=0);
+  }
+  function sig(){ k = (k+1) % 8; pon(k); tm = setTimeout(sig, k===2 ? 1600 : (k>=3 ? 3200 : 2200)); }
+  if(RM){ pon(3); }
+  else new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && !vis){ vis = true; sig(); } }); },{threshold:.25}).observe(demo);
+}
+
+/* levantamiento: marcar lo recibido en la reunión */
+document.querySelectorAll('.ola li').forEach(function(li){
+  function t(){ var on = li.classList.toggle('ok'); li.setAttribute('aria-checked', on ? 'true' : 'false'); }
+  li.addEventListener('click', t);
+  li.addEventListener('keydown', function(ev){ if(ev.key===' '||ev.key==='Enter'){ ev.preventDefault(); t(); } });
+});
+
+/* brillo que sigue al cursor */
+if(!RM && matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var SP = '.acu div,.caja,.stack div,.rito,.blq,.rs,.tfp,.kpi,.sem,.comp>div,.dec>div,.esc>div,.hor>div,.tr1';
+  document.addEventListener('pointermove', function(ev){
+    var c = ev.target.closest && ev.target.closest(SP); if(!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); c.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+  }, {passive:true});
+}
+
+/* impresión: todo visible */
+addEventListener('beforeprint', function(){
+  document.querySelectorAll(SEL).forEach(function(el){ el.classList.add('in-v'); });
+  if(demo){ P.forEach(function(p){ p.classList.add('on'); }); P[2].classList.add('ok'); B.forEach(function(b){ b.classList.add('on'); }); }
+});
+})();
+</script></body></html>
