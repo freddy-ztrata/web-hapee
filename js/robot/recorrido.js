@@ -7,12 +7,16 @@
 // se esconde; mientras se mueve, si pasa sobre algo de eso se vuelve casi transparente.
 // Sin nada con prefers-reduced-motion, sin WebGL, Save-Data o equipo modesto. Si el equipo no da, baja la resolución
 // y, si aun así no da, se apaga solo (el hero vuelve a su robot de siempre).
+// v18 (13-12-2026, «llevar al home la calidad del robot del pitch»): gestos por sección (trofeo + confeti en las cifras, caos
+// operativo en «Y reemplaza», energía hacia la maqueta de módulos, órbita por detrás de la tarjeta del plan destacado, aterrizaje
+// con polvo en el pie), vuelo en curva Bézier con empuje según la velocidad y banking por aceleración lateral; en/ y pt/ usan
+// las paradas del home (textos de los globos en los tres idiomas).
 // v17 (06-12-2026, «el robot tiene algunos fallos… optimizado sobre todo desktop y móvil», medido en /agenda-tu-demo es/en/pt):
 // el bucle ya no lee scrollY/innerWidth/getBoundingClientRect por cuadro (SY cacheado del evento scroll, cajas de hero/pie y
 // zonas prohibidas en coordenadas de documento); saltos de ancla o scroll rápido = desvanecer y reaparecer (no vuela cruzando
 // el video ni el texto); el del hero viaja con la página y se desvanece bajo la barra; el del pie sigue el borde; en agenda
 // three.js se pide tras «load»; hit-tests a la mitad y sin re-validar en cada cuadro (bug de histéresis en objetivoMovil).
-import { kit, renderer, robot, particulas, propulsores, luces } from './recorrido-kit.js?v=2';
+import { kit, renderer, robot, particulas, propulsores, luces, utileria } from './recorrido-kit.js?v=3';
 
 const PAG = new URL(import.meta.url).searchParams.get('p') || 'home';
 const GEN = PAG === 'gen';   // páginas sin paradas a medida: tramos de ~1 pantalla entre el encabezado y el pie
@@ -24,6 +28,12 @@ const T = ({
 })[LANG] || null;
 const TX = T || { hola: '¡Hola! Soy Hapee. Te acompaño.', fin: 'Te espero en la demo.', cta: 'Agendar demo', fiesta: '¡Listo! Nos vemos en la demo.' };
 const AGENDA = LANG === 'en' || LANG === 'pt' ? '/' + LANG + '/agenda-tu-demo' : '/agenda-tu-demo';
+const BH = ({
+  es: { hero: '¡Hola! Soy Hapee. Bajemos juntos.', video: 'Así trabajo, en un minuto y medio.', chat: 'Pruébame aquí mismo.', integ: 'Me conecto con lo que ya usas.', planes: '¿Dudas entre planes? Lo vemos en la demo.', faq: '¿Otra duda? Escríbenos.', fin: 'Te espero en la demo.', cta: 'Agendar demo' },
+  en: { hero: "Hi! I'm Hapee. Let's scroll together.", video: 'This is how I work, in a minute and a half.', chat: 'Try me right here.', integ: 'I connect with what you already use.', planes: 'Not sure which plan? We’ll sort it out in the demo.', faq: 'Another question? Write to us.', fin: 'See you at the demo.', cta: 'Book a demo' },
+  pt: { hero: 'Oi! Sou o Hapee. Vamos descer juntos.', video: 'É assim que eu trabalho, em um minuto e meio.', chat: 'Me teste aqui mesmo.', integ: 'Eu me conecto com o que você já usa.', planes: 'Na dúvida entre planos? Vemos na demo.', faq: 'Outra dúvida? Escreva para nós.', fin: 'Te espero na demo.', cta: 'Agendar demo' }
+})[LANG] || null;
+const BHX = BH || { hero: '¡Hola! Soy Hapee. Bajemos juntos.', video: 'Así trabajo, en un minuto y medio.', chat: 'Pruébame aquí mismo.', integ: 'Me conecto con lo que ya usas.', planes: '¿Dudas entre planes? Lo vemos en la demo.', faq: '¿Otra duda? Escríbenos.', fin: 'Te espero en la demo.', cta: 'Agendar demo' };
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ss = x => { x = cl(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -31,21 +41,28 @@ const io = x => { x = cl(x, 0, 1); return x < .5 ? 4 * x * x * x : 1 - Math.pow(
 
 // Paradas por página. «burb» = globo corto; «cta» = enlace del globo; «tipo»: hero (sale del robot del hero), pie.
 const PARADAS = {
+  // v18 (13-12-2026, «llevar la calidad del pitch al home»): «acto» = gesto de la sección.
+  //   trofeo  = copa dorada en alto + confeti (cifras de resultados)
+  //   caos    = manos a la cabeza entre ventanas de herramientas y cables; a los ~3 s se ordena y celebra («27 suscripciones → 1 plataforma»)
+  //   energia = lanza energía con la mano hacia la maqueta de los módulos (solo escritorio ancho)
+  //   orbita  = da una vuelta alrededor de la tarjeta clave pasando por DETRÁS de ella (solo escritorio ancho)
+  //   aterriza= baja con polvo y saluda en el pie
   home: [
-    { sel: '.hero img.hero-robot', tipo: 'hero', pose: 'saluda', burb: '¡Hola! Soy Hapee. Bajemos juntos.' },
-    { sel: '.video-section', pose: 'apunta', burb: 'Así trabajo, en un minuto y medio.' },
-    { sel: '.stats', pose: 'celebra' },
+    { sel: '.hero img.hero-robot', tipo: 'hero', pose: 'saluda', burb: BHX.hero },
+    { sel: '.video-section', pose: 'apunta', burb: BHX.video },
+    { sel: '.stats', pose: 'trofeo', acto: 'trofeo', suelo: 'sec' },
+    { sel: '#features', pose: 'presenta' },
     { sel: '#como', pose: 'piensa' },
-    { sel: '#hapee-chat', pose: 'habla', burb: 'Pruébame aquí mismo.' },
-    { sel: '#plataforma', pose: 'apunta' },
-    { sel: '#integraciones', pose: 'apunta', burb: 'Me conecto con lo que ya usas.' },
-    { sel: '#reemplaza', pose: 'piensa' },
+    { sel: '#hapee-chat', pose: 'habla', burb: BHX.chat },
+    { sel: '#plataforma', pose: 'presenta', acto: 'energia', blanco: '#plataforma .hn-frame, #plataforma iframe, #plataforma .ps-stage, #plataforma img' },
+    { sel: '#integraciones', pose: 'apunta', burb: BHX.integ },
+    { sel: '#reemplaza', pose: 'cabeza', acto: 'caos' },
     { sel: '#ahorro', pose: 'apunta' },
-    { sel: '#planes', pose: 'apunta', burb: '¿Dudas entre planes? Lo vemos en la demo.', cta: ['Agendar demo', '/agenda-tu-demo'] },
+    { sel: '#planes', pose: 'presenta', acto: 'orbita', blanco: '#planes .pc.pop', burb: BHX.planes, cta: [BHX.cta, AGENDA] },
     { sel: '.custom-widget', pose: 'saluda' },
     { sel: '.brands', pose: 'celebra' },
-    { sel: '#faq', pose: 'piensa', burb: '¿Otra duda? Escríbenos.' },
-    { sel: 'footer.footer', tipo: 'pie', pose: 'celebra', burb: 'Te espero en la demo.', cta: ['Agendar demo', '/agenda-tu-demo'] }
+    { sel: '#faq', pose: 'piensa', burb: BHX.faq },
+    { sel: 'footer.footer', tipo: 'pie', pose: 'saluda', acto: 'aterriza', burb: BHX.fin, cta: [BHX.cta, AGENDA] }
   ],
   agenda: [
     { sel: '#calendario', pose: 'apunta', burb: 'Elige aquí el día y la hora.', lado: -1 },
@@ -117,6 +134,8 @@ async function arrancar() {
   const bot = await robot(K); S.add(bot.g); mk('robot');
   const part = particulas(K, V.movil || TACTIL ? 260 : 600); S.add(part.pts);
   const jet = propulsores(K, bot, part);
+  const U = PAG === 'home' ? utileria(K, S) : null;
+  if (U) { U.trofeo.visible = U.caos.visible = true; }
   let sombra = null;
   if (!V.movil && !TACTIL) {
     sombra = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false }));
@@ -179,6 +198,7 @@ async function arrancar() {
     cam.updateProjectionMatrix();
     V.k = 2 * 10 * Math.tan(15 * Math.PI / 180) / V.ch;
     part.mat.uniforms.esc.value = V.ch * V.pr * .5;
+    if (U) U.confeti.mat.uniforms.esc.value = part.mat.uniforms.esc.value;
     medirParadas();
     // giro del teléfono / cambio de ancho: todo se re-ubica; en vez de verlo cruzar la pantalla, desaparece y reaparece en su sitio nuevo
     if (cambioAncho) { E.op = 0; cv.style.opacity = '0'; primero = true; E.spotK = null; E.bp = null; burb.classList.remove('on'); }
@@ -218,7 +238,7 @@ async function arrancar() {
       const q = { ...d, el, ancla: idx === 0 && !d.tipo ? 0 : ancla, lado, margen: Math.max(0, cont.getBoundingClientRect().left) };
       // v17: caja del hero y del pie en coordenadas de documento (el bucle ya no lee getBoundingClientRect en cada cuadro).
       // Al hero se le descuenta su animación CSS de flotar (translateY): la caja queda en su lugar de reposo.
-      if (d.tipo && d.__r) { let ty = 0; if (d.tipo === 'hero') { try { const m = getComputedStyle(el).transform; if (m && m !== 'none') ty = +m.replace(/^matrix\(|\)$/g, '').split(',')[5] || 0; } catch (e) {} }
+      if ((d.tipo || d.suelo) && d.__r) { let ty = 0; if (d.tipo === 'hero') { try { const m = getComputedStyle(el).transform; if (m && m !== 'none') ty = +m.replace(/^matrix\(|\)$/g, '').split(',')[5] || 0; } catch (e) {} }
         q.rc = { l: d.__r.left, w: d.__r.width, t: top - ty, h: alto }; }
       delete d.__r; delete q.__r;
       if (V.huecos && d.tipo !== 'hero') {
@@ -349,6 +369,8 @@ async function arrancar() {
     else if (V.movil) x = p.lado < 0 ? wR * .2 : V.w - wR * .2;   // en celular se asoma desde el borde: tapa lo mínimo
     else x = p.lado < 0 ? wR * .62 + 6 : V.w - wR * .62 - 6;
     if (x > V.w / 2 && !V.movil) x = Math.min(x, V.w - 96 - wR * .5);
+    // v18: «suelo: sec» = parado al costado del bloque, a la altura de su borde de abajo (las cifras), y viaja con la página
+    if (p.suelo === 'sec' && p.rc) { const yb = cl(p.rc.t + p.rc.h - SY + h * .15, V.nav + h + 12, PISO()); return { x, y: yb, h, cara: p.lado < 0 ? .55 : -.55, sigue: yb < PISO() }; }
     return { x, y: PISO(), h, cara: p.lado < 0 ? (V.movil ? .9 : .55) : (V.movil ? -.9 : -.55) };
   }
 
@@ -379,7 +401,7 @@ async function arrancar() {
     return { ...X, oculto: 1 };
   }
 
-  const E = { rapidoHasta: 0, x: 0, y: 0, h: 100, yaw: 0, fuerza: 0, tBot: 0, enVuelo: false, burbI: -1, mouseX: .5, mouseY: .5, posePara: -1, vx: 0, vy: 0, bank: 0, op: 1, fiesta: 0 };
+  const E = { z: 0, rapidoHasta: 0, x: 0, y: 0, h: 100, yaw: 0, fuerza: 0, tBot: 0, enVuelo: false, burbI: -1, mouseX: .5, mouseY: .5, posePara: -1, vx: 0, vy: 0, bank: 0, op: 1, fiesta: 0 };
   addEventListener('pointermove', e => { E.mouseX = e.clientX / V.w; E.mouseY = e.clientY / V.h; }, { passive: true });
 
   let SP = [];
@@ -545,12 +567,110 @@ async function arrancar() {
     if (d && typeof d === 'object' && d.type === 'zentru_calendar_submitted') { E.fiesta = 4; bot.pose('celebra', 3.5); for (let i = 0; i < 3; i++) setTimeout(() => jet.polvo(E.h * V.k), i * 250); }
   });
 
+  // ── v18: gestos por sección ──
+  const A = { idx: -1, tipo: null, t0: 0, tiros: 0, fin: 0, orbHecha: -1 };
+  const vM = new THREE.Vector3();
+  let mascara = false;
+  function sinMascara() { if (!mascara) return; mascara = false; cv.style.webkitMaskImage = cv.style.maskImage = ''; }
+  function conMascara(l, tp, w, h) {
+    // hueco rectangular del tamaño de la tarjeta: lo que queda dentro no se pinta (el robot pasa por detrás)
+    const img = 'linear-gradient(#000,#000),linear-gradient(#000,#000)';
+    const st = cv.style;
+    if (!mascara) { st.webkitMaskImage = st.maskImage = img; st.webkitMaskRepeat = st.maskRepeat = 'no-repeat'; st.webkitMaskComposite = 'xor'; st.maskComposite = 'exclude'; mascara = true; }
+    st.webkitMaskSize = st.maskSize = '100% 100%,' + Math.round(w) + 'px ' + Math.round(h) + 'px';
+    st.webkitMaskPosition = st.maskPosition = '0 0,' + Math.round(l) + 'px ' + Math.round(tp) + 'px';
+  }
+  function blanco(p) {
+    if (!p.blanco) return null;
+    for (const el of document.querySelectorAll(p.blanco)) { const r = el.getBoundingClientRect(); if (r.width > 60 && r.height > 60) return { el, r }; }
+    return null;
+  }
+  function manoPx() { bot.g.updateMatrixWorld(true); bot.manoR.getWorldPosition(vM); return vM; }
+  function actos(p, idx, enReposo, X, esc) {
+    const enOrbita = E.fase === 'orbita';
+    // salir del gesto: la parada cambió o empezó un viaje
+    if (A.idx >= 0 && (A.idx !== idx || (!enReposo && !enOrbita))) {
+      if (A.tipo === 'caos' && !A.fin) A.fin = t;   // las ventanas se ordenan y se van
+      if (A.tipo !== 'caos' || t - A.fin > .6) { A.idx = -1; A.tipo = null; }
+      U.trofeo.visible = false;
+    }
+    if (!enOrbita) sinMascara();
+    // empezar: recién en reposo, visible y sin fiesta
+    E.tAct = enReposo ? (E.tAct || t) : 0;
+    if (A.idx < 0 && enReposo && p.acto && E.op > .6 && E.fiesta <= 0 && t - E.tAct > .25) {
+      A.idx = idx; A.tipo = p.acto; A.t0 = t; A.tiros = 0; A.fin = 0; A.ap = 0;
+      if (p.acto === 'trofeo') {
+        const m = manoPx();
+        if (!V.doc) U.confeti.rafaga(m.x, m.y + esc * .3, 0, 110, esc * .6, 110 * V.k);
+        else for (let i = 0; i < 26; i++) { const a = Math.random() * 6.283, s = (.3 + Math.random() * .7) * esc; part.emite(m.x, m.y + esc * .25, 0, Math.cos(a) * s, Math.sin(a) * s, 0, .6 + Math.random() * .4, .06 * esc, 0, 2); }
+      }
+      if (p.acto === 'aterriza') { bot.pose('saluda', 2.6); if (V.huecos) jet.polvo(esc); }
+    }
+    if (A.idx !== idx && !(A.tipo === 'caos' && A.fin)) { U.caos.visible = U.trofeo.visible = false; return; }
+    const ta = t - A.t0;
+    // trofeo: en la mano derecha, siempre derecho
+    U.trofeo.visible = A.tipo === 'trofeo' && E.op > .05;
+    if (U.trofeo.visible) {
+      const m = manoPx();
+      U.trofeo.scale.setScalar(esc * cl(ta / .35, .01, 1)); U.trofeo.position.set(m.x, m.y - .02 * esc, m.z + .03 * esc);
+      U.trofeo.rotation.set(0, Math.sin(t * .8) * .3, Math.sin(t * 3) * .04);
+      if (!V.doc && ta > 6 && Math.floor(ta / 6) !== A.tiros) { A.tiros = Math.floor(ta / 6); bot.pose('celebra', 1.1); setTimeout(() => bot.st.pose === 'idle' && A.tipo === 'trofeo' && bot.pose('trofeo'), 1200); }
+    }
+    // caos: ventanas y cables alrededor; a los 3,2 s se ordena (se encogen hacia el pecho) y celebra
+    if (A.tipo === 'caos') {
+      if (!A.fin && ta > 5.2) { A.fin = t; bot.pose('celebra', 1.6); }
+      const sal = A.fin ? cl((t - A.fin) / .6, 0, 1) : 0;
+      A.ap = lerp(A.ap, 1, .08);
+      // escala: en el celular cabe en el hueco del robot; en escritorio, en el margen
+      const cabe = V.doc ? .62 : cl(Math.max(.85, ((p.margen || 0) / 2 - 8) / (.66 * E.h)), .5, 1);
+      const k = esc * cabe * A.ap * (1 - ss(sal));
+      U.caos.visible = k > esc * .02 && E.op > .05;
+      if (U.caos.visible) {
+        U.caos.position.copy(bot.g.position); U.caos.scale.setScalar(k); U.caos.rotation.y = t * .25;
+        for (const m of U.vent) {
+          const d = m.userData, a = d.a + t * d.v * (d.f > 5 ? 1 : -1), r = d.r * (1 + sal * 1.4);
+          m.position.set(Math.cos(a) * r, d.y + .05 * Math.sin(t * 2.3 + d.f), Math.sin(a) * r);
+          m.rotation.set(.3 * Math.sin(t * 1.3 + d.f), -a + Math.PI / 2 + .4 * Math.sin(t + d.f), .25 * Math.sin(t * 1.7 + d.f));
+        }
+      }
+    } else U.caos.visible = false;
+    // energía: tres tiros desde la mano hacia la maqueta de los módulos (escritorio ancho; en celular solo la pose)
+    if (A.tipo === 'energia' && !V.doc && enReposo) {
+      const tiros = [.45, 1.35, 2.25, 6.5, 7.4, 8.3, 12.5, 13.4, 14.3];
+      if (A.tiros < tiros.length && ta > tiros[A.tiros] - .2 && bot.st.pose !== 'lanza') bot.pose('lanza', .5);
+      if (A.tiros < tiros.length && ta > tiros[A.tiros]) {
+        A.tiros++;
+        const b = blanco(p);
+        if (b && b.r.bottom > V.nav && b.r.top < V.h) {
+          const m = manoPx(), bx = cl(E.x < b.r.left ? b.r.left + 30 : E.x > b.r.right ? b.r.right - 30 : b.r.left + b.r.width / 2, 0, V.w), by = cl(b.r.top + b.r.height * (.3 + .2 * A.tiros), V.nav + 20, V.h - 20);
+          const [gx, gy] = mundo(bx, by), dur = .42;
+          for (let i = 0; i < 44; i++) { const u = Math.random() * .15; part.emite(lerp(m.x, gx, u), lerp(m.y, gy, u), m.z, (gx - m.x) / dur * (.85 + Math.random() * .3), (gy - m.y) / dur * (.85 + Math.random() * .3) + (Math.random() - .5) * esc * .6, 0, dur * (.9 + Math.random() * .3), (.05 + Math.random() * .05) * esc, 0, 2); }
+          setTimeout(() => { try { b.el.animate([{ boxShadow: '0 0 0 0 rgba(250,80,0,0)' }, { boxShadow: '0 0 0 3px rgba(250,80,0,.55), 0 0 60px 8px rgba(250,80,0,.35)' }, { boxShadow: '0 0 0 0 rgba(250,80,0,0)' }], { duration: 900, easing: 'ease-out' }); } catch (e) {} }, dur * 1000);
+        }
+        if (A.tiros % 3 === 0) setTimeout(() => A.tipo === 'energia' && bot.pose('presenta', 2.5), 600);
+      }
+    }
+    // órbita: una vez por visita, con la tarjeta entera a la vista y el robot quieto
+    if (A.tipo === 'orbita' && !V.huecos && enReposo && A.orbHecha !== A.t0 && ta > .5 && !X.oculto && fr % 6 === 0 && t > E.rapidoHasta) {
+      const b = blanco(p);
+      if (b && b.r.top > V.nav + 10 && b.r.top < V.h * .45 && b.r.bottom > V.h * .55) {
+        A.orbHecha = A.t0;
+        const fila = b.el.parentElement && b.el.parentElement.children.length > 1 ? b.el.parentElement.getBoundingClientRect() : b.r;
+        E.orb = { t0: t, dur: 3.4, vueltas: 1, cx: b.r.left + b.r.width / 2, cyDoc: b.r.top + b.r.height / 2 + SY, rx: b.r.width / 2 + E.h * .42, hh: E.h, a0: E.x > b.r.left + b.r.width / 2 ? 0 : Math.PI, l: fila.left, tDoc: fila.top + SY, w: fila.width, h: fila.height };
+        E.fase = 'orbita';
+      }
+    }
+    if (enOrbita && E.orb) {
+      if (E.z < -.25) conMascara(E.orb.l, E.orb.tDoc - SY, E.orb.w, E.orb.h); else sinMascara();
+    }
+  }
+
   let t = 0, prev = performance.now(), primero = true, fr = 0, vivo = true, lentos = 0, muestras = 0, LIVIANO = false;
   let enCurso = false;
   const reanudar = () => { if (vivo && !document.hidden && !enCurso) { enCurso = true; prev = performance.now(); requestAnimationFrame(loop); } };
   document.addEventListener('visibilitychange', reanudar);
   addEventListener('pageshow', e => { if (e.persisted) { primero = true; E.fase = 'reposo'; medirParadas(); reanudar(); } });
-  window.__hx = { E, bot, P: () => P, SP: () => SP, pag: PAG, perf: { lentos: 0, cuadros: 0, ms: [] }, toca: (x, y, h) => tocaAlgo(x, y, h) };
+  window.__hx = { E, bot, P: () => P, SP: () => SP, pag: PAG, perf: { lentos: 0, cuadros: 0, ms: [] }, toca: (x, y, h) => tocaAlgo(x, y, h), acto: () => A, U };
 
   function apagar() { // el equipo no da: se va y el hero recupera su robot
     vivo = false; burb.remove(); document.documentElement.classList.remove('hx-on');
@@ -622,9 +742,25 @@ async function arrancar() {
       } else if (E.fase === 'vuela') {
         const v = cl((t - E.t0) / E.dur, 0, 1), e = io(v);
         const lx = X.x + E.dentro;
-        tx = lerp(E.sx, lx, e); ty = lerp(E.sy, X.y, e) - Math.sin(Math.PI * v) * E.alto; th = lerp(E.sh, X.h, e) * (1 + (V.movil ? .1 : .22) * Math.sin(Math.PI * v));
-        fuerza = (.55 + .45 * Math.sin(Math.PI * v)) * ss(v / .1) * (1 - ss((v - .88) / .12));
+        // v18: trayectoria en curva Bézier cúbica (sale hacia arriba, planea y baja en diagonal), no una línea con un arco sumado
+        const ux = lx - E.sx, up = E.alto * 1.3, u1 = 1 - e;
+        tx = u1 * u1 * u1 * E.sx + 3 * u1 * u1 * e * (E.sx + ux * .12) + 3 * u1 * e * e * (lx - ux * .22) + e * e * e * lx;
+        ty = u1 * u1 * u1 * E.sy + 3 * u1 * u1 * e * (Math.min(E.sy, X.y) - up) + 3 * u1 * e * e * (Math.min(E.sy, X.y) - up * .8) + e * e * e * X.y;
+        th = lerp(E.sh, X.h, e) * (1 + (V.movil ? .1 : .18) * Math.sin(Math.PI * v));
+        // propulsores: empuje según la rapidez real (despegue fuerte, crucero, frenado al aterrizar)
+        const rap = Math.hypot(E.vx, E.vy) / Math.max(60, X.h * 5);
+        fuerza = cl(.5 + .5 * rap + .25 * (1 - ss(v / .25)), .45, 1) * ss(v / .08) * (1 - ss((v - .9) / .1));
         if (v >= 1) { E.fase = E.dentro ? 'camina' : 'reposo'; E.t0 = t; E.sx = lx; E.sy = X.y; E.dur = Math.abs(E.dentro) / (X.h * 1.5); }
+      } else if (E.fase === 'orbita') {
+        // v18: vuelta alrededor de la tarjeta clave; z < 0 = pasa por DETRÁS (el lienzo se recorta con una máscara)
+        const O = E.orb, v = cl((t - O.t0) / O.dur, 0, 1), e = io(v);
+        const a = O.a0 + e * Math.PI * 2 * O.vueltas, k = ss(v / .16) * (1 - ss((v - .84) / .16));
+        const cy = O.cyDoc - SY;
+        const ox = O.cx + Math.cos(a) * O.rx, oy = cy + O.hh * .42 + Math.sin(a * 2) * O.hh * .08;
+        tx = lerp(X.x, ox, k); ty = lerp(X.y, oy, k); th = X.h * lerp(1, .82, k);
+        E.zObj = Math.sin(a) * 2.2 * k;
+        fuerza = .5 + .45 * k;
+        if (v >= 1) { E.fase = 'reposo'; E.zObj = 0; bot.pose(p.pose); }
       } else if (E.fase === 'camina') {
         const v = cl((t - E.t0) / Math.max(.05, E.dur), 0, 1);
         tx = lerp(E.sx, X.x, v); ty = X.y; camina = v < 1;
@@ -636,7 +772,9 @@ async function arrancar() {
       // deslizándose mientras se desvanecía (~300 px en un cuadro, medido en el home 1440). Ahora se esconde quieto, se muda y reaparece.
       let muda = false;
       if (E.fase === 'reposo' && !pegado && Math.abs(tx - E.x) > th * .5) { muda = true; if (E.op > .04) { tx = E.x; ty = E.y; } else { E.x = tx; E.y = ty; } }
-      const kf = pegado ? 1 : 1 - Math.exp(-dt * (E.fase === 'reposo' ? 10 : 30)), ox = E.x, oy = E.y;
+      if (E.fase !== 'orbita') E.zObj = 0;
+      E.z = lerp(E.z, E.zObj || 0, 1 - Math.exp(-dt * 12));
+      const kf = pegado ? 1 : 1 - Math.exp(-dt * (E.fase === 'reposo' ? 10 : E.fase === 'orbita' ? 14 : 30)), ox = E.x, oy = E.y;
       E.x = lerp(E.x, tx, kf); E.y = lerp(E.y, ty, kf); E.h = lerp(E.h, th, 1 - Math.exp(-dt * 10));
       E.vx = (E.x - ox) / Math.max(dt, 1e-3); E.vy = (E.y - oy) / Math.max(dt, 1e-3);
       E.fuerza = lerp(E.fuerza, fuerza, 1 - Math.exp(-dt * 12));
@@ -663,7 +801,7 @@ async function arrancar() {
       const toca = V.doc ? (t - (E.tScroll || 0) > .25 && (E.tVal < E.tScroll || t - (E.tVal || 0) > 4)) : (fr % 20 === 0 && revisar);  // una vez al detenerse el scroll y luego cada 4 s
       if (V.huecos && o.spot && enReposo && E.op > .5 && toca) { E.tVal = t; if (tocaAlgo(E.x, E.y, E.h)) { o.spot.malo = true; MALOS.add(o.spot.k); E.spotK = null; E.bp = null; } }
       if (!enReposo && fr % 3 === 0) E.pasa = choca(E.x, E.y, E.h);
-      if (!enReposo && E.pasa && E.fase !== 'salta') opT = Math.min(opT, .22);
+      if (!enReposo && E.pasa && E.fase !== 'salta' && E.fase !== 'orbita') opT = Math.min(opT, .22);
       E.op = E.fase === 'salta' ? opT : lerp(E.op, opT, 1 - Math.exp(-dt * (opT < E.op ? 22 : 8)));  // se esconde rápido, aparece suave
       cv.style.opacity = E.op < .99 ? E.op.toFixed(2) : '';
 
@@ -680,12 +818,13 @@ async function arrancar() {
       let yaw = X.cara;
       if (camina || (E.fuerza > .2 && vel > 30)) yaw = Math.sign(E.vx || 1) * (camina ? 1.25 : .7);
       E.yaw = lerp(E.yaw, yaw, 1 - Math.exp(-dt * 8));
-      E.bank = lerp(E.bank, cl(-E.vx / 1400, -.45, .45) * (E.fuerza > .2 ? 1 : 0), 1 - Math.exp(-dt * 6));
+      E.ax = lerp(E.ax || 0, (E.vx - (E.vxP || 0)) / Math.max(dt, 1e-3), 1 - Math.exp(-dt * 8)); E.vxP = E.vx;
+      E.bank = lerp(E.bank, cl(-E.vx / 1500 - E.ax / 26000, -.5, .5) * (E.fuerza > .2 ? 1 : 0), 1 - Math.exp(-dt * 5));
       bot.st.mira = enReposo ? (V.movil ? -X.cara * .4 : cl((E.mouseX - E.x / V.w) * 1.4, -.6, .6)) : 0;
       bot.st.miraY = enReposo && !V.movil ? cl((E.mouseY - (E.y - E.h * .85) / V.h) * .6, -.3, .3) : 0;
 
       const [wx, wy] = mundo(E.x, E.y), esc = E.h * V.k;
-      bot.g.position.set(wx, wy, 0); bot.g.scale.setScalar(esc);
+      bot.g.position.set(wx, wy, E.z); bot.g.scale.setScalar(esc);
       bot.g.rotation.set(E.fuerza > .2 ? cl(vel / 2600, 0, .3) : 0, E.yaw, E.bank);
       bot.update(E.tBot, dt);
       if (sombra && V.doc) sombra.visible = false;
@@ -698,15 +837,17 @@ async function arrancar() {
       const vuela = E.fuerza > .3;
       if (E.enVuelo && !vuela && !V.huecos) jet.polvo(esc);
       E.enVuelo = vuela;
-      globo(p, enReposo, opT === 1 && E.op > .6, o.spot);
+      if (U) actos(p, idx, enReposo, X, esc);
+      globo(p, enReposo, opT === 1 && E.op > .6 && E.fase !== 'orbita', o.spot);
     }
     part.paso(dt);
+    if (U) U.confeti.paso(dt, t, 3.4 * (E.h * V.k));
     // A la vista se dibuja SIEMPRE a la tasa del monitor (levitación y propulsores fluidos; v11 bajaba a 20-30 cps en reposo
     // y en la primera carga se veía trabado). El ahorro va por otro lado: escondido/fuera de pantalla no se dibuja y el bucle
     // pasa a ~8 vueltas por segundo (solo para notar el scroll y volver a aparecer); pestaña oculta = bucle detenido;
     // las revisiones caras (toques, huecos) solo corren cuando cambió el scroll o cada 60 cuadros.
     if (fr % 10 === 9) E.cambio = 0;  // la marca de «algo cambió» dura un ciclo de revisiones
-    const escondido = E.op < .01 && E.fase === 'reposo' && E.fuerza < .02;
+    const escondido = E.op < .01 && E.fase === 'reposo' && E.fuerza < .02 && !(U && U.confeti.vivas());
     const l1 = performance.now();
     if (escondido) { if (!E.limpio) { R.clear(); E.limpio = true; } }
     else { E.limpio = false; if (V.doc) caja(); R.render(S, cam); }
@@ -721,6 +862,7 @@ async function arrancar() {
   // calentamiento invisible (el lienzo sigue en opacidad 0 hasta «hx-on»): el primer dibujo sube geometrías, texturas y
   // programas a la GPU y es el más caro; así el primer cuadro VISIBLE ya es uno normal, sin tirón ni cuadro congelado
   try { R.render(S, cam); } catch (e) {}
+  if (U) { U.trofeo.visible = U.caos.visible = false; }
   mk('calienta');
   enCurso = true;
   let cuadrosVivos = 0;

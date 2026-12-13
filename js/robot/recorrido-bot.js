@@ -41,12 +41,12 @@ export async function crearBot(K) {
   // contenedor: el robot mide ≈ 1 de alto con los pies en y = 0
   const g = new THREE.Group(); g.add(root);
   const st = { pose: 'idle', desde: 0, peso: {}, mira: 0, miraY: 0, nivel: 0, t: 0 };
-  const POSES = ['saluda', 'celebra', 'piensa', 'habla', 'corre', 'salta', 'apunta', 'lanza', 'triste'];
+  const POSES = ['saluda', 'celebra', 'piensa', 'habla', 'corre', 'salta', 'apunta', 'lanza', 'triste', 'cabeza', 'trofeo', 'presenta'];
   for (const p of POSES) st.peso[p] = 0;
 
   function pose(p, dur) {
     st.pose = p; st.desde = st.t; st.dur = dur || 0;
-    b.screen.set(p === 'piensa' ? 'dots' : p === 'habla' ? 'talk' : 'logo');
+    b.screen.set(p === 'piensa' ? 'dots' : (p === 'habla' || p === 'presenta') ? 'talk' : 'logo');
   }
 
   function update(t, dt) {
@@ -57,7 +57,7 @@ export async function crearBot(K) {
     const wv = Math.max(P.saluda, P.celebra * .0);
     b.animate(t, { wave: wv });
     // habla: la pantalla late según un «nivel» sintético
-    st.nivel = P.habla > .5 ? .5 + .5 * Math.abs(Math.sin(t * 11) * Math.sin(t * 3.7)) : 0;
+    st.nivel = (P.habla > .5 || P.presenta > .5) ? .5 + .5 * Math.abs(Math.sin(t * 11) * Math.sin(t * 3.7)) : 0;
     b.screen.update(t, st.nivel);
     // mirar (yaw de cabeza hacia st.mira)
     head.rotation.y += st.mira * .6; head.rotation.x += st.miraY * .4;
@@ -100,6 +100,27 @@ export async function crearBot(K) {
       sh.R.rotation.x = lerp(sh.R.rotation.x, -1.4 + 1.6 * sw, k); sh.R.rotation.z = lerp(sh.R.rotation.z, -.15, k);
       el.R.rotation.x = lerp(el.R.rotation.x, -.3 - .6 * (1 - sw), k); torso.rotation.y += (-.25 + .5 * sw) * k;
     }
+    // v18 (13-12-2026, poses del pitch animado): manos a la cabeza (caos), trofeo en alto, brazos abiertos (presenta)
+    if (P.cabeza > .01) {
+      const k = P.cabeza, o = Math.sin(t * 6);
+      sh.R.rotation.z = lerp(sh.R.rotation.z, -2.55, k); sh.L.rotation.z = lerp(sh.L.rotation.z, 2.55, k);
+      sh.R.rotation.x = lerp(sh.R.rotation.x, -.25, k); sh.L.rotation.x = lerp(sh.L.rotation.x, -.25, k);
+      el.R.rotation.z = lerp(el.R.rotation.z, -1.9, k); el.L.rotation.z = lerp(el.L.rotation.z, 1.9, k);
+      head.rotation.z += .09 * o * k; head.rotation.x += .12 * k; torso.rotation.y += .05 * o * k;
+    }
+    if (P.trofeo > .01) {
+      const k = P.trofeo, o = Math.sin(t * 3);
+      sh.R.rotation.z = lerp(sh.R.rotation.z, -2.55 + .06 * o, k); sh.R.rotation.x = lerp(sh.R.rotation.x, -.15, k);
+      el.R.rotation.z = lerp(el.R.rotation.z, .25, k); el.R.rotation.x = lerp(el.R.rotation.x, 0, k);
+      sh.L.rotation.z = lerp(sh.L.rotation.z, .55, k); el.L.rotation.z = lerp(el.L.rotation.z, -.9, k);
+      head.rotation.z -= .06 * k; head.rotation.y += .15 * k;
+    }
+    if (P.presenta > .01) {
+      const k = P.presenta, o = Math.sin(t * 2.2) * .06;
+      sh.R.rotation.z = lerp(sh.R.rotation.z, -.95 - o, k); sh.L.rotation.z = lerp(sh.L.rotation.z, .95 + o, k);
+      sh.R.rotation.x = lerp(sh.R.rotation.x, -.35, k); sh.L.rotation.x = lerp(sh.L.rotation.x, -.35, k);
+      el.R.rotation.x = lerp(el.R.rotation.x, -.9, k); el.L.rotation.x = lerp(el.L.rotation.x, -.9, k);
+    }
     // ── triste: hombros caídos, cabeza abajo ──
     if (P.triste > .01) {
       const k = P.triste;
@@ -107,5 +128,5 @@ export async function crearBot(K) {
       sh.R.rotation.z = lerp(sh.R.rotation.z, -.12, k); sh.L.rotation.z = lerp(sh.L.rotation.z, .12, k);
     }
   }
-  return { g, root, update, pose, st, screen: b.screen, parts: b.parts };
+  return { g, root, update, pose, st, screen: b.screen, parts: b.parts, manoR: root.getObjectByName('wristR') };
 }
