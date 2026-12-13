@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0807">
+<title>Hapee · Pitch</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:'PJS';src:url(fonts/pjs.woff2?v=14713abf) format('woff2');font-weight:200 800;font-display:block}
+:root{
+  --u:min(calc(100vw/1920),calc(100vh/1080));
+  --o1:#FA5000;--o2:#CD2349;--og:linear-gradient(120deg,#F85010 0%,#EC3F33 48%,#DC2366 100%);
+  --n:#0c0807;--card:#1b0e0c;--card2:#221110;--tx:#fff;--txs:rgba(255,255,255,.74);--acc:#FF5A14;--ink:#1a0806;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050302;color:#fff;font-family:'PJS',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{touch-action:pan-y}
+img{display:block;max-width:100%;height:auto}
+#stage{position:fixed;left:50%;top:50%;width:calc(1920*var(--u));height:calc(1080*var(--u));transform:translate(-50%,-50%);overflow:hidden;background:var(--n);contain:layout paint}
+/* fondos */
+.bg{position:absolute;inset:0;will-change:clip-path}
+.bg.o{background:var(--og)}
+.bg.o::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 20%,rgba(255,190,120,.22),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(120,0,40,.25),transparent 70%)}
+.bg.n{background:radial-gradient(42% 60% at 88% 96%,rgba(250,80,0,.42),rgba(205,35,73,.12) 50%,transparent 75%),radial-gradient(40% 40% at 0% 0%,rgba(205,35,73,.14),transparent 70%),var(--n)}
+.bg .gl{position:absolute;inset:-10%;background:radial-gradient(30% 30% at calc(50% + var(--mx,0)*-40px) calc(50% + var(--my,0)*-40px),rgba(255,255,255,.05),transparent 70%)}
+#grano{position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");z-index:40}
+/* lienzo 3D: delante (z 30) o detrás del contenido (z 5) */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+#gl.detras{z-index:5}
+#deck{position:absolute;inset:0;z-index:10}
+.s{position:absolute;inset:0;visibility:hidden}
+.s.on{visibility:visible}
+.s .c{position:absolute;left:calc(131*var(--u));top:calc(150*var(--u))}
+.par{transform:translate3d(calc(var(--mx,0)*var(--d,8)*var(--u)*-1),calc(var(--my,0)*var(--d,8)*var(--u)*-1),0);transition:transform .25s linear}
+/* cromo */
+#logo{position:absolute;left:calc(131*var(--u));top:calc(56*var(--u));width:calc(122*var(--u));z-index:20;opacity:1;transition:opacity .5s}
+#pie{position:absolute;left:calc(131*var(--u));bottom:calc(44*var(--u));font-size:calc(19*var(--u));color:rgba(255,255,255,.72);z-index:20;letter-spacing:.01em}
+#num{position:absolute;right:calc(131*var(--u));bottom:calc(44*var(--u));font-size:calc(19*var(--u));color:rgba(255,255,255,.72);z-index:20;font-variant-numeric:tabular-nums;display:flex;gap:.3em;overflow:hidden;height:1.3em;align-items:flex-start}
+#num .ac{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#barra{position:absolute;left:0;bottom:0;height:calc(4*var(--u));width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#FFB36B,#FA5000,#CD2349);z-index:21;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.portada #logo,.portada #pie{opacity:0}
+#ayuda{position:absolute;left:50%;bottom:calc(40*var(--u));transform:translateX(-50%);font-size:calc(17*var(--u));color:rgba(255,255,255,.6);z-index:22;transition:opacity .8s;white-space:nowrap;letter-spacing:.04em}
+#ayuda b{border:1px solid rgba(255,255,255,.35);border-radius:.35em;padding:.05em .45em;margin:0 .2em;font-weight:600}
+#ayuda.off{opacity:0}
+#carga{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#0c0807;transition:opacity .6s}
+#carga.off{opacity:0;pointer-events:none}
+#carga .l{width:calc(260*var(--u));min-width:140px;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:22px}
+#carga .l i{display:block;height:100%;width:0;background:var(--og);transition:width .3s}
+#carga img{width:clamp(120px,calc(240*var(--u)),240px);margin:auto}
+#nav{position:fixed;z-index:50;right:10px;bottom:10px;display:none;gap:8px}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(12,8,7,.6);color:#fff;font:600 18px 'PJS';backdrop-filter:blur(6px)}
+/* tipografía */
+.k{font-size:calc(22*var(--u));font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);display:inline-block}
+.o .k,.k.bl{color:#fff}
+.k.chip{background:#140807;color:#fff;padding:calc(14*var(--u)) calc(24*var(--u));border-radius:calc(10*var(--u))}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98}
+h2{font-size:calc(118*var(--u))}
+h1{font-size:calc(138*var(--u))}
+.ac1{color:var(--acc)}
+.o .ac1,.ink{color:var(--ink)}
+.lead{font-size:calc(36*var(--u));line-height:1.32;color:var(--txs);font-weight:400}
+.o .lead{color:#fff}
+.lead b{color:#fff;font-weight:700}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin-bottom:-.12em}
+.w>span{display:inline-block;will-change:transform}
+/* tarjetas */
+.card{background:var(--card);border-radius:calc(26*var(--u));padding:calc(34*var(--u)) calc(38*var(--u));border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+.o .card{background:rgba(26,8,6,.93);border-color:rgba(255,255,255,.08)}
+.card.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(4*var(--u));background:linear-gradient(90deg,var(--o1),#FF8A3D)}
+.card.hl{border:1px solid rgba(250,80,0,.85);background:linear-gradient(160deg,rgba(250,80,0,.16),rgba(27,14,12,.96) 55%)}
+.o .card.hl{border-color:#fff;background:rgba(20,6,5,.96)}
+.card .k{font-size:calc(19*var(--u));letter-spacing:.24em;margin-bottom:calc(14*var(--u))}
+.card h3{font-size:calc(36*var(--u));font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.card p{font-size:calc(25*var(--u));line-height:1.35;color:rgba(255,255,255,.72);margin-top:calc(10*var(--u))}
+.num{font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.brillo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%)}
+.bot{position:absolute;pointer-events:none}
+/* ===== láminas ===== */
+/* 1 portada */
+#s1 .c{top:calc(215*var(--u));width:calc(1120*var(--u))}
+#s1 .marca{width:calc(250*var(--u));margin-bottom:calc(62*var(--u))}
+#s1 h1{font-size:calc(112*var(--u))}
+#s1 .lead{margin-top:calc(34*var(--u));font-size:calc(38*var(--u));width:calc(1020*var(--u))}
+#s1 .pw{display:flex;align-items:center;gap:calc(40*var(--u));margin-top:calc(118*var(--u))}
+#s1 .pw .k{font-size:calc(17*var(--u));color:#fff}
+#s1 .pw img{height:calc(50*var(--u));width:auto}
+#s1 .pw .sep{width:1px;height:calc(44*var(--u));background:rgba(255,255,255,.5)}
+#s1 .firma{margin-top:calc(40*var(--u));font-size:calc(22*var(--u));color:rgba(255,255,255,.82)}
+/* 2 problema */
+#s2 .c{top:calc(104*var(--u));width:calc(1080*var(--u))}
+#s2 h2{margin-top:calc(34*var(--u));font-size:calc(80*var(--u))}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(16*var(--u));margin-top:calc(30*var(--u))}
+.chips div{background:#1a0806;border-radius:calc(22*var(--u));padding:calc(20*var(--u)) calc(22*var(--u));font-size:calc(24*var(--u));line-height:1.25;min-height:calc(90*var(--u));display:flex;gap:.45em}
+.chips div::before{content:"×";font-weight:700;color:#fff;opacity:.9}
+#s2 .k2{margin-top:calc(30*var(--u));display:block;font-size:calc(20*var(--u));letter-spacing:.24em}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--u));margin-top:calc(16*var(--u))}
+#s2 .card{background:#140504;border:1px solid rgba(255,255,255,.55);padding:calc(26*var(--u)) calc(24*var(--u))}
+#s2 .card h3{font-size:calc(30*var(--u))}
+#s2 .card p{font-size:calc(23*var(--u))}
+#s2 .costo{margin-top:calc(22*var(--u));font-size:calc(31*var(--u));font-weight:700}
+#s2 .costo b{color:var(--ink)}
+/* 3 solución */
+#s3 .c{top:calc(165*var(--u));width:calc(1130*var(--u))}
+#s3 h2{margin-top:calc(30*var(--u));font-size:calc(100*var(--u))}
+#s3 .lead{margin-top:calc(34*var(--u));width:calc(1000*var(--u))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(34*var(--u));margin-top:calc(52*var(--u))}
+.stats .card{padding:calc(38*var(--u)) calc(42*var(--u))}
+.stats .num{font-size:calc(66*var(--u))}
+.stats p{font-size:calc(25*var(--u));color:rgba(255,255,255,.78)}
+/* 4 módulos */
+#s4 .c{top:calc(150*var(--u));width:calc(1300*var(--u))}
+#s4 h2{margin-top:calc(26*var(--u));font-size:calc(74*var(--u))}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u)) calc(24*var(--u));margin-top:calc(34*var(--u))}
+.mods div{background:#170605;border-radius:calc(22*var(--u));display:grid;grid-template-columns:1fr calc(38*var(--u)) calc(220*var(--u));align-items:center;padding:calc(16*var(--u)) calc(26*var(--u));min-height:calc(86*var(--u));position:relative;overflow:hidden}
+.mods b{font-size:calc(27*var(--u));font-weight:800}
+.mods i{font-style:normal;color:var(--acc);font-weight:800;font-size:calc(26*var(--u))}
+.mods span{font-size:calc(23*var(--u));color:rgba(255,255,255,.82);line-height:1.2}
+.mods .x{border:1px solid rgba(255,255,255,.9)}
+.mods div.luz{box-shadow:0 0 0 1px rgba(255,180,120,.9),0 0 calc(40*var(--u)) rgba(255,140,60,.45)}
+/* 5 ARM */
+#s5 .c{top:calc(135*var(--u));width:calc(1660*var(--u))}
+#s5 h2{font-size:calc(96*var(--u));margin-top:calc(20*var(--u))}
+#s5 .def{font-size:calc(34*var(--u));margin-top:calc(16*var(--u));color:rgba(255,255,255,.82)}
+#s5 .def b{color:#fff}
+.dos{display:grid;grid-template-columns:1fr calc(96*var(--u)) 1fr;align-items:stretch;margin-top:calc(52*var(--u))}
+.dos .flecha{display:grid;place-items:center;font-size:calc(60*var(--u));color:var(--acc);font-weight:800}
+.dos .card{padding:calc(40*var(--u)) calc(42*var(--u))}
+.dos .card h3{font-size:calc(36*var(--u));margin-bottom:calc(16*var(--u))}
+.dos .antes{background:#151009}
+.dos .antes h3{color:rgba(255,255,255,.78)}
+.dos .antes .k{color:rgba(255,255,255,.6)}
+.lst{list-style:none}
+.lst li{font-size:calc(28*var(--u));line-height:1.32;padding-left:calc(44*var(--u));position:relative;margin-top:calc(22*var(--u));color:rgba(255,255,255,.66)}
+.lst li::before{content:"×";position:absolute;left:0;top:0;color:rgba(255,255,255,.5);font-weight:700}
+.ahora .lst li{color:#fff}
+.ahora .lst li::before{content:"";left:calc(4*var(--u));top:calc(8*var(--u));width:calc(18*var(--u));height:calc(10*var(--u));border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+.ahora{border:1px solid rgba(250,80,0,.85);background:linear-gradient(150deg,rgba(250,80,0,.18),rgba(40,12,8,.95) 60%)}
+.ahora .k{color:var(--acc)}
+.arm{display:inline-block;color:var(--acc)}
+/* 6 setups */
+#s6 .c{top:calc(108*var(--u));width:calc(1190*var(--u))}
+#s6 h2{font-size:calc(70*var(--u));margin-top:calc(20*var(--u))}
+#s6 .lead{font-size:calc(28*var(--u));margin-top:calc(14*var(--u))}
+.seis{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14*var(--u));margin-top:calc(18*var(--u))}
+.seis .card{padding:calc(24*var(--u)) calc(26*var(--u));min-height:calc(172*var(--u))}
+.seis .card h3{font-size:calc(33*var(--u))}
+.seis .card p{font-size:calc(22*var(--u))}
+.seis .card .k{font-size:calc(20*var(--u))}
+.siete{margin-top:calc(14*var(--u));display:grid;grid-template-columns:calc(440*var(--u)) 1fr;align-items:center;padding:calc(22*var(--u)) calc(30*var(--u))!important}
+.siete h3{font-size:calc(34*var(--u))!important}
+.siete h3 em{font-style:normal;color:rgba(255,255,255,.7)}
+.siete p{margin:0!important;font-size:calc(24*var(--u))!important;color:#fff!important}
+.card.vis{border-color:rgba(250,80,0,.9);box-shadow:0 0 calc(40*var(--u)) rgba(250,80,0,.25)}
+/* 7 nicho */
+#s7 .c{top:calc(135*var(--u));width:calc(1660*var(--u))}
+#s7 h2{margin-top:calc(30*var(--u));font-size:calc(80*var(--u))}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:calc(30*var(--u));margin-top:calc(42*var(--u))}
+.cols3 .card{padding:calc(44*var(--u)) calc(42*var(--u))}
+.cols3 h3{font-size:calc(34*var(--u))}
+.cols3 .hl ul{list-style:none;margin-top:calc(8*var(--u))}
+.cols3 .hl li{font-size:calc(24*var(--u));line-height:1.35;margin-top:calc(12*var(--u));color:#fff}
+.cols3 .hl li::before{content:"· "}
+.franja{margin-top:calc(30*var(--u));background:var(--og);border-radius:calc(24*var(--u));padding:calc(24*var(--u)) calc(36*var(--u));font-size:calc(30*var(--u));font-weight:700;position:relative;overflow:hidden}
+/* 8 content */
+#s8 .c{top:calc(160*var(--u));width:calc(820*var(--u))}
+.tags{display:flex;gap:calc(14*var(--u));margin-top:calc(26*var(--u))}
+.tags span{font-size:calc(20*var(--u));letter-spacing:.2em;font-weight:700;padding:calc(10*var(--u)) calc(18*var(--u));border-radius:calc(10*var(--u));border:2px solid var(--acc);color:#FFB089}
+.tags span:first-child{background:var(--acc);color:#fff;border-color:var(--acc)}
+#s8 h2{font-size:calc(84*var(--u));margin-top:calc(30*var(--u))}
+#s8 .lead{font-size:calc(30*var(--u));margin-top:calc(26*var(--u))}
+.dosk{display:grid;grid-template-columns:1fr 1fr;gap:calc(22*var(--u));margin-top:calc(40*var(--u))}
+.dosk .num{font-size:calc(66*var(--u))}
+.gal{position:absolute;left:calc(1010*var(--u));top:calc(150*var(--u));width:calc(780*var(--u));height:calc(760*var(--u));display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(18*var(--u))}
+.gal figure{border-radius:calc(22*var(--u));overflow:hidden;position:relative}
+.gal figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.gal figure.ancha{grid-column:span 2}
+/* 9 resultados */
+#s9 .c{top:calc(150*var(--u));width:calc(1660*var(--u))}
+#s9 h2{margin-top:calc(30*var(--u));font-size:calc(86*var(--u))}
+.cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(26*var(--u));margin-top:calc(44*var(--u))}
+.cuatro .card{padding:calc(40*var(--u)) calc(36*var(--u));min-height:calc(340*var(--u))}
+.cuatro .num{font-size:calc(96*var(--u));margin:calc(10*var(--u)) 0 calc(8*var(--u))}
+.cuatro p{margin-top:0!important}
+.cuatro h4{font-size:calc(30*var(--u));font-weight:800;margin-top:calc(18*var(--u))}
+.tamb{margin-top:calc(30*var(--u));font-size:calc(26*var(--u))}
+.fila9{display:flex;align-items:center;justify-content:space-between;margin-top:calc(30*var(--u))}
+.fila9 .izq{display:flex;align-items:center;gap:calc(30*var(--u));font-size:calc(25*var(--u))}
+.fila9 img{height:calc(86*var(--u));width:auto}
+.pild{background:var(--og);border-radius:calc(50*var(--u));padding:calc(18*var(--u)) calc(40*var(--u));font-size:calc(38*var(--u));font-weight:800;box-shadow:0 calc(10*var(--u)) calc(40*var(--u)) rgba(80,0,20,.3);position:relative;overflow:hidden}
+#s9 .pild{background:linear-gradient(90deg,#FA5000,#E0382E)}
+/* 10 grupo */
+#s10 .c{top:calc(118*var(--u));width:calc(1660*var(--u))}
+#s10 h2{margin-top:calc(22*var(--u));font-size:calc(86*var(--u))}
+#s10 .lead{margin-top:calc(26*var(--u));font-size:calc(32*var(--u));width:calc(1100*var(--u))}
+.cuatro10{display:grid;grid-template-columns:1.12fr 1fr 1fr 1fr;gap:calc(32*var(--u));margin-top:calc(34*var(--u))}
+.cuatro10 .card{padding:calc(32*var(--u)) calc(34*var(--u));min-height:calc(290*var(--u))}
+.cuatro10 .card h3{font-size:calc(34*var(--u))}
+.cuatro10 .gd img{height:calc(62*var(--u));width:auto;margin-bottom:calc(22*var(--u))}
+.cuatro10 .gd .num{font-size:calc(84*var(--u))}
+.red{display:grid;grid-template-columns:calc(190*var(--u)) 1.4fr 1fr .62fr 1fr;gap:calc(26*var(--u));margin-top:calc(34*var(--u));align-items:center}
+.red .k{font-size:calc(19*var(--u));color:#fff;letter-spacing:.2em}
+.red .card{display:flex;align-items:center;gap:calc(18*var(--u));padding:calc(18*var(--u)) calc(24*var(--u));min-height:calc(104*var(--u))}
+.red .card img{height:calc(48*var(--u));width:auto;flex:none}
+.red .card p{margin:0;font-size:calc(21*var(--u));line-height:1.25}
+.red .card p b{display:block;color:#fff;font-size:calc(24*var(--u))}
+.red .card .num{font-size:calc(44*var(--u))}
+/* 11 partners */
+#s11 .c{top:calc(140*var(--u));width:calc(1660*var(--u))}
+#s11 h2{margin-top:calc(30*var(--u));font-size:calc(86*var(--u))}
+#s11 .lead{margin-top:calc(26*var(--u))}
+.ptn{display:grid;grid-template-columns:3fr 5.1fr;gap:calc(28*var(--u));margin-top:calc(52*var(--u))}
+.ptn .card{padding:calc(30*var(--u)) calc(28*var(--u)) calc(36*var(--u))}
+.ptn .lg{display:grid;gap:calc(14*var(--u));margin-top:calc(8*var(--u))}
+.ptn .cl .lg{grid-template-columns:repeat(3,1fr)}
+.ptn .in .lg{grid-template-columns:repeat(5,1fr)}
+.ptn figure{height:calc(126*var(--u));display:grid;place-items:center;border-radius:calc(16*var(--u));background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.ptn figure img{max-height:calc(64*var(--u));max-width:82%;width:auto;opacity:.92}
+.ptn h4{font-size:calc(28*var(--u));font-weight:800;margin-top:calc(16*var(--u));line-height:1.1}
+.ptn small{display:block;font-size:calc(23*var(--u));color:rgba(255,255,255,.6);margin-top:calc(6*var(--u));line-height:1.3}
+.sumando{margin-top:calc(42*var(--u));display:flex;gap:calc(38*var(--u));align-items:center;padding:calc(26*var(--u)) calc(42*var(--u))!important}
+.sumando b{font-size:calc(44*var(--u));letter-spacing:-.03em;white-space:nowrap}
+.sumando span{font-size:calc(29*var(--u));font-weight:700}
+/* 12 lo que viene */
+#s12 .c{top:calc(150*var(--u));width:calc(1660*var(--u))}
+#s12 h2{margin-top:calc(30*var(--u));font-size:calc(86*var(--u))}
+.linea{height:calc(5*var(--u));background:#fff;border-radius:3px;margin-top:calc(46*var(--u));transform-origin:0 50%}
+.cinco{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(22*var(--u));margin-top:calc(22*var(--u))}
+.cinco .card{min-height:calc(362*var(--u));padding:calc(32*var(--u)) calc(26*var(--u))}
+.cinco h3{font-size:calc(38*var(--u))!important}
+.cinco p{font-size:calc(24*var(--u))!important}
+.cinco .card.x{border:1px solid #fff}
+/* 13 premio */
+#s13 .c{top:calc(210*var(--u));width:calc(800*var(--u))}
+#s13 h2{margin-top:calc(30*var(--u));font-size:calc(80*var(--u))}
+#s13 .lead{margin-top:calc(34*var(--u));font-size:calc(31*var(--u))}
+#s13 .card{margin-top:calc(42*var(--u));padding:calc(36*var(--u)) calc(36*var(--u))}
+#s13 .card h3{font-size:calc(35*var(--u))}
+#s13 .fuente{margin-top:calc(34*var(--u));font-size:calc(19*var(--u));color:rgba(255,255,255,.62);line-height:1.4}
+.foto13{position:absolute;left:calc(930*var(--u));top:calc(192*var(--u));width:calc(860*var(--u));height:calc(560*var(--u));border-radius:calc(28*var(--u));overflow:hidden;box-shadow:0 calc(30*var(--u)) calc(80*var(--u)) rgba(0,0,0,.5)}
+.foto13 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* 14 tracción */
+#s14 .c{top:calc(100*var(--u));width:calc(1660*var(--u))}
+#s14 h2{margin-top:calc(16*var(--u));font-size:calc(64*var(--u))}
+#s14 .lead{font-size:calc(28*var(--u));margin-top:calc(10*var(--u))}
+.g14a{display:grid;grid-template-columns:288fr 206fr 404fr 228fr;gap:calc(16*var(--u));margin-top:calc(22*var(--u));width:calc(1290*var(--u))}
+.g14b{display:grid;grid-template-columns:360fr 250fr 248fr 248fr;gap:calc(16*var(--u));margin-top:calc(14*var(--u));width:calc(1290*var(--u))}
+.g14a .card,.g14b .card{padding:calc(22*var(--u)) calc(26*var(--u))}
+.g14a .card{min-height:calc(190*var(--u))}
+.g14a .num{font-size:calc(54*var(--u))}
+.g14b .num{font-size:calc(50*var(--u))}
+.g14a .card.hl,.g14b .card.hl{background:linear-gradient(170deg,rgba(250,80,0,.16),rgba(27,14,12,.96) 60%)}
+.premio14{margin-top:calc(14*var(--u));display:flex;align-items:center;gap:calc(32*var(--u));background:var(--og);border-radius:calc(22*var(--u));padding:calc(16*var(--u)) calc(32*var(--u));position:relative;overflow:hidden}
+.premio14 b{font-size:calc(36*var(--u));white-space:nowrap}
+.premio14 span{font-size:calc(24*var(--u));font-weight:700}
+/* 15 unit economics */
+#s15 .c{top:calc(150*var(--u));width:calc(1380*var(--u))}
+#s15 h2{margin-top:calc(30*var(--u));font-size:calc(80*var(--u))}
+.ocho{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u));margin-top:calc(42*var(--u))}
+.ocho .card{min-height:calc(198*var(--u));padding:calc(28*var(--u)) calc(28*var(--u))}
+.ocho .num{font-size:calc(52*var(--u))}
+.ocho p{font-size:calc(22*var(--u))!important;margin-top:calc(8*var(--u))!important}
+.ocho .card.x{border:1px solid #fff}
+.cubre{margin-top:calc(22*var(--u));display:flex;align-items:center;gap:calc(26*var(--u));width:calc(1300*var(--u))}
+.cubre .num{font-size:calc(66*var(--u));color:var(--acc)}
+.cubre p{font-size:calc(25*var(--u))!important;color:#fff!important;margin:0!important}
+/* 16 equipo */
+#s16 .der{position:absolute;left:calc(1061*var(--u));top:0;right:0;bottom:0;background:#120a08;overflow:hidden}
+#s16 .der img.f{position:absolute;right:calc(60*var(--u));bottom:calc(130*var(--u));height:calc(774*var(--u));width:auto;max-width:none}
+#s16 .ninos{position:absolute;left:calc(990*var(--u));top:calc(540*var(--u));width:calc(250*var(--u));border:calc(10*var(--u)) solid #fff;box-shadow:0 calc(20*var(--u)) calc(60*var(--u)) rgba(0,0,0,.5);transform:rotate(-3deg)}
+#s16 .ninos img{width:100%}
+#s16 .et{position:absolute;font-size:calc(17*var(--u));letter-spacing:.24em;font-weight:700;background:#140807;border-radius:calc(8*var(--u));padding:calc(10*var(--u)) calc(16*var(--u));white-space:nowrap}
+#s16 .et i{font-style:normal;color:rgba(255,255,255,.6);margin-right:.8em}
+#s16 .c{top:calc(140*var(--u));width:calc(820*var(--u))}
+#s16 h2{font-size:calc(64*var(--u));margin-top:calc(30*var(--u))}
+#s16 .cv{font-size:calc(22*var(--u));color:rgba(255,255,255,.86);margin-top:calc(18*var(--u))}
+.socios{display:grid;grid-template-columns:1fr 1fr;gap:calc(40*var(--u));margin-top:calc(40*var(--u));border-top:1px solid rgba(255,255,255,.35);padding-top:calc(30*var(--u))}
+.socios h3{font-size:calc(40*var(--u));font-weight:800;letter-spacing:-.02em}
+.socios .k{font-size:calc(16*var(--u));color:var(--ink);margin-top:calc(6*var(--u));letter-spacing:.22em}
+.socios p{font-size:calc(19*var(--u));line-height:1.42;color:rgba(255,255,255,.9);margin-top:calc(14*var(--u))}
+.equipo{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(18*var(--u)) calc(16*var(--u));margin-top:calc(36*var(--u));border-top:1px solid rgba(255,255,255,.35);padding-top:calc(28*var(--u))}
+.equipo b{display:block;font-size:calc(20*var(--u));font-weight:700}
+.equipo span{font-size:calc(15*var(--u));color:rgba(255,255,255,.75)}
+#s16 .izqbg{position:absolute;left:0;top:0;bottom:0;width:calc(1061*var(--u))}
+/* 17 ronda */
+#s17 .c{top:calc(150*var(--u));width:calc(940*var(--u))}
+#s17 h2{margin-top:calc(30*var(--u));font-size:calc(66*var(--u))}
+.safe{display:flex;gap:calc(14*var(--u));margin-top:calc(24*var(--u))}
+.safe span{font-size:calc(30*var(--u));font-weight:800;padding:calc(14*var(--u)) calc(26*var(--u));border-radius:calc(40*var(--u));background:#fff;color:#1a0806}
+.safe span+span{background:rgba(120,20,10,.35);color:#fff;border:1px solid rgba(255,255,255,.4)}
+#s17 .lead{margin-top:calc(26*var(--u));font-size:calc(31*var(--u))}
+.tres17{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:calc(20*var(--u));margin-top:calc(30*var(--u));width:calc(940*var(--u))}
+.tres17 .card{padding:calc(28*var(--u)) calc(26*var(--u))}
+.tres17 .num{font-size:calc(42*var(--u));margin-top:calc(4*var(--u))}
+.uso{position:absolute;left:calc(1100*var(--u));top:calc(160*var(--u));width:calc(400*var(--u));padding:calc(32*var(--u)) calc(30*var(--u))!important}
+.uso svg{width:calc(170*var(--u));height:calc(170*var(--u));display:block;margin:calc(16*var(--u)) 0 calc(20*var(--u))}
+.uso .lin{display:flex;align-items:center;gap:calc(14*var(--u));font-size:calc(21*var(--u));margin-top:calc(12*var(--u))}
+.uso .lin b{font-size:calc(30*var(--u));font-weight:800;width:calc(78*var(--u))}
+.uso .lin i{width:calc(20*var(--u));height:calc(20*var(--u));border-radius:calc(5*var(--u));display:inline-block}
+.cierre{position:absolute;left:calc(131*var(--u));right:calc(131*var(--u));top:calc(870*var(--u));border-top:1px solid rgba(255,255,255,.4);padding-top:calc(30*var(--u));display:flex;justify-content:space-between;align-items:center}
+.cierre p{font-size:calc(32*var(--u));font-weight:700}
+.cierre p em{font-style:normal;color:#FFD2C0}
+.cierre a{background:#fff;color:#1a0806;font-weight:800;font-size:calc(32*var(--u));padding:calc(14*var(--u)) calc(34*var(--u));border-radius:calc(40*var(--u));text-decoration:none}
+.cierre small{position:absolute;left:0;top:calc(96*var(--u));font-size:calc(16*var(--u));color:rgba(255,255,255,.8)}
+/* ===== modo celular vertical: lectura en columna ===== */
+html.port body{overflow:hidden}
+html.port{--u:calc(100vw/980)}
+html.port #stage{left:0;top:0;transform:none;width:100vw;height:100%;}
+html.port .s{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:calc(150*var(--u)) calc(56*var(--u)) calc(220*var(--u))}
+html.port .s .c,html.port .gal,html.port .foto13,html.port .uso,html.port .cierre,html.port #s16 .der,html.port #s16 .ninos{position:relative;left:auto;top:auto;right:auto;width:auto!important;height:auto}
+html.port .bot{position:relative;left:auto!important;top:auto!important;width:100%!important;height:calc(430*var(--u))!important;display:block;margin:0 auto calc(10*var(--u))}
+html.port #logo{left:calc(56*var(--u));top:calc(50*var(--u));width:calc(150*var(--u))}
+html.port #pie{display:none}
+html.port #num{right:calc(56*var(--u));top:calc(54*var(--u));bottom:auto;font-size:calc(26*var(--u))}
+html.port #ayuda{display:none}
+html.port #nav{display:flex}
+html.port h2{font-size:calc(92*var(--u))!important}
+html.port h1{font-size:calc(110*var(--u))!important}
+html.port .lead,html.port #s1 .lead{width:auto!important;font-size:calc(36*var(--u))!important}
+html.port .chips{grid-template-columns:1fr 1fr}
+html.port .chips div{font-size:calc(30*var(--u))}
+html.port .tres,html.port .stats,html.port .cols3,html.port .cinco,html.port .cuatro10,html.port .ptn,html.port .tres17,html.port .dos{grid-template-columns:1fr}
+html.port .dos .flecha{transform:rotate(90deg);padding:calc(10*var(--u))}
+html.port .mods{grid-template-columns:1fr}
+html.port .mods div{grid-template-columns:1fr calc(40*var(--u)) calc(330*var(--u))}
+html.port .mods b{font-size:calc(32*var(--u))}
+html.port .mods span{font-size:calc(28*var(--u))}
+html.port .seis,html.port .cuatro,html.port .ocho,html.port .g14a,html.port .g14b{grid-template-columns:1fr 1fr;width:auto}
+html.port .siete,html.port .cubre{grid-template-columns:1fr;width:auto;flex-direction:column;align-items:flex-start}
+html.port .card p,html.port .lst li,html.port .cols3 .hl li{font-size:calc(30*var(--u))!important}
+html.port .card h3{font-size:calc(38*var(--u))!important}
+html.port .card .k,html.port .k{font-size:calc(24*var(--u))}
+html.port .red{grid-template-columns:1fr 1fr}
+html.port .red>.k{grid-column:span 2}
+html.port .ptn .in .lg{grid-template-columns:repeat(2,1fr)}
+html.port .ptn .cl .lg{grid-template-columns:repeat(2,1fr)}
+html.port .gal{grid-template-rows:calc(420*var(--u)) calc(420*var(--u));margin-top:calc(40*var(--u))}
+html.port .foto13{height:calc(470*var(--u));margin-top:calc(40*var(--u))}
+html.port .uso{margin-top:calc(30*var(--u))}
+html.port .cierre{margin-top:calc(50*var(--u));flex-direction:column;align-items:flex-start;gap:calc(30*var(--u));padding-bottom:calc(60*var(--u))}
+html.port .cierre small{position:static}
+html.port #s16 .der{height:calc(900*var(--u));margin-top:calc(40*var(--u));border-radius:calc(20*var(--u))}
+html.port #s16 .der img.f{height:calc(860*var(--u));right:50%;transform:translateX(50%);bottom:0}
+html.port #s16 .ninos{width:calc(300*var(--u));margin:calc(-200*var(--u)) 0 0 calc(30*var(--u));z-index:2}
+html.port #s16 .et{position:relative!important;left:auto!important;top:auto!important;display:inline-block;margin-top:calc(20*var(--u))}
+html.port .sumando,html.port .premio14,html.port .fila9{flex-direction:column;align-items:flex-start}
+html.port .sumando b{white-space:normal}
+html.port .equipo{grid-template-columns:1fr 1fr}
+html.port .socios{grid-template-columns:1fr}
+html.port #s1 .pw{flex-wrap:wrap;margin-top:calc(60*var(--u))}
+html.port .dosk{grid-template-columns:1fr 1fr}
+html.port .linea{display:none}
+html.port .tres17{width:auto}
+html.port #s16 .der img.f{position:static;width:100%;height:auto;transform:none}
+html.port #s16 .der{height:auto!important;padding-bottom:calc(70*var(--u))}
+html.port #s16 .der .et{position:absolute!important;left:calc(20*var(--u))!important;bottom:calc(16*var(--u))!important;right:auto!important}
+@media (prefers-reduced-motion: reduce){.par{transform:none!important}#barra,#num .ac{transition:none}}
+</style>
+</head>
+<body>
+<div id="carga"><div><img src="img/logo-hapee-blanco.svg?v=6906db64" alt="Hapee"><div class="l"><i></i></div></div></div>
+<div id="stage">
+  <div id="fondos"><div class="bg o" id="bgA"><div class="gl"></div></div></div>
+  <img id="logo" src="img/logo-hapee-blanco.svg?v=6906db64" alt="Hapee">
+  <div id="deck">
+
+  <!-- 01 · Portada -->
+  <section class="s" id="s1" data-bg="o" data-port="1">
+    <div class="bot" data-bot style="left:calc(1180*var(--u));top:calc(180*var(--u));width:calc(600*var(--u));height:calc(860*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <img class="marca" src="img/logo-hapee-blanco.svg?v=6906db64" alt="hapee" data-a="u">
+      <h1 data-a="w">Tu fábrica de ventas<br><span class="ink">24/7</span> con IA.</h1>
+      <p class="lead" data-a="u">CRM, agentes IA y automatización de marketing y ventas en una sola plataforma. Construida en Chile, para Latinoamérica.</p>
+      <div class="pw" data-a="u"><span class="k">Powered by</span><img src="img/logo-aws.png?v=448949f2" alt="AWS"><span class="sep"></span><img src="img/logo-meta.png?v=d8d00f52" alt="Meta Business Partner"><img src="img/logo-nvidia.png?v=30cb4d62" alt="NVIDIA Inception Program"></div>
+      <p class="firma" data-a="u">Sebastián Figueroa · CEO y cofundador</p>
+    </div>
+  </section>
+
+  <!-- 02 · El problema -->
+  <section class="s" id="s2" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1370*var(--u));top:calc(400*var(--u));width:calc(420*var(--u));height:calc(560*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k chip" data-a="k">El problema</span>
+      <h2 data-a="w">Diez herramientas.<br><span class="ink">Ninguna se habla.</span></h2>
+      <div class="chips">
+        <div data-a="g">CRM que no ve WhatsApp</div><div data-a="g">Chatbot que no escribe en el CRM</div><div data-a="g">Landings aparte</div><div data-a="g">Planificador de redes</div>
+        <div data-a="g">Herramienta de email</div><div data-a="g">Otra de links</div><div data-a="g">Otra de reuniones</div><div data-a="g">Dashboard a mano</div>
+      </div>
+      <span class="k bl k2" data-a="k">Y la operación comercial se traba</span>
+      <div class="tres">
+        <div class="card" data-a="c"><h3>El CRM no se actualiza</h3><p>Se vuelve un cuello de botella que hace perder plata y tiempo.</p></div>
+        <div class="card" data-a="c"><h3>Más de <span data-n>20</span> canales</h3><p>Algunas empresas atienden por más de 20 canales, sin automatizar ni sincronizar.</p></div>
+        <div class="card" data-a="c"><h3>Flotas de vendedores</h3><p>Equipos que responden tarde y no hacen seguimiento.</p></div>
+      </div>
+      <p class="costo" data-a="t">El costo real: <b>nadie ve el recorrido completo del lead.</b></p>
+    </div>
+  </section>
+
+  <!-- 03 · La solución -->
+  <section class="s" id="s3" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1420*var(--u));top:calc(330*var(--u));width:calc(380*var(--u));height:calc(560*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">La solución</span>
+      <h2 data-a="w">Una sola plataforma que<br><span class="ac1">vende por ti, 24/7.</span></h2>
+      <p class="lead" data-a="u">Todo sobre un mismo modelo de datos: agentes IA en WhatsApp, IG, FB y web, CRM, automatización, redes, funnels y reportería.</p>
+      <div class="stats">
+        <div class="card hl" id="st24" data-a="c"><div class="num" data-n>2,4 s</div><p>respuesta de la IA vs. 38 min de un humano</p></div>
+        <div class="card top" data-a="c"><div class="num" data-n>+10</div><p>idiomas con voz IA</p></div>
+        <div class="card top" data-a="c"><div class="num" data-n>USD 147</div><p>al mes, plan de entrada</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Qué reemplaza -->
+  <section class="s" id="s4" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1560*var(--u));top:calc(540*var(--u));width:calc(300*var(--u));height:calc(420*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">Qué reemplaza cada módulo</span>
+      <h2 data-a="w">Muchas suscripciones en dólares.<br>Una sola plataforma.</h2>
+      <div class="mods">
+        <div data-a="r"><b>IA Conversacional y voz</b><i>→</i><span>Vambe, Kommo, ManyChat</span></div>
+        <div data-a="r"><b>CRM y Ventas</b><i>→</i><span>HubSpot, Pipedrive</span></div>
+        <div data-a="r"><b>Automatización</b><i>→</i><span>Zapier, Make, n8n</span></div>
+        <div data-a="r"><b>RRSS con IA</b><i>→</i><span>Hootsuite, Metricool</span></div>
+        <div data-a="r"><b>Funnels y Web</b><i>→</i><span>Lovable, Wix, Klaviyo, Mailchimp</span></div>
+        <div data-a="r"><b>Reportería</b><i>→</i><span>Semrush, Power BI, Looker Studio</span></div>
+        <div data-a="r"><b>Academia</b><i>→</i><span>Skool, Hotmart</span></div>
+        <div data-a="r"><b>Notetaker</b><i>→</i><span>Fathom, Read AI, Fireflies</span></div>
+        <div data-a="r" class="x"><b>Radar de competencia</b><i>→</i><span>Sin equivalente en el mercado</span></div>
+        <div data-a="r" class="x"><b>Multiagéntico</b><i>→</i><span>Sin equivalente en el mercado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · De CRM a ARM -->
+  <section class="s" id="s5" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1600*var(--u));top:calc(218*var(--u));width:calc(200*var(--u));height:calc(270*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">La evolución del CRM</span>
+      <h2 data-a="w">De CRM a <span class="arm" id="armw">ARM.</span></h2>
+      <p class="def" data-a="u"><b>ARM: Agentic Relationship Management.</b> La evolución del CRM, ahora agéntica.</p>
+      <div class="dos">
+        <div class="card antes" id="antes" data-a="c">
+          <span class="k">Antes · CRM tradicional</span>
+          <h3>Un registro que las personas operan</h3>
+          <ul class="lst"><li>Una base de datos pasiva que hay que alimentar a mano</li><li>Si el vendedor no registra, la información se pierde</li><li>Los equipos responden tarde y no hacen seguimiento</li><li>Las personas operan la herramienta</li></ul>
+        </div>
+        <div class="flecha" data-a="u">→</div>
+        <div class="card ahora" id="ahora" data-a="c">
+          <span class="k">Ahora · ARM con Hapee</span>
+          <h3>Agentes de IA que operan la venta</h3>
+          <ul class="lst"><li data-a="u">Agentes de IA que atienden y venden 24/7 por WhatsApp, IG, FB y web</li><li data-a="u">Cada conversación queda registrada sola en el CRM</li><li data-a="u">Los agentes hacen el seguimiento, envían recordatorios y reactivan clientes</li><li data-a="u">Las personas supervisan, deciden y cierran</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Setups por industria -->
+  <section class="s" id="s6" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1440*var(--u));top:calc(470*var(--u));width:calc(380*var(--u));height:calc(500*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Setups por industria</span>
+      <h2 data-a="w">La misma plataforma,<br><span class="ac1">lista para cada negocio.</span></h2>
+      <p class="lead" data-a="u">Con el Elite Setup configuramos agentes, pipeline, automatizaciones y reportes según el rubro.</p>
+      <div class="seis">
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 01</span><h3>Educación</h3><p>Admisión y matrícula: responde, agenda visitas y sigue hasta matricular.</p></div>
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 02</span><h3>Salud</h3><p>Agenda, confirmaciones y recordatorios por WhatsApp, todo en el CRM.</p></div>
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 03</span><h3>Propiedades</h3><p>Califica interesados, agenda visitas y sigue cada negocio hasta la firma.</p></div>
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 04</span><h3>Eventos</h3><p>Consultas y venta de entradas, recordatorios y seguimiento posterior.</p></div>
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 05</span><h3>Industria y maquinaria</h3><p>Cotizaciones B2B, licitaciones y vendedores en terreno.</p></div>
+        <div class="card top" data-a="c" data-hop><span class="k">Setup 06</span><h3>Retail y e-commerce</h3><p>Catálogo en WhatsApp, carritos abandonados y postventa.</p></div>
+      </div>
+      <div class="card hl siete" data-a="c" data-hop><h3><em>Setup 07</em> &nbsp;+ muchas industrias más</h3><p>Seis ejemplos entre muchos: cada nuevo rubro se arma sobre la misma plataforma.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 · Por qué nadie lo va a construir -->
+  <section class="s" id="s7" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1640*var(--u));top:calc(168*var(--u));width:calc(170*var(--u));height:calc(230*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Por qué nadie lo va a construir</span>
+      <h2 data-a="w">Un nicho lo copia cualquiera.<br><span class="ac1">Esto, no.</span></h2>
+      <div class="cols3">
+        <div class="card top" data-a="c"><span class="k">Plataformas de nicho</span><h3>Kommo · Vambe · Nexor · ManyChat</h3><p>Un módulo para un rubro. Un CRM con chatbot se programa internamente: barrera de entrada baja.</p></div>
+        <div class="card top" data-a="c"><span class="k">Suites globales</span><h3>HubSpot · GoHighLevel</h3><p>Precio alto para Latinoamérica y sin agentes IA nativos multi-modelo.</p></div>
+        <div class="card hl" id="hl7" data-a="c"><span class="k">Hapee · Multiplataforma, multiservicio, multi-industria</span>
+          <ul><li data-a="u">+10 módulos sobre un solo modelo de datos</li><li data-a="u">Multiagente y multi-API sobre Claude, GPT y Gemini</li><li data-a="u">Conexiones con WhatsApp, Meta, Google, TikTok, LinkedIn, Stripe y Mercado Público</li><li data-a="u">Setups por industria y outreach con canal propio</li></ul></div>
+      </div>
+      <div class="franja" data-a="b"><span class="brillo"></span>Rehacer las conexiones, los setups y el outreach cuesta demasiado tiempo y plata. Nadie lo va a construir.</div>
+    </div>
+  </section>
+
+  <!-- 08 · Hapee Content -->
+  <section class="s" id="s8" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1600*var(--u));top:calc(620*var(--u));width:calc(220*var(--u));height:calc(320*var(--u))"></div>
+    <div class="c par" style="--d:5">
+      <span class="k" data-a="k">Hapee Content</span>
+      <div class="tags" data-a="u"><span>BETA</span><span>LÍNEA DIFERENCIADA</span></div>
+      <h2 data-a="w">Imagen y video<br>con la luz de <span class="ac1">tu marca.</span></h2>
+      <p class="lead" data-a="u">Una línea aparte de la plataforma de ventas. Usa motores generativos como Kling, Seedance y Nano Banana Pro, entre otros.</p>
+      <div class="dosk">
+        <div class="card top" data-a="c"><div class="num" data-n>96</div><p>modelos de imagen y video</p></div>
+        <div class="card top" data-a="c"><h3 style="font-size:calc(56*var(--u));letter-spacing:-.04em">Kit de marca</h3><p>logo, colores, tipografías y reglas</p></div>
+      </div>
+    </div>
+    <div class="gal par" style="--d:14">
+      <figure data-a="f"><img src="img/content-1.webp?v=8a9d8c9e" alt="Frasco de perfume en dunas"></figure>
+      <figure data-a="f"><img src="img/content-2.webp?v=7d1b4ce3" alt="Retrato de un hombre sonriendo"></figure>
+      <figure data-a="f"><img src="img/content-3.webp?v=1f74d9fb" alt="Bowl de frutas"></figure>
+      <figure data-a="f" class="ancha"><img src="img/content-4.webp?v=75d3ff06" alt="Robot de Hapee con laptop junto a una mujer"></figure>
+      <figure data-a="f"><img src="img/content-5.webp?v=44b06655" alt="Forma líquida en tonos de marca"></figure>
+    </div>
+  </section>
+
+  <!-- 09 · Resultados -->
+  <section class="s" id="s9" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1530*var(--u));top:calc(50*var(--u));width:calc(250*var(--u));height:calc(330*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">Resultados</span>
+      <h2 data-a="w">Clientes que ya<br><span class="ink">venden más con Hapee.</span></h2>
+      <div class="cuatro">
+        <div class="card x" data-a="c" data-hop style="border:1px solid #fff"><span class="k">Industrial</span><div class="num" data-n data-esp>+20%</div><p>crecimiento mensual en ventas</p><h4>Heli Forklift</h4></div>
+        <div class="card" data-a="c" data-hop><span class="k">Maquinaria</span><div class="num" data-n data-esp>+40%</div><p>crecimiento comercial</p><h4>Develon · Hyundai</h4></div>
+        <div class="card" data-a="c" data-hop><span class="k">Entretención</span><div class="num" data-n data-esp>+48%</div><p>conversiones</p><h4>Mampato</h4></div>
+        <div class="card" data-a="c" data-hop><span class="k">Infraestructura</span><div class="num" data-n data-esp>+260%</div><p>engagement en 6 meses</p><h4>Sacyr</h4></div>
+      </div>
+      <p class="tamb" data-a="u">También: La Oferta Supermercados +62% · Viyes Global +58% · Pentabox +42% · Ajinomoto +32% · Humanware +23%</p>
+      <div class="fila9"><div class="izq" data-a="u"><img src="img/logo-alemana.png?v=fcf3e9e1" alt="Clínica Alemana"><span>y más marcas que confían en Hapee</span></div><div class="pild" id="p50" data-a="b"><span class="brillo"></span>Hoy <span data-n>+50</span> clientes pagando</div></div>
+    </div>
+  </section>
+
+  <!-- 10 · Grupo, networking y comunidad -->
+  <section class="s" id="s10" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1560*var(--u));top:calc(40*var(--u));width:calc(230*var(--u));height:calc(300*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Grupo, networking y comunidad</span>
+      <h2 data-a="w">No imaginamos Hapee.<br><span class="ac1">Lo necesitamos.</span></h2>
+      <p class="lead" data-a="u">Nació de 8 años de dolores reales de nuestra agencia, Grupo Digitals, operando cientos de cuentas.</p>
+      <div class="cuatro10">
+        <div class="card top gd" id="gd" data-a="c"><img src="img/logo-digitals.png?v=acb17fcd" alt="Grupo Digitals"><div class="num" data-n>+500</div><p>clientes en 5 países · desde 2019</p></div>
+        <div class="card hl" data-a="c"><span class="k">01 · Cliente ancla</span><h3>Usa Hapee en sus propias cuentas todos los días.</h3></div>
+        <div class="card hl" data-a="c"><span class="k">02 · Canal de venta</span><h3>Clientes enterprise llegaron a Hapee desde el día uno a través de Digitals.</h3></div>
+        <div class="card hl" data-a="c"><span class="k">03 · Laboratorio</span><h3>Cada función se prueba primero en operación real.</h3></div>
+      </div>
+      <div class="red">
+        <span class="k" data-a="k">Networking y comunidad</span>
+        <div class="card top" data-a="c"><img src="img/logo-achiag.png?v=70586238" alt="ACHIAG"><p><b>ACHIAG</b>presidida por Sebastián</p></div>
+        <div class="card top" data-a="c"><img src="img/logo-techai.png?v=2aef8519" alt="TechAI Summit"><p><b>Tech AI Summit</b>red de eventos de IA</p></div>
+        <div class="card top" data-a="c"><img src="img/logo-etm.png?v=ebaf8509" alt="EtM Day"><p><b>EtM Day</b>stand propio</p></div>
+        <div class="card top" data-a="c"><p><span class="num" data-n>+200</span><b style="font-size:calc(21*var(--u));font-weight:700">personas en la comunidad Hapee</b></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · Partners -->
+  <section class="s" id="s11" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1560*var(--u));top:calc(70*var(--u));width:calc(220*var(--u));height:calc(300*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Partners</span>
+      <h2 data-a="w">Ya tenemos agencias <span class="ac1">partners.</span></h2>
+      <p class="lead" data-a="u">Agencias que venden Hapee a sus propios clientes y crecen con nosotros.</p>
+      <div class="ptn">
+        <div class="card top cl" data-a="c"><span class="k">Chile · <span data-n>3</span> agencias</span>
+          <div class="lg">
+            <div data-a="p" data-hop><figure><img src="img/partner-fenomena.png?v=2b1ed869" alt="Fenomena"></figure><h4>Fenomena</h4><small>Chile</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-mullet.png?v=2751b232" alt="Mullet"></figure><h4>Mullet</h4><small>Chile</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-impulsa.png?v=bbfd42b7" alt="Impulsa Web"></figure><h4>Impulsa Web</h4><small>Chile</small></div>
+          </div></div>
+        <div class="card top in" data-a="c"><span class="k">Internacional · <span data-n>5</span> agencias</span>
+          <div class="lg">
+            <div data-a="p" data-hop><figure><img src="img/partner-b2w.png?v=4c9c3b5a" alt="B2W Agency"></figure><h4>B2W Agency</h4><small>Ecuador</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-punch.png?v=ffbb8f92" alt="PUNCH MKT"></figure><h4>PUNCH MKT</h4><small>Ecuador</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-fcom.png?v=d16b5927" alt="F Comunicaciones"></figure><h4>F Comunicaciones</h4><small>Ecuador</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-deeploy.png?v=6041954c" alt="Deeploy"></figure><h4>Deeploy</h4><small>Colombia · representante</small></div>
+            <div data-a="p" data-hop><figure><img src="img/partner-d14s.png?v=6cc269dc" alt="D14S"></figure><h4>D14S</h4><small>México</small></div>
+          </div></div>
+      </div>
+      <div class="franja sumando" id="sum11" data-a="b"><span class="brillo"></span><b>Y seguimos sumando</b><span>Estamos abriendo cada vez más partners en Chile y Latinoamérica.</span></div>
+    </div>
+  </section>
+
+  <!-- 12 · Lo que viene -->
+  <section class="s" id="s12" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1540*var(--u));top:calc(90*var(--u));width:calc(230*var(--u));height:calc(320*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">Lo que viene</span>
+      <h2 data-a="w">De Chile a la región.<br><span class="ink">USD 100.000 MRR en 18 meses.</span></h2>
+      <div class="linea" id="linea12" data-a="l"></div>
+      <div class="cinco">
+        <div class="card" data-a="c" data-hop><span class="k">Hoy</span><h3>USD <span data-n>14.000</span> MRR</h3><p>+50 clientes pagando · 95% en Chile · sin inversión externa</p></div>
+        <div class="card" data-a="c" data-hop><span class="k">Fin de 2026</span><h3>Nuevos planes</h3><p>Esencial USD 147, Pro USD 247 y Scale USD 447 al mes</p></div>
+        <div class="card x" data-a="c" data-hop><span class="k">Q1 2027</span><h3>Perú · Colombia · México</h3><p>Ya testeamos ads y ángulos en cada país para decidir a cuál entrar primero</p></div>
+        <div class="card" data-a="c" data-hop><span class="k">2027</span><h3>Más demanda propia</h3><p>Stand en EtM Day y presentes en todos los eventos ACHIAG</p></div>
+        <div class="card x" data-a="c" data-hop><span class="k">18 meses</span><h3>USD <span data-n>100.000</span> MRR</h3><p>USD 1,2 M de ARR · expansión regional · 18 meses de runway</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · Validación -->
+  <section class="s" id="s13" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1010*var(--u));top:calc(600*var(--u));width:calc(240*var(--u));height:calc(340*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Validación</span>
+      <h2 data-a="w">Premio al<br>mejor pitch<br><span class="ac1">Metro Demo Day 2026.</span></h2>
+      <p class="lead" data-a="u">Vía by Hapee ganó el Demo Day 2026 del desafío de innovación abierta de Metro de Santiago y se llevó el premio al mejor pitch.</p>
+      <div class="card hl" data-a="c"><span class="k">Ya en marcha</span><h3>Piloto con Metro de Santiago iniciado</h3></div>
+      <p class="fuente" data-a="u">Fuente: publicación de la Gerencia Corporativa de Planificación y Clientes de Metro de Santiago.</p>
+    </div>
+    <div class="foto13 par" style="--d:14" data-a="f"><img src="img/premio.webp?v=90dc8fde" alt="Equipo de Vía by Hapee con el premio al mejor pitch del Demo Day de Metro de Santiago"></div>
+  </section>
+
+  <!-- 14 · Tracción -->
+  <section class="s" id="s14" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1440*var(--u));top:calc(360*var(--u));width:calc(380*var(--u));height:calc(500*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Tracción</span>
+      <h2 data-a="w"><span data-n>+50</span> clientes pagando.<br><span class="ac1">USD 14.000 de MRR.</span></h2>
+      <p class="lead" data-a="u">Actual · sin inversión externa · crecimiento con caja propia.</p>
+      <div class="g14a">
+        <div class="card hl" data-a="c"><span class="k">MRR</span><div class="num" data-n>USD 14K</div><p>ingreso recurrente · actual</p></div>
+        <div class="card hl" data-a="c"><span class="k">Clientes<br>pagando</span><div class="num" data-n>+50</div><p>más 20 cuentas gratuitas listas para convertir</p></div>
+        <div class="card hl" data-a="c"><span class="k">Ventas · 12 meses</span><div class="num" data-n>USD 181.200</div><p>suscripción + implementación</p></div>
+        <div class="card hl" data-a="c"><span class="k">Inversión externa</span><div class="num" data-n>USD 0</div><p>todo con ventas propias</p></div>
+      </div>
+      <div class="g14b">
+        <div class="card top" data-a="c"><span class="k">Implementaciones</span><div class="num" data-n>USD 54K</div><p>20 Elite Setup · pago único</p></div>
+        <div class="card top" data-a="c"><span class="k">Retención</span><div class="num" data-n>~90%</div><p>de los clientes con Elite Setup siguen pagando</p></div>
+        <div class="card top" data-a="c"><span class="k">Margen bruto</span><div class="num" data-n>75%</div><p>sobre la suscripción</p></div>
+        <div class="card top" data-a="c"><span class="k">Churn</span><div class="num" data-n>2,5%</div><p>mensual</p></div>
+      </div>
+      <div class="premio14" data-a="b"><span class="brillo"></span><b>Premio al mejor pitch</b><span>Vía by Hapee ganó el Demo Day 2026 de Metro de Santiago. El piloto con Metro ya está en marcha.</span></div>
+    </div>
+  </section>
+
+  <!-- 15 · Unit economics -->
+  <section class="s" id="s15" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1545*var(--u));top:calc(560*var(--u));width:calc(230*var(--u));height:calc(380*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">Unit economics</span>
+      <h2 data-a="w">Cada cliente <span class="ink">se paga solo.</span></h2>
+      <div class="ocho">
+        <div class="card" data-a="c"><span class="k">CAC · solo ads</span><div class="num" data-n>USD 270</div><p>USD 6.000 en ads ÷ ~22 clientes</p></div>
+        <div class="card" data-a="c"><span class="k">CAC total</span><div class="num" data-n>USD 490</div><p>ads + equipo comercial, últimos 3 meses</p></div>
+        <div class="card" data-a="c"><span class="k">Ticket promedio</span><div class="num" data-n>USD 300</div><p>mensual por cliente</p></div>
+        <div class="card" data-a="c"><span class="k">LTV</span><div class="num" data-n>USD 9.000</div><p>ticket × 75% margen ÷ 2,5% churn</p></div>
+        <div class="card x" data-a="c"><span class="k">LTV / CAC</span><div class="num" data-n>18x</div><p>usando el CAC total</p></div>
+        <div class="card" data-a="c"><span class="k">Churn</span><div class="num" data-n>2,5%</div><p>mensual · 3 clientes perdidos desde el inicio</p></div>
+        <div class="card" data-a="c"><span class="k">Margen bruto</span><div class="num" data-n>75%</div><p>sobre la suscripción</p></div>
+        <div class="card x" data-a="c"><span class="k">Payback</span><div class="num" data-n>2,2 meses</div><p>CAC total recuperado solo con MRR</p></div>
+      </div>
+      <div class="card cubre" data-a="c"><div class="num" data-n>5,5x</div><p>El primer Elite Setup cubre 5,5 veces el CAC total: el cliente se paga desde el día uno.<br>~90% de los clientes con Elite Setup siguen pagando suscripción.</p></div>
+    </div>
+  </section>
+
+  <!-- 16 · Equipo -->
+  <section class="s" id="s16" data-bg="o">
+    <div class="der par" style="--d:10" data-a="f"><img class="f" src="img/fundadores.webp?v=38641fe1" alt="Sebastián Figueroa y Freddy Castro con el robot de Hapee"><span class="et" style="right:calc(60*var(--u));bottom:calc(76*var(--u))" data-a="u"><i>HOY</i>COFUNDADORES DE HAPEE</span></div>
+    <div class="bot" data-bot style="left:calc(1100*var(--u));top:calc(250*var(--u));width:calc(170*var(--u));height:calc(230*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">Equipo</span>
+      <h2 data-a="w">Socios desde el colegio.<br><span class="ink">Más de 7 empresas juntos.</span></h2>
+      <p class="cv" data-a="u">Colegio Andrée, La Reina · Digitals (2019) · Linkd · Hapee</p>
+      <div class="socios">
+        <div data-a="c"><h3>Sebastián Figueroa</h3><span class="k">CEO y cofundador</span><p>Publicista, Máster en Marketing Digital (U. Complutense de Madrid). CEO de Grupo Digitals. Presidente de ACHIAG (Asociación Chilena de IA Agéntica). Mentor del Centro de Innovación UC y de UDD Ventures. Ha trabajado con Sacyr, Ajinomoto, Khipu, HubSpot y Jumpseller.</p></div>
+        <div data-a="c"><h3>Freddy Castro</h3><span class="k">CFO y cofundador</span><p>Contador Auditor (UNAB), MBA (U. de Barcelona), Diplomado en TI (PUC). Certificaciones de Anthropic en IA avanzada. Lidera integraciones y workflows.</p></div>
+      </div>
+      <div class="equipo">
+        <div data-a="u"><b>Matías Laporta</b><span>Product Manager</span></div>
+        <div data-a="u"><b>Jaime León</b><span>Dev Master</span></div>
+        <div data-a="u"><b>Giorgina Zanotti</b><span>Dir. de Marketing</span></div>
+        <div data-a="u"><b>Camila San Martín</b><span>Dir. de Contenidos</span></div>
+        <div data-a="u"><b>Antonia Winter</b><span>Community Manager</span></div>
+        <div data-a="u"><b>Will Bernal</b><span>Ventas y demos</span></div>
+        <div data-a="u"><b>Oliver Torres</b><span>Ejecutivo comercial</span></div>
+      </div>
+    </div>
+    <figure class="ninos par" style="--d:16" data-a="f"><img src="img/ninos.webp?v=14bd9463" alt="Sebastián y Freddy de niños"></figure>
+    <span class="et" style="left:calc(925*var(--u));top:calc(895*var(--u));z-index:3" data-a="u"><i>ANTES</i>AMIGOS DESDE NIÑOS</span>
+  </section>
+
+  <!-- 17 · La ronda -->
+  <section class="s" id="s17" data-bg="o">
+    <div class="bot" data-bot style="left:calc(1490*var(--u));top:calc(370*var(--u));width:calc(380*var(--u));height:calc(500*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k bl" data-a="k">La ronda</span>
+      <h2 data-a="w">Estamos buscando<br><span data-n>USD 250.000–450.000</span></h2>
+      <div class="safe" data-a="u"><span>SAFE</span><span>Cap post-money USD 3 millones</span></div>
+      <p class="lead" data-a="u">Para escalar ventas y expandirnos en la región: en enero entramos a Ecuador, Perú y Colombia y en marzo a México.</p>
+      <div class="tres17">
+        <div class="card" data-a="c"><span class="k">Runway</span><div class="num" data-n>18 meses</div><p>con la ronda</p></div>
+        <div class="card" data-a="c"><span class="k">Burn hoy</span><div class="num" data-n>~USD 5,5K</div><p>al mes · caja ~USD 45K</p></div>
+        <div class="card" data-a="c"><span class="k">Meta · 18 meses</span><div class="num" style="font-size:calc(36*var(--u))" data-n>USD 100.000 MRR</div></div>
+      </div>
+    </div>
+    <div class="card uso par" id="uso" style="--d:10" data-a="c"><span class="k">Uso de fondos</span>
+      <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+        <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="0 100" data-v="60" data-o="0" transform="rotate(-90 21 21)"/>
+        <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#a89c9a" stroke-width="6" stroke-dasharray="0 100" data-v="30" data-o="60" transform="rotate(-90 21 21)"/>
+        <circle class="seg" cx="21" cy="21" r="15.9" fill="none" stroke="#5a4b49" stroke-width="6" stroke-dasharray="0 100" data-v="10" data-o="90" transform="rotate(-90 21 21)"/></svg>
+      <div class="lin" data-a="u"><i style="background:#fff"></i><b data-n>60%</b>Go-to-market</div>
+      <div class="lin" data-a="u"><i style="background:#a89c9a"></i><b data-n>30%</b>Equipo y operación</div>
+      <div class="lin" data-a="u"><i style="background:#5a4b49"></i><b data-n>10%</b>Producto e ingeniería</div>
+    </div>
+    <div class="cierre" data-a="u"><p>El único problema que tendrás es demasiados clientes. <em>Y ese es un hapee problem.</em></p><a href="https://hapee.ai/" target="_blank" rel="noopener">hapee.ai</a><small>Burn y caja: estimación interna a noviembre de 2026.</small></div>
+  </section>
+
+  </div>
+  <div id="pie">hapee.ai · Confidencial</div>
+  <div id="num"><span class="ac" id="numA">01</span><span>/ 17</span></div>
+  <div id="ayuda"><b>←</b><b>→</b> o <b>espacio</b> para avanzar · <b>F</b> pantalla completa</div>
+  <div id="barra"></div>
+  <div id="grano"></div>
+</div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="nav"><button id="ant" aria-label="Lámina anterior">‹</button><button id="sig" aria-label="Lámina siguiente">›</button></div>
+<script type="module" src="js/pitch-bcc2ffb7.js"></script>
+</body>
+</html>
