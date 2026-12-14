@@ -22,7 +22,7 @@ const L = (o) => o[LANG] || o.es;
 const TX = L({
   es: { fiesta: '¡Listo! Nos vemos en la demo.', tour: 'Hazme un tour', invita: '¿Te muestro la web en un minuto?', sig: 'Siguiente', fin: 'Terminar', salir: 'Salir del tour', cerrar: 'Cerrar', cta: 'Agendar demo', robot: 'Hapee, el robot de la página' },
   en: { fiesta: 'Done! See you at the demo.', tour: 'Give me a tour', invita: 'Want a one-minute tour of the site?', sig: 'Next', fin: 'Finish', salir: 'Exit tour', cerrar: 'Close', cta: 'Book a demo', robot: 'Hapee, the page robot' },
-  pt: { fiesta: 'Pronto! Nos vemos na demo.', tour: 'Me faça um tour', invita: 'Quer um tour de um minuto pelo site?', sig: 'Próximo', fin: 'Concluir', salir: 'Sair do tour', cerrar: 'Fechar', cta: 'Agendar demo', robot: 'Hapee, o robô da página' }
+  pt: { fiesta: 'Pronto! Nos vemos na demo.', tour: 'Quero um tour', invita: 'Quer um tour de um minuto pelo site?', sig: 'Próximo', fin: 'Concluir', salir: 'Sair do tour', cerrar: 'Fechar', cta: 'Agendar demo', robot: 'Hapee, o robô da página' }
 });
 const AGENDA = LANG === 'en' || LANG === 'pt' ? '/' + LANG + '/agenda-tu-demo' : '/agenda-tu-demo';
 const cl = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -207,10 +207,13 @@ async function arrancar() {
     return { ...rincon(ALTO()), modo: 'rincon' };
   }
 
-  // ¿quedó encima de algo que se usa? (botón, enlace, campo, iframe/calendario, video): 5 puntos, solo con el scroll detenido
+  // ¿quedó encima de algo que se usa? (botón, enlace, campo, iframe/calendario, video): solo con el scroll detenido.
+  // Rejilla 3×4 sobre toda la caja del botón invisible del tour (.62h × .95h): con 5 puntos al centro el borde de
+  // «Comprar» quedaba bajo el robot opaco y el toque abría el tour en vez del botón (QA 13-12).
+  const PTS = []; for (const fx of [-.29, 0, .29]) for (const fy of [.06, .35, .62, .9]) PTS.push([fx, fy]);
   function sobreInteractivo() {
     const h = E.h;
-    for (const [fx, fy] of [[0, .5], [0, .2], [-.22, .55], [.22, .55], [0, .82]]) {
+    for (const [fx, fy] of PTS) {
       const px = E.x + fx * h, py = E.y - fy * h; if (px < 0 || py < 0 || px > V.w || py > V.h) continue;
       for (const el of document.elementsFromPoint(px, py)) {
         if (el === btn || el === cv || el === burb || burb.contains(el)) continue;
