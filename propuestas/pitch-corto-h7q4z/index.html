@@ -355,6 +355,36 @@ html.port .tres17{width:auto}
 html.port #s16 .der img.f{position:static;width:100%;height:auto;transform:none}
 html.port #s16 .der{height:auto!important;padding-bottom:calc(70*var(--u))}
 html.port #s16 .der .et{position:absolute!important;left:calc(20*var(--u))!important;bottom:calc(16*var(--u))!important;right:auto!important}
+/* 15 · crecimiento del MRR */
+#smrr .c{top:calc(150*var(--u));width:calc(570*var(--u))}
+#smrr h2{margin-top:calc(26*var(--u));font-size:calc(70*var(--u))}
+#smrr .lead{margin-top:calc(26*var(--u));font-size:calc(27*var(--u))}
+.kmrr{display:grid;grid-template-columns:1fr 1fr;gap:calc(18*var(--u));margin-top:calc(60*var(--u))}
+.kmrr .card{padding:calc(26*var(--u)) calc(26*var(--u))}
+.kmrr .num{font-size:calc(64*var(--u))}
+.kmrr .card{min-height:calc(240*var(--u))}
+.kmrr .card p{font-size:calc(21*var(--u))}
+.mrr{position:absolute;left:calc(760*var(--u));top:calc(330*var(--u));width:calc(1030*var(--u))}
+.mrr svg{display:block;width:100%;height:auto;overflow:visible}
+.mrr .cap{position:absolute;left:0;top:calc(-40*var(--u));font-size:calc(19*var(--u));letter-spacing:.24em;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.mrr .eje{stroke:rgba(255,255,255,.28);stroke-width:2}
+.mrr .br{transform-box:fill-box;transform-origin:50% 100%}
+.mrr .pre .br{fill:rgba(255,255,255,.26)}
+.mrr .pos .br{fill:url(#gmrr)}
+.mrr .vl{font:800 34px 'PJS',system-ui,sans-serif;fill:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mrr .pre .vl{fill:rgba(255,255,255,.8)}
+.mrr .ms{font:600 22px 'PJS',system-ui,sans-serif;fill:rgba(255,255,255,.62)}
+.mrr .ads line{stroke:#FF8A3D;stroke-width:2.5;stroke-dasharray:7 8}
+.mrr .ads rect{fill:#1b0e0c;stroke:#FF8A3D;stroke-width:2}
+.mrr .ads text{font:700 22px 'PJS',system-ui,sans-serif;fill:#fff;letter-spacing:.02em}
+.mrr .mb.fin .vl{fill:#FF8A3D}
+html.port #smrr .c{top:auto}
+html.port .mrr{position:relative;left:auto;top:auto;width:auto!important;margin-top:calc(110*var(--u))}
+html.port .mrr .cap{top:calc(-64*var(--u));font-size:calc(24*var(--u))}
+html.port .mrr .vl{font-size:40px}
+html.port .mrr .ms{font-size:28px}
+html.port .mrr .ads text{font-size:26px}
+html.port .kmrr .num{font-size:calc(64*var(--u))}
 @media (prefers-reduced-motion: reduce){.par{transform:none!important}#barra,#num .ac{transition:none}}
 </style>
 </head>
@@ -633,6 +663,23 @@ html.port #s16 .der .et{position:absolute!important;left:calc(20*var(--u))!impor
     </div>
   </section>
 
+  <!-- 15 · Crecimiento del MRR -->
+  <section class="s" id="smrr" data-bg="n">
+    <div class="bot" data-bot style="left:calc(1600*var(--u));top:calc(150*var(--u));width:calc(210*var(--u));height:calc(245*var(--u))"></div>
+    <div class="c par" style="--d:6">
+      <span class="k" data-a="k">Tracción · MRR</span>
+      <h2 data-a="w">6 meses desde<br>el lanzamiento.<br><span class="ac1">MRR USD 14,2K.</span></h2>
+      <p class="lead" data-a="u">Ingreso recurrente mensual, mes a mes desde el lanzamiento. En el tercer mes entran los ads.</p>
+      <div class="kmrr">
+        <div class="card hl" data-a="c" data-man><span class="k">Crecimiento</span><div class="num" data-n>×11,9</div><p>MRR del mes 6 frente al mes 1</p></div>
+        <div class="card top" data-a="c" data-man><span class="k">Último mes</span><div class="num" data-n>+53%</div><p>del mes 5 al mes 6</p></div>
+      </div>
+    </div>
+    <div class="mrr par" style="--d:12" data-a="u"><span class="cap">MRR mensual · USD</span>
+      <svg viewBox="0 0 1030 640" role="img" aria-label="MRR mensual en USD desde el lanzamiento: mes 1 1.200, mes 2 1.800, mes 3 3.200 (entran los ads), mes 4 5.960, mes 5 9.280, mes 6 14.220"><defs><linearGradient id="gmrr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D"/><stop offset="1" stop-color="#CD2349"/></linearGradient></defs><line class="eje" x1="0" y1="568" x2="1030" y2="568"/><g class="ads" id="ads"><line x1="343.3" y1="568" x2="343.3" y2="150" /><rect x="227.3" y="96" width="232" height="50" rx="25"/><text x="343.3" y="130" text-anchor="middle">Entran los ads</text></g><g class="mb pre" data-i="0" data-cx="85.8" data-top="530.9"><rect class="br" x="33.8" y="530.9" width="104" height="37.1" rx="10"/><text class="vl" x="85.8" y="512.9" text-anchor="middle" data-n data-esp>1.200</text><text class="ms" x="85.8" y="618" text-anchor="middle">Mes 1</text></g><g class="mb pre" data-i="1" data-cx="257.5" data-top="512.3"><rect class="br" x="205.5" y="512.3" width="104" height="55.7" rx="10"/><text class="vl" x="257.5" y="494.3" text-anchor="middle" data-n data-esp>1.800</text><text class="ms" x="257.5" y="618" text-anchor="middle">Mes 2</text></g><g class="mb pos" data-i="2" data-cx="429.2" data-top="469.0"><rect class="br" x="377.2" y="469.0" width="104" height="99.0" rx="10"/><text class="vl" x="429.2" y="451.0" text-anchor="middle" data-n data-esp>3.200</text><text class="ms" x="429.2" y="618" text-anchor="middle">Mes 3</text></g><g class="mb pos" data-i="3" data-cx="600.8" data-top="383.6"><rect class="br" x="548.8" y="383.6" width="104" height="184.4" rx="10"/><text class="vl" x="600.8" y="365.6" text-anchor="middle" data-n data-esp>5.960</text><text class="ms" x="600.8" y="618" text-anchor="middle">Mes 4</text></g><g class="mb pos" data-i="4" data-cx="772.5" data-top="280.9"><rect class="br" x="720.5" y="280.9" width="104" height="287.1" rx="10"/><text class="vl" x="772.5" y="262.9" text-anchor="middle" data-n data-esp>9.280</text><text class="ms" x="772.5" y="618" text-anchor="middle">Mes 5</text></g><g class="mb pos" data-i="5" data-cx="944.2" data-top="128.0"><rect class="br" x="892.2" y="128.0" width="104" height="440.0" rx="10"/><text class="vl" x="944.2" y="110.0" text-anchor="middle" data-n data-esp>14.220</text><text class="ms" x="944.2" y="618" text-anchor="middle">Mes 6</text></g></svg>
+    </div>
+  </section>
+
   <!-- 15 · Unit economics -->
   <section class="s" id="s15" data-bg="o">
     <div class="bot" data-bot style="left:calc(1545*var(--u));top:calc(560*var(--u));width:calc(230*var(--u));height:calc(380*var(--u))"></div>
@@ -707,13 +754,13 @@ html.port #s16 .der .et{position:absolute!important;left:calc(20*var(--u))!impor
 
   </div>
   <div id="pie">hapee.ai · Confidencial</div>
-  <div id="num"><span class="ac" id="numA">01</span><span>/ 17</span></div>
+  <div id="num"><span class="ac" id="numA">01</span><span id="numT">/ 18</span></div>
   <div id="ayuda"><b>←</b><b>→</b> o <b>espacio</b> para avanzar · <b>F</b> pantalla completa</div>
   <div id="barra"></div>
   <div id="grano"></div>
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="nav"><button id="ant" aria-label="Lámina anterior">‹</button><button id="sig" aria-label="Lámina siguiente">›</button></div>
-<script type="module" src="js/pitch-bcc2ffb7.js"></script>
+<script type="module" src="js/pitch-b6aed9dd.js"></script>
 </body>
 </html>

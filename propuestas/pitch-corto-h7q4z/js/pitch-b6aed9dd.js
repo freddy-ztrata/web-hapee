@@ -186,7 +186,7 @@ function chispasEn(el, n = 36) { if (!E || RM) return; const r = el.getBoundingC
 function utilFuera() { if (!E) return; for (const u of ['caos', 'iconos', 'plataforma', 'monedas', 'trofeo']) E.util(u, false); E.M.giro = 0; E.M.fzBase = null; E.U.plataforma.userData.fija = null; }
 function visible(el) { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
 
-// coreografías por lámina (índice 0..16)
+// coreografías por lámina (índice 0..17)
 const C = [];
 C[0] = async (s, tk, primera) => {
   if (!E) return;
@@ -360,7 +360,54 @@ C[13] = async (s, tk) => {
   if (!RM) { const [x, y] = E.robotPantalla(); E.rafaga(x, y - 80, 130, 1); await espera(900, tk); E.rafaga(x - 140, y - 40, 90, .8); }
   await espera(2000, tk); E.pose('presenta', 2.5);
 };
+// 15 · crecimiento del MRR: las barras suben mes a mes y el robot salta de una a otra
 C[14] = async (s, tk) => {
+  const svg = $('.mrr svg', s), grupos = $$('.mb', s), ads = $('#ads', s), kp = $$('.kmrr .card', s);
+  grupos.forEach(g => { g.classList.remove('fin'); $('.br', g).style.transform = 'scaleY(0)'; $('.vl', g).style.opacity = '0'; });
+  ads.style.opacity = '0';
+  const sobre = g => { // pies del robot sobre la etiqueta de la barra (px de viewport)
+    const r = svg.getBoundingClientRect(), k = r.width / 1030;
+    return { x: r.left + +g.dataset.cx * k, y: r.top + (+g.dataset.top - 62) * k, h: (PORT ? 0 : 150) * U(), z: 0 };
+  };
+  const crece = (g, d = 0) => {
+    const br = $('.br', g), vl = $('.vl', g);
+    br.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: RM ? 1 : 900, delay: RM ? 0 : d, easing: EASE, fill: 'forwards' }).finished.then(() => { br.style.transform = ''; }).catch(() => {});
+    vl.style.opacity = ''; vl.animate([{ opacity: 0, transform: `translateY(${px(14)})` }, { opacity: 1, transform: 'none' }], { duration: RM ? 1 : 600, delay: RM ? 0 : d + 300, easing: EASE, fill: 'both' });
+    contar(vl, d + 200);
+  };
+  const marcaAds = () => { ads.style.opacity = ''; if (!RM) ads.animate([{ opacity: 0, transform: `translateY(${px(-20)})` }, { opacity: 1, transform: 'none' }], { duration: 700, easing: EASE, fill: 'both' }); };
+  const kpis = async () => { for (const c of kp) { c.style.opacity = ''; entra(c, 0); await espera(240, tk); } };
+  await espera(RM ? 0 : 1100, tk);
+  if (!E || PORT || RM) {
+    if (E) ir(ancla(botDe(s)), { pose: 'presenta' }, tk).catch(() => {});
+    for (let i = 0; i < grupos.length; i++) { if (i === 2) { marcaAds(); await espera(350, tk); } crece(grupos[i]); await espera(330, tk); }
+    grupos[grupos.length - 1].classList.add('fin');
+    await kpis();
+    return;
+  }
+  for (let i = 0; i < grupos.length; i++) {
+    const g = grupos[i];
+    if (i === 2) { // hito: entran los ads
+      const r = $('rect', ads).getBoundingClientRect();
+      E.pose('lanza', .6); await espera(160, tk);
+      E.rayo(r.left + r.width / 2, r.top + r.height / 2);
+      await espera(240, tk); marcaAds(); chispasEn($('rect', ads), 34);
+      await espera(420, tk);
+    }
+    crece(g);
+    await espera(240, tk);
+    const ult = i === grupos.length - 1;
+    await ir(ult ? ancla(botDe(s)) : sobre(g), { dur: ult ? .9 : .55, arco: ult ? .6 : .3, zArc: ult ? 1 : 0, pose: ult ? 'celebra' : 'apunta' }, tk);
+    chispasEn($('.vl', g), ult ? 60 : 24);
+    await espera(ult ? 0 : 120, tk);
+  }
+  grupos[grupos.length - 1].classList.add('fin');
+  E.pose('celebra', 1.8);
+  { const [x, y] = E.robotPantalla(); E.rafaga(x, y - 60, 150, 1.1); }
+  await kpis();
+  for (;;) { await espera(7000, tk); E.pose('celebra', 1.4); }
+};
+C[15] = async (s, tk) => {
   if (!E) return;
   await ir(ancla(botDe(s)), { pose: 'apunta' }, tk);
   E.pose('apunta', 1.2);
@@ -368,13 +415,13 @@ C[14] = async (s, tk) => {
   E.util('monedas', true);
   await espera(2600, tk); E.pose('celebra', 1.2);
 };
-C[15] = async (s, tk) => {
+C[16] = async (s, tk) => {
   if (!E) return;
   await ir(ancla(botDe(s)), { pose: 'saluda' }, tk);
   E.M.giro = .45;
   for (;;) { await espera(8000, tk); E.pose('saluda', 2.4); }
 };
-C[16] = async (s, tk) => {
+C[17] = async (s, tk) => {
   // dona de uso de fondos
   $$('.seg', s).forEach(c => { c.setAttribute('stroke-dasharray', '0 100'); });
   const dona = async () => {
@@ -403,6 +450,7 @@ C[16] = async (s, tk) => {
 
 // ── navegación ──
 const numA = $('#numA'), barra = $('#barra');
+$('#numT').textContent = '/ ' + N;
 async function ir_a(i, o = {}) {
   i = cl(i, 0, N - 1);
   if (i === actual && !o.forzar) return;
