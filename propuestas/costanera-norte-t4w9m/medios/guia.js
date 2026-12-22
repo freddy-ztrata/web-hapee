@@ -35,8 +35,8 @@ export async function iniciar(base, ver) {
 
   const secs = $$('main > .lam');
   const ORB = { escuchamos: '.oir', viaje: '.porticos', demo: '.llamada', whatsapp: '.tel', agentes: '.elenco', convive: '.col.hp', cobranza: '.escalera', seguridad: '.panel', respuestas: '.faq', pruebas: '.prue', piloto: '.gantt', escala: '.ocho', inversion: '.inv' };
-  const POSE = { explicador: 'apunta', escuchamos: 'piensa', viaje: 'presenta', demo: 'habla', whatsapp: 'apunta', agentes: 'presenta', convive: 'presenta', cobranza: 'apunta', seguridad: 'presenta', respuestas: 'habla', pruebas: 'celebra', piloto: 'presenta', escala: 'saluda', inversion: 'presenta' };
-  const OBST = 'h1,h2,h3,p,li,.k,.chip,.burb,.oir>div,.ruta,.pt,.llamada,.tel,.esc,.ag,.humano,.col,.cab,.fases>div,.esc4,.reglas>div,.seg>div,.panel,.faq>div,.estacion,.hito,.vid,.gantt,.dias,.kpi5>div,.decision,.ocho,.inv>div,.princ>div,.pasos,.firma,.nota,.lista,.bot,.expl,.expl-l';
+  const POSE = { explicador: 'apunta', escuchamos: 'piensa', viaje: 'presenta', demo: 'habla', canales: 'habla', whatsapp: 'apunta', agentes: 'presenta', convive: 'presenta', tickets: 'apunta', cobranza: 'apunta', seguridad: 'presenta', respuestas: 'habla', pruebas: 'celebra', piloto: 'presenta', escala: 'saluda', ahorro: 'presenta', inversion: 'presenta' };
+  const OBST = 'h1,h2,h3,p,li,.k,.chip,.burb,.oir>div,.ruta,.pt,.llamada,.tel,.esc,.ag,.humano,.col,.cab,.fases>div,.esc4,.reglas>div,.seg>div,.panel,.faq>div,.estacion,.hito,.vid,.gantt,.dias,.kpi5>div,.decision,.ocho,.inv>div,.princ>div,.pasos,.firma,.nota,.lista,.bot,.expl,.expl-l,.can,.hilo,.mda,.via,.cmp,.cal';
   // medio ancho en pantalla del robot (brazos abiertos al presentar) y de la órbita de íconos, en unidades de alto
   const MEDIO = .62, MEDIO_ICONOS = .8, MEDIO_ORBITA = .85, BORDE = 12;
   const anchoVista = () => document.documentElement.clientWidth;

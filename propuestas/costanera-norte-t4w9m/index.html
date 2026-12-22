@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hapee × Costanera Norte · Agentes de IA para la atención de usuarios</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Propuesta de Hapee para Costanera Norte: agentes de IA en voz, WhatsApp, web y redes, conviviendo con el sistema propio.">
+<meta name="description" content="Propuesta de Hapee para Costanera Norte: agentes de IA por teléfono, SMS, WhatsApp, web y redes, con tickets de atención, conviviendo con el sistema propio.">
 <meta name="theme-color" content="#FA5000">
 <meta property="og:title" content="Hapee × Costanera Norte">
 <meta property="og:description" content="Cada usuario, atendido al primer tono. Agentes de IA para call center, WhatsApp y cobranza.">
@@ -345,6 +345,97 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   html.guia-ok .hueco{display:block;float:right;width:84px;height:112px;margin:0 10px 6px 10px}
 }
 
+/* canales: llamada + SMS */
+.can3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.can{background:var(--n3);border:1px solid var(--l);border-radius:22px;padding:18px 20px}
+.can .ct{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.can .ct span{font-size:12.5px;font-weight:700;color:#FF9A66;white-space:nowrap}
+.vz,.ms{height:104px;margin:14px 0;border-radius:14px;background:#0E0E11}
+.vz{display:flex;align-items:center;gap:3px;padding:0 16px}
+.vz i{flex:1;border-radius:3px;background:linear-gradient(180deg,#FA5000,#CD2349)}
+.ms{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 12px}
+.ms p{font-size:13px;line-height:1.35;padding:6px 11px;border-radius:12px;max-width:88%}
+.ms .u{align-self:flex-end;background:rgba(255,255,255,.12)}
+.ms .a{align-self:flex-start;background:rgba(250,80,0,.24)}
+.can ul,.cal ul{list-style:none;display:grid;gap:5px}
+.can li,.cal li{font-size:14px;padding-left:15px;position:relative;opacity:.92}
+.can li:before,.cal li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:2px;background:var(--o1)}
+.hilo{display:grid;grid-template-columns:auto repeat(3,1fr);gap:0 22px;align-items:center;margin-top:14px;padding:14px 20px;border-radius:20px;border:1px dashed rgba(255,255,255,.25);font-size:14px}
+.hilo .hq{font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.02em;padding-right:6px}
+.hilo small{display:block;font-size:12px;font-weight:700;color:#FF9A66;margin-bottom:2px}
+/* tickets: mesa de ayuda */
+#tickets h2,#ahorro h2{max-width:20ch}
+#canales h2{max-width:19ch}
+.tkg{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:26px;align-items:stretch}
+.mda{background:linear-gradient(120deg,#FFF6F0,#FDEFF1 60%,#FBE6EA);color:#201A1B;border-radius:24px;padding:18px 20px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mh b{display:block;font-size:21px;letter-spacing:-.03em;background:linear-gradient(90deg,#E8344A,#D81B60);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mh small{font-size:12.5px;color:#6b6062}
+.mh .dm{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.07);white-space:nowrap}
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mk div{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:13px;padding:7px 13px;font-size:12.5px;color:#5d5355;display:flex;align-items:baseline;gap:8px}
+.mk b{font-size:20px;color:#201A1B}
+.mk .on{border-color:#E8344A}.mk .on b{color:#E8344A}
+.tb{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:15px;overflow:hidden}
+.tr{display:grid;grid-template-columns:84px minmax(0,1.7fr) 78px minmax(0,1.15fr) 72px minmax(0,1.1fr);gap:10px;align-items:center;padding:7px 14px;font-size:13px;border-top:1px solid rgba(0,0,0,.07)}
+.tr.th{border:0;font-size:11.5px;font-weight:700;color:#6b6062}
+.tr .fo{font-weight:800;font-size:12px;border:1px solid #E9A0A8;border-radius:8px;background:#fff;padding:3px 0;text-align:center}
+.tr .as b{display:block;font-size:13.5px;line-height:1.2}
+.tr .as em{display:inline-block;font-style:normal;font-size:11.5px;color:#6b6062}
+.tr .as em.am{color:#A84B00;font-weight:700}
+.tr .et{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;line-height:1.2}
+.et.nu{background:#DCE7FD;color:#1D4FBF}.et.rv{background:#E9DEFB;color:#6A2FC9}.et.es{background:#F6E4D3;color:#96500D}
+.tr .pr{font-weight:700;color:#4b5563}.tr .pr.ur{color:#BE123C}.tr .pr.al{color:#A84B00}
+.tr .re{display:flex;align-items:center;gap:7px;line-height:1.15}
+.tr .re u{flex:none;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,#E8344A,#D81B60)}
+.tr .re u.no{background:#e5dfe0;color:#6b6062}
+.vias{display:grid;gap:14px}
+.via{background:var(--n3);border:1px solid var(--l);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.via span{font-size:12.5px;font-weight:700;color:#FF9A66}
+.via h3{margin:5px 0 8px}
+.via p{font-size:14px;opacity:.88}
+/* ahorro */
+.aho{display:grid;grid-template-columns:1fr 330px;gap:16px;margin-top:28px}
+.cmp{background:#fff;color:#16090A;border-radius:24px;padding:8px 22px;display:grid}
+.cr{display:grid;grid-template-columns:.8fr 1.1fr 1.25fr;gap:18px;align-items:center;padding:12px 0;border-top:1px solid rgba(0,0,0,.09);font-size:15px;line-height:1.3}
+.cr b{font-size:15px;letter-spacing:-.01em}
+.cr span{color:#6b5a5b}
+.cr .h{color:#16090A;font-weight:700}
+.cr.ch{border:0;font-size:13px}.cr.ch span{font-weight:700}.cr.ch .h{color:#C01F42}
+.cal{background:var(--vino);color:#fff;border-radius:24px;padding:22px}
+.cal p{font-size:14.5px;margin:8px 0 12px;opacity:.92}
+.cal li:before{background:#fff}
+.fo2{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font-weight:800;font-size:16px;line-height:1.3}
+.fo2 i{font-style:normal;opacity:.7}
+.fo2 small{display:block;font-size:12.5px;font-weight:500;opacity:.85;margin-bottom:4px}
+@media screen and (max-width:1020px){
+  .can3,.tkg,.aho{grid-template-columns:1fr}
+  .hilo{grid-template-columns:1fr;gap:12px}.hilo br{display:none}
+}
+@media screen and (max-width:640px){
+  .mda{padding:16px 14px}.mh{flex-direction:column}
+  .mk{grid-template-columns:1fr 1fr}
+  .tr.th{display:none}
+  .tr{grid-template-columns:84px 1fr auto;gap:7px 10px;padding:12px}
+  .tr .as{grid-column:2/4}.tr .ca{grid-row:2;grid-column:1;text-align:center;font-size:12.5px;color:#6b6062}
+  .tr .re{grid-column:2/4;grid-row:3}
+  .cmp{padding:6px 18px}.cr.ch{display:none}
+  .cr{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .cr:nth-child(2){border-top:0}
+  .cr span:before{content:"Call center: "}.cr .h:before{content:"Hapee: ";color:#C01F42}
+}
+@media screen and (min-width:1021px) and (max-height:800px){
+  #canales,#tickets,#ahorro{padding:68px 0 20px}
+  #canales h2,#tickets h2,#ahorro h2{font-size:40px;max-width:none;margin:.3em 0 .25em}
+  #canales h2 br,#tickets h2 br,#ahorro h2 br{display:none}
+  #canales .lead,#tickets .lead,#ahorro .lead{font-size:16px}
+  #canales .nota,#tickets .nota{margin-top:10px;max-width:none}
+  .can3,.tkg,.aho{margin-top:16px}
+  .mda{padding:13px 18px}.mk{margin:8px 0}.mk div{padding:3px 12px}.tr{padding:4px 14px}
+  .via{padding:14px 18px}
+}
+@media print{.can3,.tkg,.aho{margin-top:24px}.mda{box-shadow:none}.mh b{background:none;color:#DE2A55}}
+
 /* impresión: cada lámina = una hoja 16:9 */
 @page{size:1600px 900px;margin:0}
 @media print{
@@ -375,7 +466,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <header class="top" id="top">
   <div class="marca"><span class="logoH">h</span>Hapee <span class="x">×</span> Costanera Norte</div>
   <nav>
-    <a href="#viaje">Viaje</a><a href="#explicador">Video</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#inversion">Inversión</a>
+    <a href="#viaje">Viaje</a><a href="#explicador">Video</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#tickets">Tickets</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#ahorro">Ahorro</a><a href="#inversion">Inversión</a>
   </nav>
 </header>
 
@@ -386,10 +477,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
     <div>
       <div class="k">Propuesta para Costanera Norte · Grupo Costanera</div>
       <h1>Cada usuario, atendido <span class="gr">al primer tono.</span></h1>
-      <p class="lead">Agentes de IA que contestan el teléfono, responden WhatsApp (también los audios), ordenan la cobranza y derivan a su equipo cuando corresponde. Conviven con el sistema propio que ya funciona hace 20 años: no lo reemplazan.</p>
+      <p class="lead">Agentes de IA que contestan el teléfono y los SMS, responden WhatsApp (también los audios), ordenan la cobranza y derivan a su equipo cuando corresponde. Conviven con el sistema propio que ya funciona hace 20 años: no lo reemplazan.</p>
       <div class="meta">
         <span class="chip"><i></i>2.ª reunión · miércoles 23-12-2026 · 11:00</span>
-        <span class="chip">Voz · WhatsApp · Web · Redes</span>
+        <span class="chip">Teléfono · SMS · WhatsApp · Web · Redes</span>
       </div>
     </div>
     <div class="escena">
@@ -422,7 +513,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   <div class="w reveal">
     <div class="k"><b>02</b>El viaje del usuario</div>
     <h2>Cinco pórticos, <span class="gr">una sola conversación.</span></h2>
-    <p class="lead">El usuario escribe o llama por el canal que prefiera. El agente consulta su sistema, responde con el dato exacto y deja todo registrado. Si el caso lo pide, pasa a una persona de su equipo con el contexto completo.</p>
+    <p class="lead">El usuario llama, manda un SMS o escribe por WhatsApp, web o redes. El agente consulta su sistema, responde con el dato exacto y deja todo registrado. Si el caso lo pide, pasa a una persona de su equipo con el contexto completo.</p>
     <div class="ruta" aria-hidden="true">
       <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
         <path d="M0 40H1200M0 80H1200" stroke="#fff" stroke-opacity=".5" stroke-width="2" class="dash" fill="none"/>
@@ -433,11 +524,11 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
       </svg>
     </div>
     <div class="porticos" id="porticos">
-      <div class="pt"><div class="n">PÓRTICO 1</div><h3>Consulta de cuenta</h3><q>¿Cuánto debo? No entiendo mi nota de cobro.</q><p>Explica la nota de cobro en simple, período por período, y envía el detalle o la boleta al correo o al WhatsApp.</p><div class="canales"><span>Voz</span><span>WhatsApp</span><span>Web</span></div><div class="lee">Consulta: saldo, notas de cobro y boletas</div></div>
-      <div class="pt"><div class="n">PÓRTICO 2</div><h3>Pago</h3><q>¿Dónde y cómo pago?</q><p>Entrega el link de pago oficial y los medios disponibles, y confirma cuando el pago se refleja en el sistema.</p><div class="canales"><span>WhatsApp</span><span>Voz</span><span>Web</span></div><div class="lee">Consulta: estado de pago</div></div>
+      <div class="pt"><div class="n">PÓRTICO 1</div><h3>Consulta de cuenta</h3><q>¿Cuánto debo? No entiendo mi nota de cobro.</q><p>Explica la nota de cobro en simple, período por período, y envía el detalle o la boleta al correo o al WhatsApp.</p><div class="canales"><span>Voz</span><span>SMS</span><span>WhatsApp</span><span>Web</span></div><div class="lee">Consulta: saldo, notas de cobro y boletas</div></div>
+      <div class="pt"><div class="n">PÓRTICO 2</div><h3>Pago</h3><q>¿Dónde y cómo pago?</q><p>Entrega el link de pago oficial y los medios disponibles, y confirma cuando el pago se refleja en el sistema.</p><div class="canales"><span>WhatsApp</span><span>SMS</span><span>Voz</span><span>Web</span></div><div class="lee">Consulta: estado de pago</div></div>
       <div class="pt"><div class="n">PÓRTICO 3</div><h3>TAG</h3><q>¿Dónde saco o devuelvo el TAG?</q><p>Explica requisitos, puntos de atención y pasos de alta, cambio de vehículo o devolución, y agenda si corresponde.</p><div class="canales"><span>WhatsApp</span><span>Voz</span><span>Redes</span></div><div class="lee">Consulta: estado del TAG y contrato</div></div>
       <div class="pt"><div class="n">PÓRTICO 4</div><h3>Convenio</h3><q>¿Lo puedo pagar en partes?</q><p>Registra la solicitud con los datos completos y la pasa a la persona o regla que la aprueba. Nunca promete condiciones que no estén definidas.</p><div class="canales"><span>Voz</span><span>WhatsApp</span></div><div class="lee">Registra: solicitud para aprobación</div></div>
-      <div class="pt"><div class="n">PÓRTICO 5</div><h3>Reclamo</h3><q>Me cobraron un tránsito que no hice.</q><p>Toma el reclamo con los datos que su proceso pide, entrega número de caso y avisa en cada cambio de estado.</p><div class="canales"><span>Voz</span><span>WhatsApp</span><span>Web</span><span>Redes</span></div><div class="lee">Registra: caso en su sistema o en la bandeja</div></div>
+      <div class="pt"><div class="n">PÓRTICO 5</div><h3>Reclamo</h3><q>Me cobraron un tránsito que no hice.</q><p>Toma el reclamo con los datos que su proceso pide, entrega número de caso y avisa en cada cambio de estado.</p><div class="canales"><span>Voz</span><span>WhatsApp</span><span>Web</span><span>Redes</span></div><div class="lee">Registra: ticket en Hapee o en su sistema</div></div>
     </div>
   </div>
 </section>
@@ -478,7 +569,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
       <p class="lead">Así suena un agente de voz de Hapee atendiendo una consulta típica: identifica, explica la nota de cobro, envía el detalle por WhatsApp y deja la solicitud de convenio para una ejecutiva.</p>
       <ul class="lista">
         <li>Contesta al primer tono, a cualquier hora y con muchas llamadas a la vez.</li>
-        <li>Voz natural con acento chileno; se puede elegir voz o clonar una del equipo.</li>
+        <li>Voces de ElevenLabs, de las más avanzadas del mundo, con acento chileno. Se puede elegir una o clonar la de alguien del equipo, con su autorización.</li>
         <li>Lee montos, patentes y fechas como los diría una persona.</li>
         <li>Cada llamada queda grabada (si se activa), transcrita y resumida en el panel.</li>
       </ul>
@@ -495,11 +586,36 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
+<!-- CANALES: LLAMADA + SMS -->
+<section class="lam" id="canales">
+  <div class="w reveal">
+    <div class="k"><b>05</b>Llamadas, SMS y mensajes</div>
+    <h2>Llama o manda un SMS. <br><span class="gr">Hapee contesta.</span></h2>
+    <p class="lead">El usuario elige por dónde. Lo que se conversa desde un mismo número queda en una sola ficha, con el mismo historial y el mismo número de caso.</p>
+    <div class="can3">
+      <div class="can"><div class="ct"><h3>Teléfono</h3><span>Contesta con voz</span></div>
+        <div class="vz" aria-hidden="true"><i style="height:18%"></i><i style="height:83%"></i><i style="height:27%"></i><i style="height:23%"></i><i style="height:40%"></i><i style="height:75%"></i><i style="height:71%"></i><i style="height:54%"></i><i style="height:38%"></i><i style="height:25%"></i><i style="height:71%"></i><i style="height:29%"></i><i style="height:92%"></i><i style="height:23%"></i><i style="height:29%"></i><i style="height:28%"></i><i style="height:73%"></i><i style="height:63%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:18%"></i><i style="height:55%"></i><i style="height:38%"></i><i style="height:94%"></i><i style="height:20%"></i><i style="height:47%"></i><i style="height:20%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:54%"></i><i style="height:29%"></i><i style="height:38%"></i><i style="height:43%"></i></div>
+        <ul><li>Voces de ElevenLabs, de las más avanzadas del mundo</li><li>Día y noche, varias llamadas a la vez</li><li>Transfiere a una persona cuando corresponde</li></ul></div>
+      <div class="can"><div class="ct"><h3>SMS</h3><span>Contesta por escrito</span></div>
+        <div class="ms"><p class="u">Cuánto debo? KDJT42</p><p class="a">Tienes 1 nota de cobro por $38.400. Vence el 05-01. Paga en el link oficial.</p></div>
+        <ul><li>Llega a cualquier celular, sin instalar nada</li><li>Respuestas cortas, con el link de pago</li><li>El usuario puede seguir por llamada o WhatsApp</li></ul></div>
+      <div class="can"><div class="ct"><h3>WhatsApp, web y redes</h3></div>
+        <div class="ms"><p class="u">Audio · 0:09</p><p class="a">Te entiendo. El cobro suma dos períodos. ¿Te envío el detalle?</p></div>
+        <ul><li>Entiende texto y audios, con modismos chilenos</li><li>Envía boletas y documentos</li><li>Mantiene el número de WhatsApp actual</li></ul></div>
+    </div>
+    <div class="hilo"><div class="hq">Un caso, <br>tres canales</div>
+      <div><small>Lunes · WhatsApp</small>Reclama un tránsito. Recibe el caso <b>R-20412</b>.</div>
+      <div><small>Martes · Llamada</small>Pregunta en qué va. El agente ya conoce el caso.</div>
+      <div><small>Jueves · SMS</small>Recibe el aviso: caso <b>R-20412</b> resuelto.</div></div>
+    <p class="nota">Ejemplo con datos ficticios. El SMS es un canal opcional del piloto: el número y el volumen se habilitan con el operador, y está pensado para conversar, no para envíos masivos.</p>
+  </div>
+</section>
+
 <!-- 06 DEMO WHATSAPP -->
 <section class="lam c" id="whatsapp">
   <div class="w demo reveal">
     <div>
-      <div class="k"><b>05</b>Pruébelo: WhatsApp con texto y audios</div>
+      <div class="k"><b>06</b>Pruébelo: WhatsApp con texto y audios</div>
       <h2>Escribe, manda un audio o pide <span class="gr">una persona.</span></h2>
       <p class="lead">Elija un caso. El agente transcribe los audios (también con acento y modismos chilenos), responde con el dato de su sistema y deriva cuando el usuario lo pide o cuando el caso lo requiere.</p>
       <div class="esc" id="escenas">
@@ -522,7 +638,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 07 AGENTES -->
 <section class="lam" id="agentes">
   <div class="w reveal">
-    <div class="k"><b>06</b>Un equipo de agentes especializados</div>
+    <div class="k"><b>07</b>Un equipo de agentes especializados</div>
     <h2>Cada uno sabe <span class="gr">una cosa muy bien.</span></h2>
     <p class="lead">Un recepcionista entiende qué necesita el usuario y lo pasa al agente experto. Todos comparten el historial, siguen las políticas de Costanera Norte y responden en el canal donde llegó la consulta.</p>
     <div class="elenco">
@@ -538,12 +654,13 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 08 CONVIVE CON SU SISTEMA -->
 <section class="lam c" id="convive">
   <div class="w reveal">
-    <div class="k"><b>07</b>Convive con su sistema</div>
+    <div class="k"><b>08</b>Convive con su sistema</div>
     <h2>Su software sigue mandando. <span class="gr">Hapee solo pregunta.</span></h2>
     <p class="lead">Los agentes no guardan una copia de su base: consultan en el momento lo que el usuario necesita, a través de una conexión que ustedes controlan. Si mañana la cortan, su operación sigue igual.</p>
     <div class="cnx">
       <div class="col cv"><h3>Canales del usuario</h3>
         <div class="it">Teléfono (call center)<span class="tg">Voz</span></div>
+        <div class="it">SMS<span class="tg">Texto</span></div>
         <div class="it">WhatsApp Business<span class="tg">Texto y audio</span></div>
         <div class="it">Chat en el sitio web<span class="tg">Web</span></div>
         <div class="it">Instagram y Facebook<span class="tg">Redes</span></div>
@@ -553,6 +670,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
         <div class="it">Agentes especializados<span class="tg">IA</span></div>
         <div class="it">Políticas y respuestas aprobadas<span class="tg">Reglas</span></div>
         <div class="it">Bandeja para el equipo humano<span class="tg">Traspaso</span></div>
+        <div class="it">Mesa de ayuda<span class="tg">Tickets</span></div>
         <div class="it">Panel, grabaciones y auditoría<span class="tg">Medición</span></div>
       </div>
       <div class="cab"><svg viewBox="0 0 70 40"><path d="M4 14H62M50 4l12 10-12 10M66 28H8M20 18 8 28l12 10" stroke="#16090A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><small>Consulta<br>por API</small></div>
@@ -571,10 +689,38 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
+<!-- TICKETS: MESA DE AYUDA -->
+<section class="lam" id="tickets">
+  <div class="w reveal">
+    <div class="k"><b>09</b>Mesa de ayuda</div>
+    <h2>Lo que necesita gestión <br><span class="gr">se vuelve un ticket.</span></h2>
+    <p class="lead">El agente resuelve lo simple. Lo demás lo deja como ticket, clasificado y con la conversación adjunta, para que una persona lo atienda.</p>
+    <div class="tkg">
+      <div class="mda">
+        <div class="mh"><div><b>Mesa de ayuda</b><small>Casos de los usuarios de Costanera Norte</small></div><span class="dm">Demostración · datos ficticios</span></div>
+        <div class="mk"><div class="on"><b>5</b>Abiertos</div><div><b>1</b>Sin responsable</div><div><b>1</b>Urgentes</div><div><b>1</b>Vencen pronto</div></div>
+        <div class="tb">
+          <div class="tr th"><span>Folio</span><span>Asunto y plazo</span><span>Canal</span><span>Etapa</span><span>Prioridad</span><span>Responsable</span></div>
+          <div class="tr"><span class="fo">R-20416</span><span class="as"><b>Nota de cobro duplicada</b><em class="am">Vence en 17 min</em></span><span class="ca">Llamada</span><span><i class="et nu">Nuevo</i></span><span class="pr ur">Urgente</span><span class="re"><u class="no">–</u>Sin responsable</span></div>
+          <div class="tr"><span class="fo">R-20415</span><span class="as"><b>Solicitud de convenio en dos partes</b><em class="">Vence en 1 h 34 min</em></span><span class="ca">Llamada</span><span><i class="et rv">En revisión</i></span><span class="pr ">Normal</span><span class="re"><u>CR</u>Carolina Rojas</span></div>
+          <div class="tr"><span class="fo">R-20414</span><span class="as"><b>Cambio de vehículo del TAG</b><em class="">Vence en 3 h</em></span><span class="ca">SMS</span><span><i class="et rv">En revisión</i></span><span class="pr ">Normal</span><span class="re"><u>DM</u>Diego Muñoz</span></div>
+          <div class="tr"><span class="fo">R-20412</span><span class="as"><b>Tránsito que no reconoce</b><em class="">Vence en 20 h</em></span><span class="ca">WhatsApp</span><span><i class="et rv">En revisión</i></span><span class="pr al">Alta</span><span class="re"><u>CR</u>Carolina Rojas</span></div>
+          <div class="tr"><span class="fo">R-20409</span><span class="as"><b>Boleta a otro correo</b><em class="">Plazo en pausa</em></span><span class="ca">Web</span><span><i class="et es">Esperando al usuario</i></span><span class="pr ">Baja</span><span class="re"><u>VS</u>Valentina Soto</span></div>
+        </div>
+      </div>
+      <div class="vias">
+        <div class="via"><span>Opción A</span><h3>Lo atienden en Hapee</h3><p>Su equipo asigna, responde por el mismo canal y controla los plazos desde el panel. El usuario recibe aviso cuando cambia el estado.</p></div>
+        <div class="via"><span>Opción B</span><h3>Lo enviamos a su sistema</h3><p>Si ya usan un sistema de tickets, CRM o cobranza, Hapee se integra por API o webhooks: crea el caso allá y recibe sus cambios.</p></div>
+      </div>
+    </div>
+    <p class="nota">Pantalla recreada a partir del módulo Mesa de ayuda de Hapee. La opción B se define en la reunión técnica, según lo que permita cada sistema.</p>
+  </div>
+</section>
+
 <!-- 09 COBRANZA -->
 <section class="lam o" id="cobranza">
   <div class="w reveal">
-    <div class="k"><b>08</b>Cobranza ordenada</div>
+    <div class="k"><b>10</b>Cobranza ordenada</div>
     <h2>El tramo temprano, automático. <span class="gr">Sus seis empresas, enfocadas.</span></h2>
     <p class="lead">La mayoría de quienes no pagan simplemente se olvidaron. Un recordatorio a tiempo, con el link de pago en la mano, resuelve gran parte antes de que exista mora. Lo que queda llega a sus empresas de cobranza con todo el historial.</p>
     <div class="escalera">
@@ -596,7 +742,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <section class="lam" id="seguridad">
   <div class="w dos reveal">
     <div>
-      <div class="k"><b>09</b>Datos, seguridad y control</div>
+      <div class="k"><b>11</b>Datos, seguridad y control</div>
       <h2>Lo mínimo necesario, <span class="gr">siempre auditado.</span></h2>
       <div class="seg">
         <div><b>Ley 21.719</b><p>Tratamiento de datos personales con finalidad definida, mínimo dato y derechos de los titulares.</p></div>
@@ -628,7 +774,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 11 RESPUESTAS -->
 <section class="lam c" id="respuestas">
   <div class="w reveal">
-    <div class="k"><b>10</b>Sus preguntas, respondidas</div>
+    <div class="k"><b>12</b>Sus preguntas, respondidas</div>
     <h2>Lo que quedó pendiente <span class="gr">el 18 de diciembre.</span></h2>
     <div class="faq">
       <div><b>¿Entiende los audios de WhatsApp con acento chileno?</b><p>Sí. Cada nota de voz se transcribe con un motor de voz a texto entrenado en español, que maneja modismos y acentos, y el agente responde por texto o por audio. La transcripción queda guardada junto a la conversación.</p></div>
@@ -644,7 +790,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 12 PRUEBAS -->
 <section class="lam" id="pruebas">
   <div class="w reveal">
-    <div class="k"><b>11</b>Ya funcionando</div>
+    <div class="k"><b>13</b>Ya funcionando</div>
     <h2>Metro, autopistas y <span class="gr">la plataforma en video.</span></h2>
     <div class="prue">
       <div class="estacion" id="estacion">
@@ -669,7 +815,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 13 PILOTO -->
 <section class="lam o" id="piloto">
   <div class="w reveal">
-    <div class="k"><b>12</b>Piloto de 90 días, como en Metro</div>
+    <div class="k"><b>14</b>Piloto de 90 días, como en Metro</div>
     <h2>Un canal. Un alcance. <span class="gr">Una decisión.</span></h2>
     <p class="lead">Partimos acotado: una autopista (Costanera Norte) y la atención comercial por WhatsApp y voz entrante, con un tramo de cobranza preventiva si ustedes lo eligen. Metas definidas juntos antes de partir.</p>
     <div class="gantt">
@@ -693,7 +839,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 14 ESCALA -->
 <section class="lam" id="escala">
   <div class="w reveal">
-    <div class="k"><b>13</b>Después del piloto</div>
+    <div class="k"><b>15</b>Después del piloto</div>
     <h2>Una vez probado, <span class="gr">el mismo motor para todo el grupo.</span></h2>
     <p class="lead">Grupo Costanera opera ocho autopistas. Los agentes, las políticas y el panel que se construyen en el piloto se replican autopista por autopista, cada una con su número, su voz y sus reglas. Y quedan listos para conversar con el sitio único e interoperable que pidió el MOP.</p>
     <div class="ocho" aria-hidden="true"><div>Costanera Norte · piloto</div><div>Autopista 2</div><div>Autopista 3</div><div>Autopista 4</div><div>Autopista 5</div><div>Autopista 6</div><div>Autopista 7</div><div>Autopista 8</div></div>
@@ -701,16 +847,38 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
+<!-- AHORRO -->
+<section class="lam o" id="ahorro">
+  <div class="w reveal">
+    <div class="k"><b>16</b>Frente a un call center</div>
+    <h2>Un ahorro significativo, <br><span class="gr">que se puede medir.</span></h2>
+    <p class="lead">Las consultas repetidas dejan de depender de turnos y puestos. Su equipo queda para los casos que necesitan una persona.</p>
+    <div class="aho">
+      <div class="cmp">
+        <div class="cr ch"><b></b><span>Call center tradicional</span><span class="h">Agentes de Hapee</span></div>
+        <div class="cr"><b>Noches y festivos</b><span>Turnos adicionales y recargos</span><span class="h">El mismo servicio, las 24 horas</span></div>
+        <div class="cr"><b>Horas punta</b><span>Fila de espera o más puestos</span><span class="h">Varias llamadas a la vez, sin fila</span></div>
+        <div class="cr"><b>Pago</b><span>Por puesto, haya o no llamadas</span><span class="h">Una base fija y el resto según uso</span></div>
+        <div class="cr"><b>Consultas repetidas</b><span>Ocupan a un ejecutivo</span><span class="h">Las resuelve el agente: saldo, pago, TAG</span></div>
+        <div class="cr"><b>Casos complejos</b><span>Esperan junto a todo lo demás</span><span class="h">Llegan a una persona, con el contexto</span></div>
+      </div>
+      <div class="cal"><h3>El número, con sus datos</h3><p>No adelantamos un porcentaje. Lo calculamos en el piloto con sus volúmenes reales:</p>
+        <ul><li>Llamadas y mensajes por mes</li><li>Duración promedio</li><li>Horario que cubren hoy</li><li>Costo actual del servicio</li></ul>
+        <div class="fo2"><small>Se comparan ambos con la misma cuenta</small>Costo total del mes <i>÷</i> atenciones resueltas</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- 15 INVERSIÓN -->
 <section class="lam c" id="inversion">
   <div class="w reveal">
-    <div class="k"><b>14</b>Modelo de inversión</div>
+    <div class="k"><b>17</b>Modelo de inversión</div>
     <h2>Simple de entender, <span class="gr">fácil de comparar.</span></h2>
     <p class="lead">Tres componentes. Los montos los presentamos en la reunión y se ajustan al alcance que ustedes definan para el piloto.</p>
     <div class="inv">
       <div><div class="nn gr">1</div><b>Implementación</b><p>Pago único: conexión de consulta con su sistema, agentes, voz, políticas, plantillas de WhatsApp, marcha blanca y capacitación del equipo.</p><div class="mt">Pago único</div></div>
       <div><div class="nn gr">2</div><b>Plataforma</b><p>Mensualidad fija: agentes especializados, bandeja para su equipo, panel, grabaciones, soporte y mejora continua.</p><div class="mt">Mensual</div></div>
-      <div><div class="nn gr">3</div><b>Uso</b><p>Según lo atendido: por conversación de WhatsApp y por minuto de voz. La cobranza puede ir por gestión o por resultado.</p><div class="mt">Variable</div></div>
+      <div><div class="nn gr">3</div><b>Uso</b><p>Según lo atendido: por conversación de WhatsApp, por SMS y por minuto de voz. La cobranza puede ir por gestión o por resultado.</p><div class="mt">Variable</div></div>
     </div>
     <div class="princ">
       <div><b>Meta sin recargo</b>Las tarifas de WhatsApp de Meta se traspasan a costo.</div>
@@ -725,7 +893,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <section class="lam o cierre" id="cierre">
   <div class="w reveal">
     <div>
-      <div class="k"><b>15</b>Próximos pasos</div>
+      <div class="k"><b>18</b>Próximos pasos</div>
       <h2>Empecemos por una autopista.</h2>
       <ol class="pasos">
         <li><div><b>Miércoles 23-12 · esta reunión</b><span>Revisar la propuesta, el modelo de inversión y sus correcciones.</span></div></li>
@@ -750,6 +918,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   /* portada: burbujas alternadas */
   var pares=[['Usuario · audio de WhatsApp','Hola, ¿cuánto debo y dónde pago?','Revisé tu patente: tienes una nota de cobro pendiente. Te dejo el detalle y el link de pago aquí mismo.','habla'],
     ['Usuario · llamada','Quiero devolver mi TAG, ¿qué tengo que hacer?','Te explico los pasos y te agendo en el punto de atención más cercano. ¿Te acomoda mañana?','habla'],
+    ['Usuario · SMS','Cuánto debo? Patente KDJT42','Tienes 1 nota de cobro por $38.400. Vence el 05-01. Paga en el link oficial.','ok'],
     ['Usuario · WhatsApp','Me cobraron un tránsito que no hice.','Tomé tu reclamo con el número de caso. Te aviso apenas cambie de estado.','ok'],
     ['Usuario · llamada','¿Puedo hablar con una persona?','Claro. Te paso con una ejecutiva y le dejo todo lo que ya revisamos.','saluda']];
   var bu=document.getElementById('bu'),ba=document.getElementById('ba'),bh=document.getElementById('botHero'),ip=0;
@@ -827,7 +996,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   /* robot guía 3D: el mismo del pitch corto; ocupa el lugar del robot de portada y de cierre */
   if(!/[?&]bot=0/.test(location.search)){
     document.querySelectorAll('#inicio .bot[data-bot],#cierre .bot[data-bot]').forEach(function(b){b.removeAttribute('data-bot');b.setAttribute('data-hueco','');});
-    import('./medios/guia.js?v=2').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'2');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
+    import('./medios/guia.js?v=3').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'2');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
   }
   var hecho=false;function va(){if(hecho)return;hecho=true;
     import('./medios/robots-ffd83352.js').then(function(m){return m.iniciar(new URL('./medios/robot-55483ce5.js',location.href).href);}).catch(function(e){document.documentElement.classList.add('sin3d');if(window.console)console.warn('robots 3D:',e&&e.message||e);});}
