@@ -411,7 +411,7 @@ export async function crearEscena(K, canvas, opc = {}) {
   function orbitar(d, o = {}) { // d = {x,y,w,h} rect en px; vueltas; el robot gira alrededor pasando por detrás
     if (V.reduce) return Promise.resolve();
     const c = destino({ x: d.x + d.w / 2, y: d.y + d.h / 2, h: o.alto || 160 });
-    const rx = (d.w / 2 + (o.margen || 90)) / 100, rz = o.rz || 2.6;
+    const rx = Math.max(.3, (d.w / 2 + (o.margen != null ? o.margen : 90)) / 100), rz = o.rz || 2.6;
     const ini = { x: M.x, y: M.y, z: M.z, h: M.h };
     M.modo = 'orbita'; M.ancla = null; pose('vuela');
     return new Promise(res => { M.tw = { orb: true, el: o.el || null, alto: o.alto || 160, c, rx, rz, ry: o.ry || .25, vueltas: o.vueltas || 1, t0: st.t, dur: o.dur || 2.6, res, ini, a0: Math.atan2(ini.z, ini.x - c.x) }; });

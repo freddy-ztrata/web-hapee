@@ -159,6 +159,18 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 .esc button{padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;border:1.5px solid rgba(0,0,0,.14);background:#fff;color:#16090A;transition:all .2s}
 .esc button.on,.esc button:hover{background:var(--og);color:#fff;border-color:transparent}
 
+/* explicador 9:16 */
+.expl-g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center}
+.expl-c{display:flex;flex-direction:column;align-items:center;gap:12px}
+.expl{position:relative;height:min(74vh,700px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:1px solid var(--l);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.expl video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.expl-pdf{display:none}
+.expl-pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--og);font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s}
+.expl-pl svg{width:20px;height:20px}
+.expl.va .expl-pl{opacity:0;pointer-events:none}
+.expl-l{font-size:12.5px;font-weight:700;opacity:.7;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.expl-l:hover{opacity:1}
+
 /* agentes */
 .elenco{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
 .ag{position:relative;background:var(--n3);border:1px solid var(--l);border-radius:24px;padding:0 18px 20px;overflow:hidden}
@@ -310,6 +322,8 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   .cnx{grid-template-columns:1fr;gap:6px}
   .cab{flex-direction:row;padding:6px 0}.cab svg{transform:rotate(90deg);width:40px}
   .esc4{min-height:0!important}
+  .expl-g{grid-template-columns:1fr}
+  .expl{height:auto;width:min(340px,84vw)}
 }
 @media screen and (max-width:640px){
   .lam{min-height:0;padding:76px 0 64px}
@@ -328,7 +342,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   .escena{height:340px;margin-top:6px}
   .burb.u{top:4%}.burb.a{top:46%}
   .gb i{min-width:max-content}.gb i.v{left:auto!important;right:0}
-  html.guia-ok .hueco{display:block;float:right;width:84px;height:112px;margin:0 -4px 6px 10px}
+  html.guia-ok .hueco{display:block;float:right;width:84px;height:112px;margin:0 10px 6px 10px}
 }
 
 /* impresión: cada lámina = una hoja 16:9 */
@@ -348,6 +362,9 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   .burb.off{opacity:1;transform:none}
   .bot[data-bot=bust] .bot-img{object-fit:contain;object-position:50% 20%;transform:none}
   .estacion{aspect-ratio:auto;height:300px}
+  .expl{height:700px;box-shadow:none}.expl video,.expl-pl{display:none!important}.expl-pdf{display:block;width:100%;height:100%;object-fit:cover}
+  .expl-l{opacity:1;font-size:15px}
+  #explicador .lista{gap:9px}#explicador .lista li{font-size:15px}
   #pruebas h2,#cobranza h2{font-size:58px}
   .esc4:nth-child(1){min-height:200px}.esc4:nth-child(2){min-height:235px}.esc4:nth-child(3){min-height:270px}.esc4:nth-child(4){min-height:305px}
 }
@@ -358,7 +375,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <header class="top" id="top">
   <div class="marca"><span class="logoH">h</span>Hapee <span class="x">×</span> Costanera Norte</div>
   <nav>
-    <a href="#viaje">Viaje</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#inversion">Inversión</a>
+    <a href="#viaje">Viaje</a><a href="#explicador">Video</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#inversion">Inversión</a>
   </nav>
 </header>
 
@@ -425,11 +442,38 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 04 DEMO LLAMADA -->
+<!-- 04 EXPLICADOR -->
+<section class="lam n2" id="explicador">
+  <div class="w expl-g reveal">
+    <div>
+      <div class="k"><b>03</b>Cómo funcionaría, en 52 segundos</div>
+      <h2>Once de la noche, <span class="gr">un audio por WhatsApp.</span></h2>
+      <p class="lead">Un usuario quiere saber cuánto debe y dónde pagar. Así lo resolvería Hapee para Costanera Norte, de punta a punta.</p>
+      <ul class="lista">
+        <li>Entiende el audio, consulta su sistema y explica la nota de cobro en simple, con el link de pago oficial.</li>
+        <li>Al teléfono contesta al primer tono, y también atiende en la web y en redes.</li>
+        <li>Agentes especializados: cuentas y pagos, TAG, cobranza y reclamos, con número de caso.</li>
+        <li>Si el usuario pide una persona, el caso pasa a su equipo con todo el contexto.</li>
+        <li>Su sistema propio no se toca, y todo queda medido en un panel desde el primer día.</li>
+      </ul>
+      <p class="nota">Situación ficticia, armada con lo que muestra esta propuesta. Con sonido.</p>
+    </div>
+    <div class="expl-c">
+      <figure class="expl" id="expl">
+        <video id="explV" controls preload="metadata" playsinline poster="medios/explicador-2bb10d93.jpg" src="medios/explicador-2bb10d93.mp4" title="Explicador: Hapee para Costanera Norte (52 s)"></video>
+        <img class="expl-pdf" src="medios/explicador-2bb10d93.jpg" alt="Explicador: Hapee para Costanera Norte" width="540" height="960">
+        <button class="expl-pl" id="explPl" type="button" aria-label="Ver el video con sonido"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ver el video · 52 s</span></button>
+      </figure>
+      <a class="expl-l" href="https://digitals.cl/propuestas/reels-3d/hapee-costanera-norte/" target="_blank" rel="noopener">digitals.cl/propuestas/reels-3d/hapee-costanera-norte</a>
+    </div>
+  </div>
+</section>
+
+<!-- 05 DEMO LLAMADA -->
 <section class="lam n2" id="demo">
   <div class="w demo reveal">
     <div>
-      <div class="k"><b>03</b>Escúchelo: el agente al teléfono</div>
+      <div class="k"><b>04</b>Escúchelo: el agente al teléfono</div>
       <h2>Una llamada de <span class="gr">47 segundos.</span></h2>
       <p class="lead">Así suena un agente de voz de Hapee atendiendo una consulta típica: identifica, explica la nota de cobro, envía el detalle por WhatsApp y deja la solicitud de convenio para una ejecutiva.</p>
       <ul class="lista">
@@ -451,11 +495,11 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 05 DEMO WHATSAPP -->
+<!-- 06 DEMO WHATSAPP -->
 <section class="lam c" id="whatsapp">
   <div class="w demo reveal">
     <div>
-      <div class="k"><b>04</b>Pruébelo: WhatsApp con texto y audios</div>
+      <div class="k"><b>05</b>Pruébelo: WhatsApp con texto y audios</div>
       <h2>Escribe, manda un audio o pide <span class="gr">una persona.</span></h2>
       <p class="lead">Elija un caso. El agente transcribe los audios (también con acento y modismos chilenos), responde con el dato de su sistema y deriva cuando el usuario lo pide o cuando el caso lo requiere.</p>
       <div class="esc" id="escenas">
@@ -475,10 +519,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 06 AGENTES -->
+<!-- 07 AGENTES -->
 <section class="lam" id="agentes">
   <div class="w reveal">
-    <div class="k"><b>05</b>Un equipo de agentes especializados</div>
+    <div class="k"><b>06</b>Un equipo de agentes especializados</div>
     <h2>Cada uno sabe <span class="gr">una cosa muy bien.</span></h2>
     <p class="lead">Un recepcionista entiende qué necesita el usuario y lo pasa al agente experto. Todos comparten el historial, siguen las políticas de Costanera Norte y responden en el canal donde llegó la consulta.</p>
     <div class="elenco">
@@ -491,10 +535,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 07 CONVIVE CON SU SISTEMA -->
+<!-- 08 CONVIVE CON SU SISTEMA -->
 <section class="lam c" id="convive">
   <div class="w reveal">
-    <div class="k"><b>06</b>Convive con su sistema</div>
+    <div class="k"><b>07</b>Convive con su sistema</div>
     <h2>Su software sigue mandando. <span class="gr">Hapee solo pregunta.</span></h2>
     <p class="lead">Los agentes no guardan una copia de su base: consultan en el momento lo que el usuario necesita, a través de una conexión que ustedes controlan. Si mañana la cortan, su operación sigue igual.</p>
     <div class="cnx">
@@ -527,10 +571,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 08 COBRANZA -->
+<!-- 09 COBRANZA -->
 <section class="lam o" id="cobranza">
   <div class="w reveal">
-    <div class="k"><b>07</b>Cobranza ordenada</div>
+    <div class="k"><b>08</b>Cobranza ordenada</div>
     <h2>El tramo temprano, automático. <span class="gr">Sus seis empresas, enfocadas.</span></h2>
     <p class="lead">La mayoría de quienes no pagan simplemente se olvidaron. Un recordatorio a tiempo, con el link de pago en la mano, resuelve gran parte antes de que exista mora. Lo que queda llega a sus empresas de cobranza con todo el historial.</p>
     <div class="escalera">
@@ -548,11 +592,11 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 09 SEGURIDAD + PANEL -->
+<!-- 10 SEGURIDAD + PANEL -->
 <section class="lam" id="seguridad">
   <div class="w dos reveal">
     <div>
-      <div class="k"><b>08</b>Datos, seguridad y control</div>
+      <div class="k"><b>09</b>Datos, seguridad y control</div>
       <h2>Lo mínimo necesario, <span class="gr">siempre auditado.</span></h2>
       <div class="seg">
         <div><b>Ley 21.719</b><p>Tratamiento de datos personales con finalidad definida, mínimo dato y derechos de los titulares.</p></div>
@@ -581,10 +625,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 10 RESPUESTAS -->
+<!-- 11 RESPUESTAS -->
 <section class="lam c" id="respuestas">
   <div class="w reveal">
-    <div class="k"><b>09</b>Sus preguntas, respondidas</div>
+    <div class="k"><b>10</b>Sus preguntas, respondidas</div>
     <h2>Lo que quedó pendiente <span class="gr">el 18 de diciembre.</span></h2>
     <div class="faq">
       <div><b>¿Entiende los audios de WhatsApp con acento chileno?</b><p>Sí. Cada nota de voz se transcribe con un motor de voz a texto entrenado en español, que maneja modismos y acentos, y el agente responde por texto o por audio. La transcripción queda guardada junto a la conversación.</p></div>
@@ -597,10 +641,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 11 PRUEBAS -->
+<!-- 12 PRUEBAS -->
 <section class="lam" id="pruebas">
   <div class="w reveal">
-    <div class="k"><b>10</b>Ya funcionando</div>
+    <div class="k"><b>11</b>Ya funcionando</div>
     <h2>Metro, autopistas y <span class="gr">la plataforma en video.</span></h2>
     <div class="prue">
       <div class="estacion" id="estacion">
@@ -622,10 +666,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 12 PILOTO -->
+<!-- 13 PILOTO -->
 <section class="lam o" id="piloto">
   <div class="w reveal">
-    <div class="k"><b>11</b>Piloto de 90 días, como en Metro</div>
+    <div class="k"><b>12</b>Piloto de 90 días, como en Metro</div>
     <h2>Un canal. Un alcance. <span class="gr">Una decisión.</span></h2>
     <p class="lead">Partimos acotado: una autopista (Costanera Norte) y la atención comercial por WhatsApp y voz entrante, con un tramo de cobranza preventiva si ustedes lo eligen. Metas definidas juntos antes de partir.</p>
     <div class="gantt">
@@ -646,10 +690,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 13 ESCALA -->
+<!-- 14 ESCALA -->
 <section class="lam" id="escala">
   <div class="w reveal">
-    <div class="k"><b>12</b>Después del piloto</div>
+    <div class="k"><b>13</b>Después del piloto</div>
     <h2>Una vez probado, <span class="gr">el mismo motor para todo el grupo.</span></h2>
     <p class="lead">Grupo Costanera opera ocho autopistas. Los agentes, las políticas y el panel que se construyen en el piloto se replican autopista por autopista, cada una con su número, su voz y sus reglas. Y quedan listos para conversar con el sitio único e interoperable que pidió el MOP.</p>
     <div class="ocho" aria-hidden="true"><div>Costanera Norte · piloto</div><div>Autopista 2</div><div>Autopista 3</div><div>Autopista 4</div><div>Autopista 5</div><div>Autopista 6</div><div>Autopista 7</div><div>Autopista 8</div></div>
@@ -657,10 +701,10 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 14 INVERSIÓN -->
+<!-- 15 INVERSIÓN -->
 <section class="lam c" id="inversion">
   <div class="w reveal">
-    <div class="k"><b>13</b>Modelo de inversión</div>
+    <div class="k"><b>14</b>Modelo de inversión</div>
     <h2>Simple de entender, <span class="gr">fácil de comparar.</span></h2>
     <p class="lead">Tres componentes. Los montos los presentamos en la reunión y se ajustan al alcance que ustedes definan para el piloto.</p>
     <div class="inv">
@@ -677,11 +721,11 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   </div>
 </section>
 
-<!-- 15 CIERRE -->
+<!-- 16 CIERRE -->
 <section class="lam o cierre" id="cierre">
   <div class="w reveal">
     <div>
-      <div class="k"><b>14</b>Próximos pasos</div>
+      <div class="k"><b>15</b>Próximos pasos</div>
       <h2>Empecemos por una autopista.</h2>
       <ol class="pasos">
         <li><div><b>Miércoles 23-12 · esta reunión</b><span>Revisar la propuesta, el modelo de inversión y sus correcciones.</span></div></li>
@@ -763,6 +807,15 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   var visto=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!visto){visto=true;jugar('deuda');}},{threshold:.3}).observe(wa);
   jugar('deuda',true); visto=false;
 
+  /* explicador: parte con clic (con sonido), se pausa al cambiar de lámina */
+  var xv=document.getElementById('explV'),xf=document.getElementById('expl');
+  document.getElementById('explPl').addEventListener('click',function(){xv.play().catch(function(){});});
+  xv.addEventListener('play',function(){xf.classList.add('va');var a=document.getElementById('llAudio');if(a&&!a.paused)a.pause();if(window.__guia)window.__guia.video(true);});
+  xv.addEventListener('pause',function(){if(window.__guia)window.__guia.video(false);});
+  xv.addEventListener('ended',function(){xf.classList.remove('va');if(window.__guia)window.__guia.video(false,true);});
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio<.45&&!xv.paused&&!document.fullscreenElement&&!document.webkitFullscreenElement)xv.pause();});},{threshold:[0,.45,1]}).observe(xv);
+  document.getElementById('llAudio').addEventListener('play',function(){if(!xv.paused)xv.pause();});
+
   /* estación 3D bajo demanda */
   document.getElementById('abrirEst').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://hapee.ai/via/estacion/?embed=1';f.title='Estación 3D de Vía by Hapee';f.allow='autoplay; fullscreen';f.setAttribute('allowfullscreen','');var c=document.getElementById('estacion');c.innerHTML='';c.appendChild(f);});
 
@@ -774,7 +827,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   /* robot guía 3D: el mismo del pitch corto; ocupa el lugar del robot de portada y de cierre */
   if(!/[?&]bot=0/.test(location.search)){
     document.querySelectorAll('#inicio .bot[data-bot],#cierre .bot[data-bot]').forEach(function(b){b.removeAttribute('data-bot');b.setAttribute('data-hueco','');});
-    import('./medios/guia.js?v=1').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'1');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
+    import('./medios/guia.js?v=2').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'2');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
   }
   var hecho=false;function va(){if(hecho)return;hecho=true;
     import('./medios/robots-ffd83352.js').then(function(m){return m.iniciar(new URL('./medios/robot-55483ce5.js',location.href).href);}).catch(function(e){document.documentElement.classList.add('sin3d');if(window.console)console.warn('robots 3D:',e&&e.message||e);});}
