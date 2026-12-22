@@ -60,6 +60,16 @@ h3{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.025em;line-height:1.1}
 .bot.bot-ok .bot-img{opacity:0}
 .bot[data-bot=bust] .bot-img{object-fit:cover;object-position:50% 6%}
 
+/* robot guía 3D (el del pitch): lienzo fijo encima del contenido; detrás de las tarjetas cuando orbita por atrás */
+#guia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:0;transition:opacity .6s}
+#guia.on{opacity:1}
+#guia.detras{z-index:1}
+.guia-p{position:absolute;pointer-events:none;visibility:hidden}
+.hueco{display:none}
+.bot[data-hueco] .bot-img{opacity:1}
+html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
+.hero>.w{z-index:31}
+
 /* portada */
 .hero{min-height:100vh;background:radial-gradient(1200px 700px at 78% 30%,rgba(250,80,0,.35),transparent 60%),radial-gradient(900px 600px at 10% 110%,rgba(205,35,73,.32),transparent 60%),var(--n)}
 .hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
@@ -121,7 +131,7 @@ h3{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.025em;line-height:1.1}
 .c .sim{background:rgba(0,0,0,.07)}
 .lista{list-style:none;margin-top:22px;display:grid;gap:12px}
 .lista li{display:flex;gap:12px;font-size:15.5px;align-items:flex-start}
-.lista li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--og) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.lista li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat,var(--og)}
 
 /* whatsapp */
 .tel{width:min(380px,100%);margin:0 auto;border-radius:44px;background:#0b141a;border:10px solid #1d1d22;box-shadow:0 40px 90px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.4);overflow:hidden}
@@ -318,13 +328,14 @@ h3{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.025em;line-height:1.1}
   .escena{height:340px;margin-top:6px}
   .burb.u{top:4%}.burb.a{top:46%}
   .gb i{min-width:max-content}.gb i.v{left:auto!important;right:0}
+  html.guia-ok .hueco{display:block;float:right;width:84px;height:112px;margin:0 -4px 6px 10px}
 }
 
 /* impresión: cada lámina = una hoja 16:9 */
 @page{size:1600px 900px;margin:0}
 @media print{
   html,body{background:#0A0A0C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .top,.prog,.esc,.play,.carretera{display:none!important}
+  .top,.prog,.esc,.play,.carretera,#guia,.hueco,.guia-p{display:none!important}
   .lam{height:900px;min-height:0;padding:56px 0;break-after:page;page-break-after:always;overflow:hidden}
   .w{width:1440px}
   .reveal{opacity:1!important;transform:none!important}
@@ -698,11 +709,12 @@ h3{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.025em;line-height:1.1}
     ['Usuario · WhatsApp','Me cobraron un tránsito que no hice.','Tomé tu reclamo con el número de caso. Te aviso apenas cambie de estado.','ok'],
     ['Usuario · llamada','¿Puedo hablar con una persona?','Claro. Te paso con una ejecutiva y le dejo todo lo que ya revisamos.','saluda']];
   var bu=document.getElementById('bu'),ba=document.getElementById('ba'),bh=document.getElementById('botHero'),ip=0;
+  function estBot(v){bh.dataset.estado=v;if(window.__guia)window.__guia.estado(v);}
   function ciclo(){ if(matchMedia('print').matches) return; var p=pares[ip++%pares.length];
     bu.classList.add('off');ba.classList.add('off');
-    setTimeout(function(){bu.querySelector('small').textContent=p[0];bu.querySelector('span').textContent=p[1];bu.classList.remove('off');bh.dataset.estado='escucha';},600);
-    setTimeout(function(){bh.dataset.estado='piensa';},1900);
-    setTimeout(function(){ba.querySelector('span').textContent=p[2];ba.classList.remove('off');bh.dataset.estado=p[3];},2900);
+    setTimeout(function(){bu.querySelector('small').textContent=p[0];bu.querySelector('span').textContent=p[1];bu.classList.remove('off');estBot('escucha');},600);
+    setTimeout(function(){estBot('piensa');},1900);
+    setTimeout(function(){ba.querySelector('span').textContent=p[2];ba.classList.remove('off');estBot(p[3]);},2900);
   }
   setInterval(ciclo,7000);
 
@@ -759,6 +771,11 @@ h3{font-size:clamp(19px,1.5vw,24px);letter-spacing:-.025em;line-height:1.1}
   var cn=navigator.connection||{};if(cn.saveData||(navigator.deviceMemory||8)<=2)ok=false;
   if(/[?&]pdf=1/.test(location.search))ok=false;
   if(!ok){document.documentElement.classList.add('sin3d');return;}
+  /* robot guía 3D: el mismo del pitch corto; ocupa el lugar del robot de portada y de cierre */
+  if(!/[?&]bot=0/.test(location.search)){
+    document.querySelectorAll('#inicio .bot[data-bot],#cierre .bot[data-bot]').forEach(function(b){b.removeAttribute('data-bot');b.setAttribute('data-hueco','');});
+    import('./medios/guia.js?v=1').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'1');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
+  }
   var hecho=false;function va(){if(hecho)return;hecho=true;
     import('./medios/robots-ffd83352.js').then(function(m){return m.iniciar(new URL('./medios/robot-55483ce5.js',location.href).href);}).catch(function(e){document.documentElement.classList.add('sin3d');if(window.console)console.warn('robots 3D:',e&&e.message||e);});}
   ['pointerdown','scroll','keydown','touchstart'].forEach(function(ev){addEventListener(ev,va,{passive:true,once:true});});setTimeout(va,900);

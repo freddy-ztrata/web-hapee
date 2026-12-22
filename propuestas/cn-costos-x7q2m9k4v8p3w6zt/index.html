@@ -45,11 +45,12 @@ a{color:#CD2349}
 ul.l{padding-left:18px;display:grid;gap:5px}
 .tw{overflow-x:auto;border-radius:14px}
 #esc td,#esc+th{font-size:12px}
+#esc td.n{white-space:normal}
 .foot{padding:24px 0 40px;font-size:12px;color:var(--g)}
 @media screen and (max-width:900px){.g2,.g3,.g4,.calc{grid-template-columns:1fr 1fr}}
 @media screen and (max-width:560px){.g2,.g3,.g4,.calc{grid-template-columns:1fr}.tw{overflow-x:auto}table{min-width:560px}}
 @page{size:A4 landscape;margin:10mm}
-@media print{body{font-size:11px;background:#fff}section{break-inside:auto;padding:14px 0}.card,table,tr{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.alerta,.rec,.tag,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.calc{display:none}.tw{overflow:visible}table{font-size:10px}th,td{padding:5px 6px}}
+@media print{body{font-size:11px;background:#fff}section{break-inside:auto;padding:14px 0}.card,table,tr{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.alerta,.rec,.tag,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.calc{display:none}.tw{overflow:visible}table{font-size:10px}th,td{padding:5px 6px}#esc td,#esc th{padding:4px 4px}table th{font-size:8.5px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ ul.l{padding-left:18px;display:grid;gap:5px}
 <section>
   <h2>Recomendación en una lámina</h2>
   <div class="grid g4" id="resumen"></div>
-  <div class="nota"><b>Modelo recomendado: A «Plataforma + uso», con Meta traspasado a costo.</b> Es el más fácil de comparar contra un operador y el que mejor protege el margen con poco volumen. El precio piso de plataforma y uso es el mínimo que deja ≥ 55 % de margen bruto incluso en el escenario bajo; la implementación al piso solo cubre el costo estimado + 27 %. Bajo el piso conviene recortar alcance (menos canales o agentes), no precio.</div>
+  <div class="nota"><b>Regla de precio (ronda 2, 21-12-2026): todo lo que se cobra por uso = costo real × 1,30</b>, es decir, <b>30 % de margen SOBRE EL COSTO</b> (equivale a ~23 % del precio). Aplica a la conversación de WhatsApp, al minuto de voz entrante y saliente, al recordatorio de cobranza y al precio por atención del Modelo B. Lo fijo se mantiene: <b>plataforma US$ 1.490/mes por autopista</b> e <b>implementación US$ 5.000</b> (high ticket). Meta se traspasa a costo, sin margen. Por eso el margen total del mes queda sobre 30 %: lo pone la plataforma, no el uso.<br><b>Piso ajustado:</b> el piso anterior (WA 0,06; voz 0,09/0,18) quedaba por ENCIMA de los nuevos precios de uso, así que dejó de tener sentido. Nuevo piso = todo a costo + 30 %: uso igual al objetivo, plataforma <span id="pisoMens"></span>/mes (costo fijo interno + 2 números, × 1,30) e implementación <span id="pisoImpl"></span> (120 h × US$ 30, × 1,30). Bajo el piso conviene recortar alcance (menos canales o agentes), no precio.</div>
 </section>
 
 <section>
@@ -104,22 +105,21 @@ ul.l{padding-left:18px;display:grid;gap:5px}
   <p class="sm" style="margin-bottom:12px">Escenarios hipotéticos por mes (no son datos de Costanera). Ingreso y costo excluyen las tarifas de Meta, que se traspasan a costo y se muestran aparte. El costo incluye un fijo interno estimado de USD <span id="fijoTxt"></span>/mes por autopista (soporte, mejora continua e infraestructura) y 2 números.</p>
   <div class="calc" id="calc"></div>
   <div class="tw"><table>
-    <thead><tr><th>Escenario</th><th class="n">WA conv.</th><th class="n">Min voz entrante</th><th class="n">Recordatorios</th><th class="n">Llamadas cobranza</th><th class="n">Ingreso Hapee</th><th class="n">Costo directo</th><th class="n">Margen</th><th class="n">Meta (a costo)</th><th class="n">Operador humano equiv.</th><th class="n">Proveedor barato</th></tr></thead>
+    <thead><tr><th>Escenario</th><th class="n">WA conv.</th><th class="n">Min voz entr.</th><th class="n">Record.</th><th class="n">Llam. cobr.</th><th class="n">Ingreso Hapee</th><th class="n">Costo directo</th><th class="n">Margen s/costo · s/precio</th><th class="n">Meta (a costo)</th><th class="n">Operador humano</th><th class="n">Proveedor barato</th></tr></thead>
     <tbody id="esc"></tbody></table></div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card"><div class="k">Modelo A · recomendado</div><h3>Plataforma + uso</h3><p>Implementación única + mensual por autopista + USD por conversación de WhatsApp y por minuto de voz. Cobranza: USD por recordatorio y minuto saliente. Meta a costo.</p></div>
-    <div class="card"><div class="k">Modelo B</div><h3>Por atención resuelta</h3><p>Un solo precio por atención (WhatsApp o llamada) con mínimo mensual. Muy fácil de comparar con «costo por llamada de un ejecutivo», pero cobra lo mismo por una consulta de 30 s que por una de 6 min.</p></div>
-    <div class="card"><div class="k">Modelo C · opción cobranza</div><h3>Cobranza por resultado</h3><p>% sobre lo pagado dentro de 7 días después de una gestión del agente (tramo temprano). Referencia pública de agencias: «10 % de lo recuperado» (aviso DF 2022, dato aislado). Hoy los montos medios son un supuesto: ver la calculadora.</p></div>
+    <div class="card"><div class="k">Modelo B</div><h3>Por atención resuelta</h3><p>La misma plataforma mensual + un solo precio por atención (WhatsApp o llamada), también costo × 1,30 (costo medio de una atención: 60 % WhatsApp, 40 % llamada de 2,5 min). Fácil de comparar con «costo por llamada de un ejecutivo», pero cobra lo mismo por una consulta de 30 s que por una de 6 min.</p></div>
+    <div class="card"><div class="k">Modelo C · descartado en esta ronda</div><h3>Cobranza por resultado</h3><p>% sobre lo pagado tras una gestión del agente. No calza con la regla «costo × 1,30» (se cobra por resultado, no por costo), así que sale de la oferta. Solo si ellos lo piden: referencia pública de agencias «10 % de lo recuperado» (aviso DF 2022, dato aislado).</p></div>
   </div>
-  <div class="tw" style="margin-top:14px"><table><thead><tr><th>Modelo C · supuesto</th><th class="n">Piso</th><th class="n">Objetivo</th></tr></thead><tbody id="tc"></tbody></table></div>
 </section>
 
 <section>
   <h2>4 · Tabla de precios piso y objetivo</h2>
   <div class="tw"><table>
-    <thead><tr><th>Componente</th><th class="n">Costo unitario</th><th class="n">Piso</th><th class="n">Margen piso</th><th class="n">Objetivo</th><th class="n">Margen objetivo</th><th>Ancla</th></tr></thead>
+    <thead><tr><th>Componente</th><th class="n">Costo real</th><th class="n">Piso</th><th class="n">Sobre costo</th><th class="n">Objetivo</th><th class="n">Sobre costo</th><th>Ancla</th></tr></thead>
     <tbody id="precios"></tbody></table></div>
-  <div class="nota">Anclas de la casa: Hapee Scale USD 447/mes, Pro 247, Esencial 147; Elite Setup USD 2.490 y Implementación Guiada 690 (hapee.ai/planes). El mensual enterprise por autopista (USD 1.490) se justifica por integración con su sistema, 4 agentes especializados, voz, SLA y reporte; el piso (890) equivale a dos Scale. Implementación: costo interno estimado <span id="implCosto"></span> (horas × tarifa interna, a validar con Freddy). Opción comercial: implementación en 3 cuotas o rebajada al piso si firman 12 meses después del piloto.</div>
+  <div class="nota">Anclas de la casa: Hapee Scale USD 447/mes, Pro 247, Esencial 147; Elite Setup USD 2.490 y Implementación Guiada 690 (hapee.ai/planes). El mensual enterprise por autopista (USD 1.490) se justifica por integración con su sistema, 4 agentes especializados, voz, SLA y reporte; su costo fijo interno estimado es USD 414/mes (400 + 2 números), por eso el piso queda en ~USD 538. Implementación US$ 5.000 contra un costo interno estimado de <span id="implCosto"></span> (horas × tarifa interna, a validar con Freddy). «Sobre costo» = (precio − costo) ÷ costo. Opción comercial: implementación en 3 cuotas o rebajada al piso si firman 12 meses después del piloto.</div>
 </section>
 
 <section>
@@ -157,7 +157,7 @@ ul.l{padding-left:18px;display:grid;gap:5px}
   var pct=function(x){return f(x*100,0)+' %';};
   document.getElementById('fijoTxt').textContent=f(M.FIJO.mensual);
   document.getElementById('implCosto').textContent=usd(M.FIJO.implHoras*M.FIJO.hora)+' ('+M.FIJO.implHoras+' h × US$ '+M.FIJO.hora+')';
-  var modelo='A',nivel='objetivo';
+  var modelo='A',nivel='objetivo',mensualObj=P.objetivo.mensual,implObj=P.objetivo.impl;
   function bench(c){
     var B=[
       ['Ejecutivo call center · sueldo bruto promedio','$ '+f(S.sueldo),'CLP/mes','cl.indeed.com (10-12-2026); rango 468.808–777.853','dato'],
@@ -182,6 +182,8 @@ ul.l{padding-left:18px;display:grid;gap:5px}
   }
   function render(){
     var c=M.costos(S);
+    P=M.precios(S);P.objetivo.mensual=mensualObj;P.objetivo.impl=implObj;
+    document.getElementById('pisoMens').textContent=usd(P.piso.mensual);document.getElementById('pisoImpl').textContent=usd(P.piso.impl);
     document.getElementById('unit').innerHTML=[
       ['Conversación WhatsApp',usd(c.waSinMeta,3),'+ Meta '+usd(c.waMeta,3)+' = '+usd(c.waTotal,3)+' (6 mensajes del agente)'],
       ['Minuto de voz entrante',usd(c.vozIn,3),'Twilio + streaming + STT + TTS + modelo'],
@@ -192,31 +194,28 @@ ul.l{padding-left:18px;display:grid;gap:5px}
     var p=P[nivel];
     document.getElementById('esc').innerHTML=['bajo','medio','alto'].map(function(k){var e=ESC[k],r=M.escenario(S,p,e,modelo);
       var ah=1-r.ingreso/r.humano[0],ah2=1-r.ingreso/r.humano[1];
-      return '<tr><td><b>'+k[0].toUpperCase()+k.slice(1)+'</b></td><td class="n">'+f(e.wa)+'</td><td class="n">'+f(e.vozIn)+'</td><td class="n">'+f(e.cobWa)+'</td><td class="n">'+f(e.cobLlam)+'</td><td class="n"><b>'+usd(r.ingreso)+'</b></td><td class="n">'+usd(r.costo)+'</td><td class="n '+(r.margen>=.5?'pos':'neg')+'">'+pct(r.margen)+'</td><td class="n">'+usd(r.meta)+'</td><td class="n">'+usd(r.humano[0])+' – '+usd(r.humano[1])+'<br><span class="sm">Hapee '+pct(Math.max(0,ah))+'–'+pct(ah2)+' menos</span></td><td class="n">'+usd(r.barato)+'<br><span class="sm">Hapee ×'+f(r.ingreso/r.barato,1)+'</span></td></tr>';}).join('');
-    var cuc={impl:M.FIJO.implHoras*M.FIJO.hora,mensual:M.FIJO.mensual,wa:c.waSinMeta,vozIn:c.vozIn,vozOut:c.vozOut,cobWa:c.cobWaSinMeta,porAtencion:(c.waSinMeta*.6+c.vozIn*2.5*.4)};
+      return '<tr><td><b>'+k[0].toUpperCase()+k.slice(1)+'</b></td><td class="n">'+f(e.wa)+'</td><td class="n">'+f(e.vozIn)+'</td><td class="n">'+f(e.cobWa)+'</td><td class="n">'+f(e.cobLlam)+'</td><td class="n"><b>'+usd(r.ingreso)+'</b><br><span class="sm">plat. '+f(p.mensual)+'<br>+ uso '+f(r.uso)+'</span></td><td class="n">'+usd(r.costo)+'</td><td class="n '+(r.markup>=S.margen-.001?'pos':'neg')+'">'+pct(r.markup)+'<br><span class="sm">'+pct(r.margen)+' del precio</span></td><td class="n">'+usd(r.meta)+'</td><td class="n">'+usd(r.humano[0])+'<br>– '+usd(r.humano[1])+'<br><span class="sm">Hapee '+pct(Math.max(0,ah))+'–'+pct(ah2)+' menos</span></td><td class="n">'+usd(r.barato)+'<br><span class="sm">Hapee ×'+f(r.ingreso/r.barato,1)+'</span></td></tr>';}).join('');
+    var cuc={impl:M.FIJO.implHoras*M.FIJO.hora,mensual:M.FIJO.mensual+S.twNumero*2,wa:c.waSinMeta,vozIn:c.vozIn,vozOut:c.vozOut,cobWa:c.cobWaSinMeta,porAtencion:(c.waSinMeta*.6+c.vozIn*2.5*.4)};
     var nombres=[['impl','Implementación (pago único)','Elite Setup 2.490'],['mensual','Plataforma por autopista / mes','Scale 447'],['wa','Conversación WhatsApp (sin Meta)','Botmaker 0,05–0,07'],['vozIn','Minuto voz entrante','voicebots 0,07–0,14'],['vozOut','Minuto voz saliente (cobranza)','voicebots + telefonía'],['cobWa','Recordatorio de cobranza WhatsApp (sin Meta)','—'],['porAtencion','Modelo B: por atención resuelta','llamada humana '+usd(c.humLlamada[0],2)+'–'+usd(c.humLlamada[1],2)]];
-    document.getElementById('precios').innerHTML=nombres.map(function(n){var k=n[0],d=(k==='impl'||k==='mensual')?0:(k==='cobWa'?3:2);
-      var m1=1-cuc[k]/P.piso[k],m2=1-cuc[k]/P.objetivo[k];
-      return '<tr><td>'+n[1]+'</td><td class="n">'+usd(cuc[k],k==='impl'||k==='mensual'?0:3)+'</td><td class="n">'+usd(P.piso[k],d)+'</td><td class="n">'+pct(m1)+'</td><td class="n"><b>'+usd(P.objetivo[k],d)+'</b></td><td class="n">'+pct(m2)+'</td><td class="sm">'+n[2]+'</td></tr>';}).join('')+
-      '<tr><td>Modelo B: mínimo mensual</td><td class="n">—</td><td class="n">'+usd(P.piso.minAtencion)+'</td><td></td><td class="n"><b>'+usd(P.objetivo.minAtencion)+'</b></td><td></td><td class="sm"></td></tr>'+
-      '<tr><td>Modelo C: % sobre lo pagado tras gestión</td><td class="n">—</td><td class="n">'+pct(P.piso.exito)+'</td><td></td><td class="n"><b>'+pct(P.objetivo.exito)+'</b></td><td></td><td class="sm">agencias ~10 % (aislado)</td></tr>';
-    document.getElementById('tc').innerHTML=(function(){var r=[];['piso','objetivo'].forEach(function(n,i){var q=P[n];var ing=q.pagoPct*q.ticketClp*q.exito/S.tc;r.push([ing,ing-(c.cobWaSinMeta)]);});
-      return '<tr><td>Ingreso por recordatorio (ticket supuesto $ '+f(P.objetivo.ticketClp)+', '+pct(P.objetivo.pagoPct)+' paga tras el recordatorio)</td><td class="n">'+usd(r[0][0],3)+'</td><td class="n">'+usd(r[1][0],3)+'</td></tr><tr><td>Costo directo por recordatorio (sin Meta)</td><td class="n">'+usd(c.cobWaSinMeta,3)+'</td><td class="n">'+usd(c.cobWaSinMeta,3)+'</td></tr>';})();
+    document.getElementById('precios').innerHTML=nombres.map(function(n){var k=n[0],d=(k==='impl'||k==='mensual')?0:(k==='cobWa'?4:3);
+      var m1=P.piso[k]/cuc[k]-1,m2=P.objetivo[k]/cuc[k]-1;
+      return '<tr><td>'+n[1]+'</td><td class="n">'+usd(cuc[k],k==='impl'||k==='mensual'?0:d)+'</td><td class="n">'+usd(P.piso[k],d)+'</td><td class="n">'+pct(m1)+'</td><td class="n"><b>'+usd(P.objetivo[k],d)+'</b></td><td class="n">'+pct(m2)+'</td><td class="sm">'+n[2]+'</td></tr>';}).join('')+
+      '<tr><td>Modelo B: plataforma mensual</td><td class="n">—</td><td colspan="4" class="sm">igual que el Modelo A (US$ 1.490 objetivo / piso a costo + 30 %)</td><td class="sm"></td></tr>';
     var o=M.escenario(S,P.objetivo,ESC.medio,'A'),pi=M.escenario(S,P.piso,ESC.medio,'A');
     document.getElementById('resumen').innerHTML=
-      '<div class="card rec"><div class="k">Precio objetivo · Modelo A</div><div class="big">'+usd(P.objetivo.mensual)+'<small>/mes</small></div><div style="opacity:.85">+ '+usd(P.objetivo.impl)+' implementación · WA '+usd(P.objetivo.wa,2)+'/conv · voz '+usd(P.objetivo.vozIn,2)+'/min entrante · '+usd(P.objetivo.vozOut,2)+'/min saliente · recordatorio '+usd(P.objetivo.cobWa,3)+'</div></div>'+
-      '<div class="card"><div class="k">Precio piso</div><div class="big">'+usd(P.piso.mensual)+'<small>/mes</small></div><div>+ '+usd(P.piso.impl)+' implementación · WA '+usd(P.piso.wa,2)+' · voz '+usd(P.piso.vozIn,2)+' / '+usd(P.piso.vozOut,2)+' · recordatorio '+usd(P.piso.cobWa,3)+'</div></div>'+
-      '<div class="card"><div class="k">Escenario medio (supuesto)</div><div class="big">'+usd(o.ingreso)+'<small>/mes objetivo</small></div><div>margen '+pct(o.margen)+' · piso '+usd(pi.ingreso)+' ('+pct(pi.margen)+') · Meta aparte '+usd(o.meta)+'</div></div>'+
+      '<div class="card rec"><div class="k">Precio objetivo · Modelo A</div><div class="big">'+usd(P.objetivo.mensual)+'<small>/mes</small></div><div style="opacity:.85">+ '+usd(P.objetivo.impl)+' implementación · uso a costo × 1,30: WA '+usd(P.objetivo.wa,3)+'/conv · voz '+usd(P.objetivo.vozIn,3)+'/min entrante · '+usd(P.objetivo.vozOut,3)+'/min saliente · recordatorio '+usd(P.objetivo.cobWa,4)+' · Meta a costo</div></div>'+
+      '<div class="card"><div class="k">Precio piso</div><div class="big">'+usd(P.piso.mensual)+'<small>/mes</small></div><div>+ '+usd(P.piso.impl)+' implementación · todo a costo + 30 %; uso igual al objetivo</div></div>'+
+      '<div class="card"><div class="k">Escenario medio (supuesto)</div><div class="big">'+usd(o.ingreso)+'<small>/mes objetivo</small></div><div>margen '+pct(o.markup)+' sobre costo ('+pct(o.margen)+' del precio; uso exactamente '+pct(S.margen)+') · costo '+usd(o.costo)+' · piso '+usd(pi.ingreso)+' · Meta aparte '+usd(o.meta)+'</div></div>'+
       '<div class="card"><div class="k">Contra un operador</div><div class="big">'+pct(1-o.ingreso/o.humano[0])+'–'+pct(1-o.ingreso/o.humano[1])+'<small> menos</small></div><div>mismo volumen atendido por ejecutivos propios: '+usd(o.humano[0])+'–'+usd(o.humano[1])+'/mes (sin Meta)</div></div>';
   }
   /* calculadora */
-  var campos=[['modelo','Modelo',null,'sel'],['nivel','Precio',null,'sel2'],['P.mensual','Mensual (USD)','mensual'],['P.wa','WA por conv.','wa'],['P.vozIn','Voz entrante/min','vozIn'],['P.vozOut','Voz saliente/min','vozOut'],['P.cobWa','Recordatorio','cobWa'],['P.porAtencion','B: por atención','porAtencion'],['S.waMsgsAgente','Mensajes agente/conv.'],['S.ocupacion','Ocupación ejecutivo'],['S.indirectos','Indirectos'],['S.tokIn','Tokens entrada/llamada'],['ESC.medio.wa','Medio: WA conv.'],['ESC.medio.vozIn','Medio: min voz'],['S.tc','CLP por USD']];
+  var campos=[['modelo','Modelo',null,'sel'],['nivel','Precio',null,'sel2'],['O.mensual','Plataforma objetivo (USD/mes)'],['O.impl','Implementación objetivo (USD)'],['S.margen','Margen sobre costo (0,30 = 30 %)'],['S.waMsgsAgente','Mensajes agente/conv.'],['S.ocupacion','Ocupación ejecutivo'],['S.indirectos','Indirectos'],['S.tokIn','Tokens entrada/llamada'],['ESC.medio.wa','Medio: WA conv.'],['ESC.medio.vozIn','Medio: min voz'],['S.tc','CLP por USD']];
   var calc=document.getElementById('calc');
   calc.innerHTML=campos.map(function(c,i){if(c[3]==='sel')return '<label>Modelo<select data-i="'+i+'"><option value="A">A · plataforma + uso</option><option value="B">B · por atención</option></select></label>';
     if(c[3]==='sel2')return '<label>Nivel de precio<select data-i="'+i+'"><option value="objetivo">Objetivo</option><option value="piso">Piso</option></select></label>';
     return '<label>'+c[1]+'<input type="number" step="any" data-i="'+i+'"></label>';}).join('');
-  function get(path){var p=path.split('.');if(p[0]==='P')return P[nivel][p[1]];if(p[0]==='S')return S[p[1]];return ESC[p[1]][p[2]];}
-  function set(path,v){var p=path.split('.');if(p[0]==='P')P[nivel][p[1]]=v;else if(p[0]==='S')S[p[1]]=v;else ESC[p[1]][p[2]]=v;}
+  function get(path){var p=path.split('.');if(path==='O.mensual')return mensualObj;if(path==='O.impl')return implObj;if(p[0]==='S')return S[p[1]];return ESC[p[1]][p[2]];}
+  function set(path,v){var p=path.split('.');if(path==='O.mensual')mensualObj=v;else if(path==='O.impl')implObj=v;else if(p[0]==='S')S[p[1]]=v;else ESC[p[1]][p[2]]=v;}
   function sync(){calc.querySelectorAll('input').forEach(function(el){el.value=get(campos[+el.dataset.i][0]);});}
   calc.addEventListener('input',function(e){var c=campos[+e.target.dataset.i];if(c[3]==='sel'){modelo=e.target.value;}else if(c[3]==='sel2'){nivel=e.target.value;sync();}else{var v=parseFloat(e.target.value);if(!isNaN(v))set(c[0],v);}render();});
   sync();render();

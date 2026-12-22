@@ -1,7 +1,8 @@
-/* Modelo de costos y pricing · Costanera Norte (INTERNO Hapee) · 21-12-2026
+/* Modelo de costos y pricing · Costanera Norte (INTERNO Hapee) · 21-12-2026 · ronda 2: uso = costo × 1,30
    Todo en USD salvo que diga CLP. Cada supuesto está marcado y es editable en la página. */
 var MODELO = (function () {
   var S = {
+    margen: 0.30,            // margen SOBRE EL COSTO real para todo lo variable (instrucción 21-12-2026)
     tc: 1010,                // CLP por USD · dólar observado 17-12-2026: 1.009,79 (SII)
     // Meta WhatsApp Chile (CLP por mensaje entregado, desde 01-10-2026; revendedores useinvent/zernio)
     metaUtilClp: 17.6584,    // utility = authentication = service
@@ -58,13 +59,19 @@ var MODELO = (function () {
       outMin: [s.outLatamHora[0] / 60 / s.ocupacion, s.outLatamHora[1] / 60 / s.ocupacion]
     };
   }
-  // Precios: piso y objetivo (USD + IVA). Meta se traspasa a costo (fuera del margen).
-  var P = {
-    objetivo: { impl: 7900, mensual: 1490, wa: 0.10, vozIn: 0.14, vozOut: 0.22, cobWa: 0.04, porAtencion: 0.25, minAtencion: 1500, exito: 0.03, ticketClp: 20000, pagoPct: 0.30 },
-    piso:     { impl: 4900, mensual: 890,  wa: 0.06, vozIn: 0.09, vozOut: 0.18, cobWa: 0.025, porAtencion: 0.18, minAtencion: 1000, exito: 0.02, ticketClp: 20000, pagoPct: 0.30 }
-  };
-  // Costos fijos internos por autopista (ESTIMACIÓN a validar con Freddy): soporte y mejora 10 h/mes + infraestructura dedicada
-  var FIJO = { mensual: 400, implHoras: 120, hora: 30 };
+  // Precios (ronda 2, 21-12-2026, instrucción de Sebastián): todo lo variable = costo real × (1 + margen),
+  // margen 30 % SOBRE EL COSTO (markup). Plataforma US$ 1.490/mes por autopista y implementación US$ 5.000 fijos.
+  // Meta se traspasa a costo (fuera del margen). El piso = TODO a costo + 30 % (también plataforma e implementación).
+  var FIJO = { mensual: 400, implHoras: 120, hora: 30 }; // ESTIMACIÓN a validar con Freddy: soporte y mejora + infraestructura; horas de implementación
+  function precios(s) {
+    var c = costos(s), k = 1 + s.margen;
+    var uso = { wa: c.waSinMeta * k, vozIn: c.vozIn * k, vozOut: c.vozOut * k, cobWa: c.cobWaSinMeta * k,
+                porAtencion: (c.waSinMeta * .6 + c.vozIn * 2.5 * .4) * k };
+    var o = { impl: 5000, mensual: 1490 }, pi = { impl: FIJO.implHoras * FIJO.hora * k, mensual: (FIJO.mensual + s.twNumero * 2) * k };
+    for (var x in uso) { o[x] = uso[x]; pi[x] = uso[x]; }
+    return { objetivo: o, piso: pi };
+  }
+  var P = precios(S);
   var ESC = {
     bajo:  { wa: 5000,  vozIn: 3000,  cobWa: 5000,  cobLlam: 500,  vozMinCall: 2.5 },
     medio: { wa: 20000, vozIn: 15000, cobWa: 20000, cobLlam: 2000, vozMinCall: 2.5 },
@@ -75,15 +82,15 @@ var MODELO = (function () {
     var costo = FIJO.mensual + s.twNumero * 2 + e.wa * c.waSinMeta + e.vozIn * c.vozIn + e.cobWa * c.cobWaSinMeta + e.cobLlam * c.cobLlamada;
     var meta = e.wa * c.waMeta + e.cobWa * c.cobWaMeta;
     var atenciones = e.wa + e.vozIn / e.vozMinCall;
-    var ingreso;
-    if (modelo === 'A') ingreso = p.mensual + e.wa * p.wa + e.vozIn * p.vozIn + e.cobWa * p.cobWa + e.cobLlam * s.cobMinContacto * p.vozOut;
-    else ingreso = Math.max(p.minAtencion, atenciones * p.porAtencion) + e.cobWa * p.cobWa + e.cobLlam * s.cobMinContacto * p.vozOut;
+    var cobranza = e.cobWa * p.cobWa + e.cobLlam * s.cobMinContacto * p.vozOut;
+    var uso = modelo === 'A' ? e.wa * p.wa + e.vozIn * p.vozIn + cobranza : atenciones * p.porAtencion + cobranza;
+    var ingreso = p.mensual + uso;
     var humano = [e.wa * c.humWa[0] + (e.vozIn / e.vozMinCall) * c.humLlamada[0] + e.cobLlam * c.humLlamada[0],
                   e.wa * c.humWa[1] + (e.vozIn / e.vozMinCall) * c.humLlamada[1] + e.cobLlam * c.humLlamada[1]];
     var barato = e.wa * s.botmakerConv + (e.vozIn + e.cobLlam * s.cobMinContacto) * s.vapiMin + 149;
-    return { ingreso: ingreso, costo: costo, margen: (ingreso - costo) / ingreso, meta: meta, atenciones: atenciones,
+    return { ingreso: ingreso, uso: uso, costo: costo, margen: (ingreso - costo) / ingreso, markup: (ingreso - costo) / costo, meta: meta, atenciones: atenciones,
              humano: humano, barato: barato, porAtencion: ingreso / (atenciones + e.cobLlam), clienteTotal: ingreso + meta };
   }
-  return { S: S, P: P, FIJO: FIJO, ESC: ESC, costos: costos, escenario: escenario };
+  return { S: S, P: P, FIJO: FIJO, ESC: ESC, costos: costos, precios: precios, escenario: escenario };
 })();
 if (typeof module !== 'undefined') module.exports = MODELO;
