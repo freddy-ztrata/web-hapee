@@ -159,17 +159,15 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 .esc button{padding:10px 15px;border-radius:99px;font-weight:700;font-size:14px;border:1.5px solid rgba(0,0,0,.14);background:#fff;color:#16090A;transition:all .2s}
 .esc button.on,.esc button:hover{background:var(--og);color:#fff;border-color:transparent}
 
-/* explicador 9:16 */
-.expl-g{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:center}
-.expl-c{display:flex;flex-direction:column;align-items:center;gap:12px}
-.expl{position:relative;height:min(74vh,700px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;border:1px solid var(--l);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+/* explicador 16:9 */
+#explicador h2{margin-bottom:22px}
+.expl{position:relative;width:min(100%,calc((100svh - 330px)*1.7778));min-width:min(100%,640px);aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--l);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .expl video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 .expl-pdf{display:none}
 .expl-pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--og);font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s}
 .expl-pl svg{width:20px;height:20px}
 .expl.va .expl-pl{opacity:0;pointer-events:none}
-.expl-l{font-size:12.5px;font-weight:700;opacity:.7;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
-.expl-l:hover{opacity:1}
+.expl-l{display:none}
 
 /* agentes */
 .elenco{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
@@ -285,12 +283,20 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 .ocho div:before{content:"";position:absolute;top:12px;left:12px;right:12px;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#fff 0 10px,transparent 10px 18px);opacity:.6}
 
 /* inversión */
-.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.inv{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:14px;margin-top:30px}
 .inv>div{border-radius:24px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,.08);position:relative}
 .inv .nn{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1}
 .inv b{display:block;font-size:19px;letter-spacing:-.02em;margin:10px 0 8px}
 .inv p{font-size:14.5px;opacity:.85}
 .inv .mt{margin-top:14px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#CD2349}
+.inv .pv{font-size:clamp(38px,3.6vw,54px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:14px 0 4px;white-space:nowrap}
+.inv .pv small{font-size:.42em;letter-spacing:-.01em;margin-right:6px}
+.inv .por{font-size:13.5px;font-weight:700;opacity:.75;margin-bottom:14px}
+.tar{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.tar td{padding:9px 0;border-bottom:1px solid rgba(0,0,0,.1);line-height:1.25}
+.tar tr:last-child td{border-bottom:0}
+.tar td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.tar small{display:block;font-size:12.5px;opacity:.7}
 .princ{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
 .princ div{border-radius:18px;padding:16px;background:rgba(0,0,0,.04);font-size:13.5px}
 .princ b{display:block;font-size:14.5px;margin-bottom:3px}
@@ -316,14 +322,14 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   .escena{height:420px;order:-1;margin-top:20px}
   .burb{font-size:13px;max-width:230px}
   .oir,.porticos,.elenco,.escalera,.reglas,.inv,.princ,.faq,.fases{grid-template-columns:1fr 1fr}
+  .inv>div:nth-child(3){grid-column:1/-1}
   .videos{grid-template-columns:1fr 1fr}
   .kpi5{grid-template-columns:1fr 1fr}
   .ocho{grid-template-columns:repeat(4,1fr)}
   .cnx{grid-template-columns:1fr;gap:6px}
   .cab{flex-direction:row;padding:6px 0}.cab svg{transform:rotate(90deg);width:40px}
   .esc4{min-height:0!important}
-  .expl-g{grid-template-columns:1fr}
-  .expl{height:auto;width:min(340px,84vw)}
+  .expl{width:100%;min-width:0}
 }
 @media screen and (max-width:640px){
   .lam{min-height:0;padding:76px 0 64px}
@@ -453,9 +459,8 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   .burb.off{opacity:1;transform:none}
   .bot[data-bot=bust] .bot-img{object-fit:contain;object-position:50% 20%;transform:none}
   .estacion{aspect-ratio:auto;height:300px}
-  .expl{height:700px;box-shadow:none}.expl video,.expl-pl{display:none!important}.expl-pdf{display:block;width:100%;height:100%;object-fit:cover}
-  .expl-l{opacity:1;font-size:15px}
-  #explicador .lista{gap:9px}#explicador .lista li{font-size:15px}
+  .expl{width:1080px;height:auto;box-shadow:none}.expl video,.expl-pl{display:none!important}.expl-pdf{display:block;width:100%;height:100%;object-fit:cover}
+  .expl-l{display:inline-block;margin-top:14px;font-size:15px;font-weight:700}
   #pruebas h2,#cobranza h2{font-size:58px}
   .esc4:nth-child(1){min-height:200px}.esc4:nth-child(2){min-height:235px}.esc4:nth-child(3){min-height:270px}.esc4:nth-child(4){min-height:305px}
 }
@@ -466,7 +471,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <header class="top" id="top">
   <div class="marca"><span class="logoH">h</span>Hapee <span class="x">×</span> Costanera Norte</div>
   <nav>
-    <a href="#viaje">Viaje</a><a href="#explicador">Video</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#tickets">Tickets</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#ahorro">Ahorro</a><a href="#inversion">Inversión</a>
+    <a href="#explicador">Video</a><a href="#viaje">Viaje</a><a href="#demo">Demo</a><a href="#agentes">Agentes</a><a href="#convive">Integración</a><a href="#tickets">Tickets</a><a href="#cobranza">Cobranza</a><a href="#piloto">Piloto</a><a href="#ahorro">Ahorro</a><a href="#inversion">Inversión</a>
   </nav>
 </header>
 
@@ -492,10 +497,25 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   <div class="carretera" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 60H1600" stroke="#fff" stroke-width="3" class="dash" fill="none"/><path d="M0 18H1600M0 102H1600" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></svg></div>
 </section>
 
+<!-- EXPLICADOR 16:9 -->
+<section class="lam n2" id="explicador">
+  <div class="w reveal">
+    <div class="k"><b>01</b>Cómo funcionaría, en un minuto</div>
+    <h2>Once de la noche, <span class="gr">un audio por WhatsApp.</span></h2>
+    <figure class="expl" id="expl">
+      <video id="explV" controls preload="metadata" playsinline poster="medios/explicador-h-27ac2b5f.jpg" src="medios/explicador-h-27ac2b5f.mp4" title="Explicador: Hapee para Costanera Norte (63 s)"></video>
+      <img class="expl-pdf" src="medios/explicador-h-27ac2b5f.jpg" alt="Explicador: Hapee para Costanera Norte" width="1280" height="720">
+      <button class="expl-pl" id="explPl" type="button" aria-label="Ver el video con sonido"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ver el video · 63 s</span></button>
+    </figure>
+    <a class="expl-l" href="https://hapee.ai/propuestas/costanera-norte-t4w9m/#explicador">Ver el video en hapee.ai/propuestas/costanera-norte-t4w9m</a>
+    <p class="nota">Situación ficticia. Las cifras del cierre son rangos de referencia, no una promesa. Con sonido.</p>
+  </div>
+</section>
+
 <!-- 02 LO QUE ESCUCHAMOS -->
 <section class="lam o" id="escuchamos">
   <div class="w reveal">
-    <div class="k"><b>01</b>Lo que escuchamos el 18 de diciembre</div>
+    <div class="k"><b>02</b>Lo que escuchamos el 18 de diciembre</div>
     <h2>Partir por lo comercial. Con números que cierren.</h2>
     <div class="oir">
       <div><b>El call center, primero.</b><p>Que los agentes de IA contesten las llamadas de atención comercial con la calidad de una persona.</p></div>
@@ -511,7 +531,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 03 VIAJE DEL USUARIO -->
 <section class="lam" id="viaje">
   <div class="w reveal">
-    <div class="k"><b>02</b>El viaje del usuario</div>
+    <div class="k"><b>03</b>El viaje del usuario</div>
     <h2>Cinco pórticos, <span class="gr">una sola conversación.</span></h2>
     <p class="lead">El usuario llama, manda un SMS o escribe por WhatsApp, web o redes. El agente consulta su sistema, responde con el dato exacto y deja todo registrado. Si el caso lo pide, pasa a una persona de su equipo con el contexto completo.</p>
     <div class="ruta" aria-hidden="true">
@@ -529,33 +549,6 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
       <div class="pt"><div class="n">PÓRTICO 3</div><h3>TAG</h3><q>¿Dónde saco o devuelvo el TAG?</q><p>Explica requisitos, puntos de atención y pasos de alta, cambio de vehículo o devolución, y agenda si corresponde.</p><div class="canales"><span>WhatsApp</span><span>Voz</span><span>Redes</span></div><div class="lee">Consulta: estado del TAG y contrato</div></div>
       <div class="pt"><div class="n">PÓRTICO 4</div><h3>Convenio</h3><q>¿Lo puedo pagar en partes?</q><p>Registra la solicitud con los datos completos y la pasa a la persona o regla que la aprueba. Nunca promete condiciones que no estén definidas.</p><div class="canales"><span>Voz</span><span>WhatsApp</span></div><div class="lee">Registra: solicitud para aprobación</div></div>
       <div class="pt"><div class="n">PÓRTICO 5</div><h3>Reclamo</h3><q>Me cobraron un tránsito que no hice.</q><p>Toma el reclamo con los datos que su proceso pide, entrega número de caso y avisa en cada cambio de estado.</p><div class="canales"><span>Voz</span><span>WhatsApp</span><span>Web</span><span>Redes</span></div><div class="lee">Registra: ticket en Hapee o en su sistema</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 EXPLICADOR -->
-<section class="lam n2" id="explicador">
-  <div class="w expl-g reveal">
-    <div>
-      <div class="k"><b>03</b>Cómo funcionaría, en un minuto</div>
-      <h2>Once de la noche, <span class="gr">un audio por WhatsApp.</span></h2>
-      <p class="lead">Un usuario quiere saber cuánto debe y dónde pagar. Así lo resolvería Hapee para Costanera Norte, de punta a punta.</p>
-      <ul class="lista">
-        <li>Entiende el audio, consulta su sistema y explica la nota de cobro en simple, con el link de pago oficial.</li>
-        <li>Al teléfono contesta al primer tono, y también atiende en la web y en redes.</li>
-        <li>Agentes especializados: cuentas y pagos, TAG, cobranza y reclamos, con número de caso.</li>
-        <li>Si el usuario pide una persona, el caso pasa a su equipo con todo el contexto.</li>
-        <li>Su sistema propio no se toca, y todo queda medido en un panel desde el primer día.</li>
-      </ul>
-      <p class="nota">Situación ficticia, armada con lo que muestra esta propuesta. Las cifras del cierre son rangos de referencia, no una promesa. Con sonido.</p>
-    </div>
-    <div class="expl-c">
-      <figure class="expl" id="expl">
-        <video id="explV" controls preload="metadata" playsinline poster="medios/explicador-2f7c3059.jpg" src="medios/explicador-2f7c3059.mp4" title="Explicador: Hapee para Costanera Norte (63 s)"></video>
-        <img class="expl-pdf" src="medios/explicador-2f7c3059.jpg" alt="Explicador: Hapee para Costanera Norte" width="540" height="960">
-        <button class="expl-pl" id="explPl" type="button" aria-label="Ver el video con sonido"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ver el video · 63 s</span></button>
-      </figure>
-      <a class="expl-l" href="https://hapee-costanera.pages.dev/" target="_blank" rel="noopener">Ver también en 16:9: hapee-costanera.pages.dev</a>
     </div>
   </div>
 </section>
@@ -872,18 +865,26 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
 <!-- 15 INVERSIÓN -->
 <section class="lam c" id="inversion">
   <div class="w reveal">
-    <div class="k"><b>17</b>Modelo de inversión</div>
-    <h2>Simple de entender, <span class="gr">fácil de comparar.</span></h2>
-    <p class="lead">Tres componentes. Los montos los presentamos en la reunión y se ajustan al alcance que ustedes definan para el piloto.</p>
+    <div class="k"><b>17</b>Inversión</div>
+    <h2>Una base fija. <span class="gr">El resto, según uso.</span></h2>
+    <p class="lead">Valores en dólares, más IVA.</p>
     <div class="inv">
-      <div><div class="nn gr">1</div><b>Implementación</b><p>Pago único: conexión de consulta con su sistema, agentes, voz, políticas, plantillas de WhatsApp, marcha blanca y capacitación del equipo.</p><div class="mt">Pago único</div></div>
-      <div><div class="nn gr">2</div><b>Plataforma</b><p>Mensualidad fija: agentes especializados, bandeja para su equipo, panel, grabaciones, soporte y mejora continua.</p><div class="mt">Mensual</div></div>
-      <div><div class="nn gr">3</div><b>Uso</b><p>Según lo atendido: por conversación de WhatsApp, por SMS y por minuto de voz. La cobranza puede ir por gestión o por resultado.</p><div class="mt">Variable</div></div>
+      <div><b>Implementación</b><div class="pv"><small>US$</small>5.000</div><div class="por">Pago único</div><p>Conexión de consulta con su sistema, agentes, voz, políticas, plantillas de WhatsApp, marcha blanca y capacitación del equipo.</p><div class="mt">Incluye rediseño web: hasta 2 sitios o landings</div></div>
+      <div><b>Plataforma</b><div class="pv"><small>US$</small>1.490</div><div class="por">Al mes, por autopista</div><p>Agentes especializados, bandeja para su equipo, panel, grabaciones, soporte y mejora continua.</p></div>
+      <div><b>Uso</b>
+        <table class="tar"><tbody>
+          <tr><td>Conversación de WhatsApp</td><td>US$ 0,023</td></tr>
+          <tr><td>Minuto de llamada recibida</td><td>US$ 0,053</td></tr>
+          <tr><td>Minuto de llamada de cobranza</td><td>US$ 0,137</td></tr>
+          <tr><td>Recordatorio de cobranza por WhatsApp</td><td>US$ 0,0058</td></tr>
+          <tr><td>SMS enviado<small>Canal opcional</small></td><td>US$ 0,1036</td></tr>
+          <tr><td>SMS recibido<small>Canal opcional</small></td><td>US$ 0,0098</td></tr>
+        </tbody></table></div>
     </div>
     <div class="princ">
-      <div><b>Meta sin recargo</b>Las tarifas de WhatsApp de Meta se traspasan a costo.</div>
-      <div><b>Comparable</b>Costo por atención contra un operador de mercado.</div>
-      <div><b>Piloto acotado</b>90 días con alcance y metas fijas.</div>
+      <div><b>Meta, aparte y sin recargo</b>Meta cobra por mensaje de WhatsApp. Se traspasa a su tarifa vigente.</div>
+      <div><b>Rediseño web incluido</b>Hasta 2 sitios o landings, con el agente de Hapee integrado.</div>
+      <div><b>Piloto acotado</b>90 días, una autopista, con alcance y metas fijas.</div>
       <div><b>Sin cambiar su software</b>Ni licencias ni migraciones.</div>
     </div>
   </div>
@@ -996,7 +997,7 @@ html.guia-ok .bot[data-hueco] .bot-img{opacity:0}
   /* robot guía 3D: el mismo del pitch corto; ocupa el lugar del robot de portada y de cierre */
   if(!/[?&]bot=0/.test(location.search)){
     document.querySelectorAll('#inicio .bot[data-bot],#cierre .bot[data-bot]').forEach(function(b){b.removeAttribute('data-bot');b.setAttribute('data-hueco','');});
-    import('./medios/guia.js?v=3').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'2');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
+    import('./medios/guia.js?v=4').then(function(m){return m.iniciar(new URL('./medios/',location.href).href,'2');}).catch(function(e){document.documentElement.classList.remove('guia-ok');var g=document.getElementById('guia');if(g)g.remove();if(window.console)console.warn('robot guía:',e&&e.message||e);});
   }
   var hecho=false;function va(){if(hecho)return;hecho=true;
     import('./medios/robots-ffd83352.js').then(function(m){return m.iniciar(new URL('./medios/robot-55483ce5.js',location.href).href);}).catch(function(e){document.documentElement.classList.add('sin3d');if(window.console)console.warn('robots 3D:',e&&e.message||e);});}

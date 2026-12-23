@@ -34,7 +34,7 @@ export async function iniciar(base, ver) {
   for (const h of $$('.lam h2')) { if (h.closest('.lam').querySelector('.bot[data-hueco]')) continue; const s = document.createElement('span'); s.className = 'hueco'; s.setAttribute('aria-hidden', 'true'); h.prepend(s); }
 
   const secs = $$('main > .lam');
-  const ORB = { escuchamos: '.oir', viaje: '.porticos', demo: '.llamada', whatsapp: '.tel', agentes: '.elenco', convive: '.col.hp', cobranza: '.escalera', seguridad: '.panel', respuestas: '.faq', pruebas: '.prue', piloto: '.gantt', escala: '.ocho', inversion: '.inv' };
+  const ORB = { escuchamos: '.oir', viaje: '.porticos', demo: '.llamada', whatsapp: '.tel', agentes: '.elenco', convive: '.col.hp', cobranza: '.escalera', seguridad: '.panel', respuestas: '.faq', pruebas: '.prue', piloto: '.gantt', escala: '.ocho' };
   const POSE = { explicador: 'apunta', escuchamos: 'piensa', viaje: 'presenta', demo: 'habla', canales: 'habla', whatsapp: 'apunta', agentes: 'presenta', convive: 'presenta', tickets: 'apunta', cobranza: 'apunta', seguridad: 'presenta', respuestas: 'habla', pruebas: 'celebra', piloto: 'presenta', escala: 'saluda', ahorro: 'presenta', inversion: 'presenta' };
   const OBST = 'h1,h2,h3,p,li,.k,.chip,.burb,.oir>div,.ruta,.pt,.llamada,.tel,.esc,.ag,.humano,.col,.cab,.fases>div,.esc4,.reglas>div,.seg>div,.panel,.faq>div,.estacion,.hito,.vid,.gantt,.dias,.kpi5>div,.decision,.ocho,.inv>div,.princ>div,.pasos,.firma,.nota,.lista,.bot,.expl,.expl-l,.can,.hilo,.mda,.via,.cmp,.cal';
   // medio ancho en pantalla del robot (brazos abiertos al presentar) y de la órbita de íconos, en unidades de alto
@@ -61,7 +61,7 @@ export async function iniciar(base, ver) {
     let cerca = null;
     const VW = anchoVista(), kw = sec.id === 'agentes' ? MEDIO_ICONOS : MEDIO;
     for (const h of [300, 270, 240, 215, 190, 170, 150, 132, 118]) {
-      const aw = h * .66, arr = h * 1.02, abj = h * .14;
+      const aw = h * .66, arr = h * 1.02, abj = h * (sec.id === 'inversion' ? .5 : .14);
       let mejor = null, md = 1e9;
       const x0 = Math.max(w.left + aw / 2, BORDE + h * kw), x1 = Math.min(w.right + 60 - aw / 2, VW - BORDE - h * kw);
       for (let x = x0; x <= x1; x += 20) {
